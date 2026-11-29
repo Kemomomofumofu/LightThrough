@@ -25,6 +25,7 @@ void dx3d::Game::Run() {
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
 		}
+		// ƒQ[ƒ€‚ÌXV
 		OnInternalUpdate();
 	}
 }

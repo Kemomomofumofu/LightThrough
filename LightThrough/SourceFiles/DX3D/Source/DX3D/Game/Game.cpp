@@ -209,9 +209,11 @@ namespace dx3d {
 			RegisterAllComponents(*ecs_coordinator_);
 
 			// Sceneの生成・読み込み・アクティベート
-
-			//scene_manager_->AddScene("DebugScene");
-			scene_manager_->AddScene("GameRootScene");
+#if defined(_DEBUG) || defined(DEBUG)
+			scene_manager_->AddScene("DebugScene");	// デバッグカメラ用のScene
+#else
+			scene_manager_->AddScene("GameRootScene");	// 操作キャラクター用のScene
+#endif 
 			ChangeScene("Stage_1");
 
 			//scene_manager_->ChangeScene("TitleScene");
@@ -282,15 +284,17 @@ namespace dx3d {
 		{
 			scene_manager_->ChangeScene("TestScene");
 		}
+
+		// デバッグならシーン保存キーを用意
 #if defined(_DEBUG) || defined(DEBUG)
-		// シーンの保存
 		if (input::InputSystem::Get().IsKeyTrigger('T'))
 		{
+			// シーンの保存
 			SaveScene();
 		}
 #endif 
-		// シーンリロード
 		if (input::InputSystem::Get().IsKeyTrigger('R')) {
+			// シーンリロード
 			ReloadScene();
 		}
 		//if (input::InputSystem::Get().IsKeyTrigger('2'))
@@ -329,7 +333,7 @@ namespace dx3d {
 		debug::DebugUI::Render();
 
 		graphics_engine_->PresentFrame();
-		
+
 #if defined(_DEBUG) || defined(DEBUG)
 		if (auto* dev = graphics_engine_->GetGraphicsDevice().GetD3DDevice().Get()) {
 			const HRESULT hr = dev->GetDeviceRemovedReason();
