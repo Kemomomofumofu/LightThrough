@@ -9,6 +9,7 @@
 
 #include <Game/Components/Core/Transform.h>
 #include <Game/Components/Events/TriggerEvents.h>
+#include <Game/Components/Input/PlayerController.h>
 
 #include <Debug/Debug.h>
 
@@ -38,6 +39,9 @@ namespace ecs {
 				// ---------- ゴール ---------- // 
 				case TriggerType::Goal:
 				{
+					// プレイヤーでなければスキップ
+					if (!ecs_.HasComponent<PlayerController>(e)) { break; }
+
 					if (entry.param.empty()) {
 						DebugLogWarning("[TriggerEvents] Goalのparam(遷移先シーン名)が空\n");
 						break;
