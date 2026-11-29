@@ -280,11 +280,6 @@ namespace dx3d {
 		graphics_engine_->SetSwapChain(display_->GetSwapChain());
 		graphics_engine_->BeginFrame();
 
-		if (input::InputSystem::Get().IsKeyTrigger(VK_RETURN))
-		{
-			scene_manager_->ChangeScene("TestScene");
-		}
-
 		// デバッグならシーン保存キーを用意
 #if defined(_DEBUG) || defined(DEBUG)
 		if (input::InputSystem::Get().IsKeyTrigger('T'))
