@@ -40,7 +40,7 @@ namespace ecs {
 				case TriggerType::Goal:
 				{
 					// プレイヤーでなければスキップ
-					if (!ecs_.HasComponent<PlayerController>(e)) { break; }
+					if (!ecs_.HasComponent<PlayerController>(e) || scene_manager_.HasPendingSceneChange()) { break; }
 
 					if (entry.param.empty()) {
 						DebugLogWarning("[TriggerEvents] Goalのparam(遷移先シーン名)が空\n");

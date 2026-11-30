@@ -208,17 +208,6 @@ namespace dx3d {
 			// Componentの登録
 			RegisterAllComponents(*ecs_coordinator_);
 
-			// Sceneの生成・読み込み・アクティベート
-#if defined(_DEBUG) || defined(DEBUG)
-			scene_manager_->AddScene("DebugScene");	// デバッグカメラ用のScene
-#else
-			scene_manager_->AddScene("GameRootScene");	// 操作キャラクター用のScene
-#endif 
-			ChangeScene("Stage_1");
-
-			//scene_manager_->ChangeScene("TitleScene");
-
-
 			// Systemの登録
 			ecs::SystemDesc systemDesc{ {logger_ }, *ecs_coordinator_, *scene_manager_, *graphics_engine_, graphics_engine_->GetMeshRegistry(), graphics_engine_->GetTextureRegistry() };
 			RegisterAllSystems(systemDesc);
@@ -230,6 +219,9 @@ namespace dx3d {
 					scene_manager_->OnEntityDestroyed(_e);
 				}
 			);
+
+			ChangeScene("TitleScene");
+			input::InputSystem::Get().SetMouseMode(input::MouseMode::Cursor);
 
 			// 時間初期化
 			last_time_ = std::chrono::high_resolution_clock::now();
@@ -263,10 +255,16 @@ namespace dx3d {
 	 */
 	void Game::OnInternalUpdate()
 	{
-		const auto& debugRenderSystem = ecs_coordinator_->GetSystem<ecs::DebugRenderSystem>();
-		// 入力の更新
-		input::InputSystem::Get().Update();
-		dx3d::Point mouseDelta = input::InputSystem::Get().GetMouseDelta();
+		auto& inputSystem = input::InputSystem::Get();
+		const auto activeScene = scene_manager_->GetActiveScene();
+		const bool onTitle = activeScene == "TitleScene";
+		const bool onResult = activeScene == "ResultScene";
+		const auto hwnd = static_cast<HWND>(display_->GetHandle());
+		const bool menuFocused = (onTitle || onResult) && GetForegroundWindow() == hwnd;
+		if (menuFocused) {
+			inputSystem.SetMouseMode(input::MouseMode::Cursor);
+		}
+		inputSystem.Update();
 
 		// 時間の更新
 		using clock = std::chrono::high_resolution_clock;
@@ -275,58 +273,79 @@ namespace dx3d {
 		float dt = delta.count();	// 秒
 		last_time_ = now;
 
-		// 描画前処理
-		// スワップチェインのセット
 		graphics_engine_->SetSwapChain(display_->GetSwapChain());
-		graphics_engine_->BeginFrame();
-
-		// デバッグならシーン保存キーを用意
+		if (onTitle || onResult) {
+			POINT cursor{};
+			RECT client{};
+			const bool clicked = inputSystem.IsMouseTrigger(input::MouseButton::Left) &&
+				GetCursorPos(&cursor) && ScreenToClient(hwnd, &cursor) &&
+				GetClientRect(hwnd, &client) && PtInRect(&client, cursor);
+			if (menuFocused && (clicked || inputSystem.IsKeyTrigger(VK_RETURN))) {
+				if (onResult) {
+					scene_manager_->RequestChangeScene("TitleScene");
+				}
+				else if (scene_manager_->AddScene("GameRootScene")) {
+					scene_manager_->RequestChangeScene("Stage_1");
+				}
+			}
+		}
+		else {
+			graphics_engine_->BeginFrame();
 #if defined(_DEBUG) || defined(DEBUG)
-		if (input::InputSystem::Get().IsKeyTrigger('T'))
-		{
-			// シーンの保存
-			SaveScene();
-		}
-#endif 
-		if (input::InputSystem::Get().IsKeyTrigger('R')) {
-			// シーンリロード
-			ReloadScene();
-		}
-		//if (input::InputSystem::Get().IsKeyTrigger('2'))
-		//{
-		//	scene_manager_->ChangeScene("TitleScene");
-		//}
+			if (inputSystem.IsKeyTrigger('T')) {
+				SaveScene();
+			}
+#endif
+			if (inputSystem.IsKeyTrigger('R')) {
+				ReloadScene();
+			}
 
-
-		// Systemの更新
-		accumulated_time_ += dt;
-		while (accumulated_time_ >= fixed_time_step_) {
-			ecs_coordinator_->FixedUpdateAllSystems(fixed_time_step_);
-			accumulated_time_ -= fixed_time_step_;
+			accumulated_time_ += dt;
+			while (accumulated_time_ >= fixed_time_step_) {
+				ecs_coordinator_->FixedUpdateAllSystems(fixed_time_step_);
+				accumulated_time_ -= fixed_time_step_;
+			}
+			ecs_coordinator_->UpdateAllSystems(dt);
+			ecs_coordinator_->FlushPending();
+			graphics_engine_->EndFrame();
 		}
-		ecs_coordinator_->UpdateAllSystems(dt);
-		ecs_coordinator_->FlushPending();
 
-		// シーン切り替えリクエストのフラッシュ
 		if (scene_manager_->FlushSceneChangeRequest()) {
+			const auto nextScene = scene_manager_->GetActiveScene();
+			if (nextScene == "ResultScene") {
+				scene_manager_->UnloadScene("GameRootScene");
+				scene_manager_->ClearPendingTransitionInfo();
+				inputSystem.SetMouseMode(input::MouseMode::Cursor);
+				accumulated_time_ = 0.0f;
+			}
+			else if (onTitle && nextScene == "Stage_1") {
+				ResetPlayerToStart();
+				inputSystem.SetMouseMode(input::MouseMode::Camera);
+			}
+			else {
+				ApplySceneTransitionOffset();
+			}
 			ecs_coordinator_->ReactivateAllSystems();
 			ecs_coordinator_->FlushPending();
-
-			// シーン遷移オフセットの適用
-			ApplySceneTransitionOffset();
 		}
 
-
-		// 描画
-		graphics_engine_->EndFrame();
-
-		// デバッグUIの描画のためにRenderTargetをセットする
 		ID3D11RenderTargetView* rtv = display_->GetSwapChain().GetBackBufferRTV();
-		graphics_engine_->GetImmediateContext()->OMSetRenderTargets(1, &rtv, nullptr);
-
-		// デバッグUIの描画
-		debug::DebugUI::Render();
-
+		auto* context = graphics_engine_->GetImmediateContext();
+		context->OMSetRenderTargets(1, &rtv, nullptr);
+		const auto screen = scene_manager_->GetActiveScene();
+		if (screen == "TitleScene" || screen == "ResultScene" || onTitle) {
+			const float background[]{ 0.025f, 0.035f, 0.05f, 1.0f };
+			context->ClearRenderTargetView(rtv, background);
+			if (screen != "ResultScene") {
+				debug::DebugUI::Render("LightThrough", "Click to Start");
+			}
+			else {
+				debug::DebugUI::Render("GAME CLEAR", "Click to Return to Title");
+			}
+		}
+		else {
+			debug::DebugUI::Render();
+		}
 		graphics_engine_->PresentFrame();
 
 #if defined(_DEBUG) || defined(DEBUG)

@@ -147,7 +147,7 @@
                     }
                 },
                 "ecs::TriggerTag": {
-                    "param": "Stage_1",
+                    "param": "ResultScene",
                     "type": 1
                 }
             },

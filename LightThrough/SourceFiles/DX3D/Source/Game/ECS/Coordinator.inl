@@ -14,7 +14,6 @@
 #include <Game/ECS/ComponentManager.h>
 #include <Game/ECS/SystemManager.h>
 #include <Game/Serialization/ComponentReflection.h>
-#include <Debug/ComponentInspector.h>
 
 namespace ecs {
 	/**

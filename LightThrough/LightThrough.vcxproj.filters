@@ -231,7 +231,6 @@
     <ClInclude Include="SourceFiles\Game\Components\Scenes\TitleSceneItem.h" />
     <ClInclude Include="SourceFiles\Game\Systems\Scenes\TitleSceneInputSystem.h" />
     <ClInclude Include="SourceFiles\Game\Systems\Scenes\TitleSceneVisualSystem.h" />
-    <ClInclude Include="SourceFiles\Debug\ComponentInspector.h" />
     <ClInclude Include="SourceFiles\Game\Systems\Scenes\TitleSceneSystem.h" />
   </ItemGroup>
   <ItemGroup>
