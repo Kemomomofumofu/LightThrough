@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file GroundDetectionSystem.h
- * @brief ’n–ÊÚGŒŸoƒVƒXƒeƒ€
- * @memo GroundContactComponent‚Ìİ’u”»’è‚ğXV‚·‚éƒVƒXƒeƒ€
+ * @brief åœ°é¢æ¥è§¦æ¤œå‡ºã‚·ã‚¹ãƒ†ãƒ 
+ * @memo GroundContactComponentã®è¨­ç½®åˆ¤å®šã‚’æ›´æ–°ã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ 
  */
 
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/ECS/ISystem.h>
 
 namespace ecs {
@@ -17,7 +17,7 @@ namespace ecs {
         void FixedUpdate(float fixedDt) override;
 
     private:
-		// ’n–ÊÚGî•ñXV
+		// åœ°é¢æ¥è§¦æƒ…å ±æ›´æ–°
 		void UpdateGround(Entity e, const DirectX::XMFLOAT3& normal);
     private:
 		std::weak_ptr<class CollisionResolveSystem> collision_resolve_system_{};

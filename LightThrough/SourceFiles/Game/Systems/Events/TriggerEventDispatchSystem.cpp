@@ -1,8 +1,8 @@
-/**
+ï»¿/**
  * @file TriggerEventDispatchSystem.cpp
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/Systems/Events/TriggerEventDispatchSystem.h>
 #include <Game/ECS/Coordinator.h>
 #include <Game/Scene/SceneManager.h>
@@ -24,10 +24,10 @@ namespace ecs {
 		ecs_.SetSystemSignature<TriggerEventDispatchSystem>(sig);
 	}
 
-	//! @brief ƒgƒŠƒK[ƒCƒxƒ“ƒg‚Ìˆ—
+	//! @brief ãƒˆãƒªã‚¬ãƒ¼ã‚¤ãƒ™ãƒ³ãƒˆã®å‡¦ç†
 	void TriggerEventDispatchSystem::FixedUpdate(float _dt)
 	{
-		// ”ÍˆÍŠOQÆ‚ğ”ğ‚¯‚é‚½‚ßˆ—‘ÎÛ‚ğƒRƒs[
+		// ç¯„å›²å¤–å‚ç…§ã‚’é¿ã‘ã‚‹ãŸã‚å‡¦ç†å¯¾è±¡ã‚’ã‚³ãƒ”ãƒ¼
 		std::vector<Entity> ents(entities_.begin(), entities_.end());
 
 		for (const Entity e : ents) {
@@ -36,28 +36,28 @@ namespace ecs {
 
 			for (const auto& entry : tc->entries) {
 				switch (entry.type) {
-				// ---------- ƒS[ƒ‹ ---------- // 
+				// ---------- ã‚´ãƒ¼ãƒ« ---------- // 
 				case TriggerType::Goal:
 				{
-					// ƒvƒŒƒCƒ„[‚Å‚È‚¯‚ê‚ÎƒXƒLƒbƒv
+					// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã§ãªã‘ã‚Œã°ã‚¹ã‚­ãƒƒãƒ—
 					if (!ecs_.HasComponent<PlayerController>(e)) { break; }
 
 					if (entry.param.empty()) {
-						DebugLogWarning("[TriggerEvents] Goal‚Ìparam(‘JˆÚæƒV[ƒ“–¼)‚ª‹ó\n");
+						DebugLogWarning("[TriggerEvents] Goalã®param(é·ç§»å…ˆã‚·ãƒ¼ãƒ³å)ãŒç©º\n");
 						break;
 					}
 					DebugLogInfo("[TriggerEvents] Goal -> {}\n", entry.param);
 
-					// ƒV[ƒ“‘JˆÚî•ñ‚Ìì¬
-					// memo: ƒXƒe[ƒW‚ÌƒS[ƒ‹’n“_‚ÉŸƒXƒe[ƒW‚ÌŠJn’n“_‚ğ”z’u‚·‚é‚½‚ß‚Ìî•ñ
+					// ã‚·ãƒ¼ãƒ³é·ç§»æƒ…å ±ã®ä½œæˆ
+					// memo: ã‚¹ãƒ†ãƒ¼ã‚¸ã®ã‚´ãƒ¼ãƒ«åœ°ç‚¹ã«æ¬¡ã‚¹ãƒ†ãƒ¼ã‚¸ã®é–‹å§‹åœ°ç‚¹ã‚’é…ç½®ã™ã‚‹ãŸã‚ã®æƒ…å ±
 					scene::SceneTransitionInfo info{};
 					info.goalPosition = ecs_.GetComponent<Transform>(entry.other)->GetWorldPosition();
-					info.startPointName = "StartLight";	// todo: w’è‚Å‚«‚é‚©Aƒ^ƒO‚Å’T‚·‚Ì‚à‚¢‚¢‚©‚à
+					info.startPointName = "StartLight";	// todo: æŒ‡å®šã§ãã‚‹ã‹ã€ã‚¿ã‚°ã§æ¢ã™ã®ã‚‚ã„ã„ã‹ã‚‚
 
 					scene_manager_.RequestChangeScene(entry.param, info);
 					break;
 				}
-				// ---------- ‚Â‚©‚Ş ---------- //
+				// ---------- ã¤ã‹ã‚€ ---------- //
 				case TriggerType::Grab:
 				{
 					if (!ecs_.HasComponent<GrabRequest>(e)) {
@@ -75,7 +75,7 @@ namespace ecs {
 				}
 			}
 
-			// ˆ—Œã‚ÍƒCƒxƒ“ƒg‚ğíœ
+			// å‡¦ç†å¾Œã¯ã‚¤ãƒ™ãƒ³ãƒˆã‚’å‰Šé™¤
 			ecs_.RequestRemoveComponent<TriggerContact>(e);
 		}
 

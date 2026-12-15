@@ -1,29 +1,29 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file MeshHandleResolveSystem.h.h
  */
 
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/ECS/ISystem.h>
 #include <DX3D/Graphics/Meshes/MeshRegistry.h>
 
 
 namespace ecs {
 	/**
-	 * @brief Mesh‚ÌŠÖ˜A•t‚¯‚ğ‰ğŒˆ‚·‚éƒVƒXƒeƒ€
+	 * @brief Meshã®é–¢é€£ä»˜ã‘ã‚’è§£æ±ºã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ 
 	 */
 	class MeshHandleResolveSystem : public ISystem {
 	public:
-		//! @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		//! @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		explicit MeshHandleResolveSystem(const SystemDesc& _desc)
 			: ISystem(_desc)
 			, mesh_registry_(_desc.meshRegistry)
 		{
 		}
-		//! @brief ‰Šú‰»
+		//! @brief åˆæœŸåŒ–
 		void Init() override;
-		//! @brief XV
+		//! @brief æ›´æ–°
 		void Update(float _dt) override;
 	private:
 		dx3d::MeshRegistry& mesh_registry_;

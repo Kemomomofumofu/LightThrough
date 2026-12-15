@@ -1,9 +1,9 @@
-/**
+ï»¿/**
  * @file ClearForcesSystem.cpp
- * @brief ŠO—ÍEƒgƒ‹ƒN‚ÌƒŠƒZƒbƒg
+ * @brief å¤–åŠ›ãƒ»ãƒˆãƒ«ã‚¯ã®ãƒªã‚»ãƒƒãƒˆ
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/Systems/Physics/ClearForcesSystem.h>
 #include <Game/ECS/Coordinator.h>
 #include <Game/Components/Physics/Rigidbody.h>
@@ -11,7 +11,7 @@
 namespace ecs {
 	void ClearForcesSystem::Init()
 	{
-		// •K{ƒRƒ“ƒ|[ƒlƒ“ƒg
+		// å¿…é ˆã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 		Signature signature;
 		signature.set(ecs_.GetComponentType<ecs::Rigidbody>());
 		ecs_.SetSystemSignature<ClearForcesSystem>(signature);
@@ -22,7 +22,7 @@ namespace ecs {
 	{
 		for (auto& e : entities_) {
 			auto rb = ecs_.GetComponent<ecs::Rigidbody>(e);
-			// ŠO—ÍEƒgƒ‹ƒNƒŠƒZƒbƒg
+			// å¤–åŠ›ãƒ»ãƒˆãƒ«ã‚¯ãƒªã‚»ãƒƒãƒˆ
 			rb->force = { 0.0f, 0.0f, 0.0f };
 			rb->torque = { 0.0f, 0.0f, 0.0f };
 		}

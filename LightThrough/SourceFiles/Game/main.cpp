@@ -1,17 +1,17 @@
-/**
+ï»¿/**
  * @file main.cpp
- * @brief ƒGƒ“ƒgƒŠƒ|ƒCƒ“ƒg
+ * @brief ã‚¨ãƒ³ãƒˆãƒªãƒã‚¤ãƒ³ãƒˆ
  * @author Arima Keita
  * @date 2025-06-25
  */
 
 
- /*----- ƒCƒ“ƒNƒ‹[ƒh -----*/
+ /*----- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ -----*/
 #include <DX3D/All.h>
 #include <Debug/Debug.h>
 
 /**
- * ƒGƒ“ƒgƒŠƒ|ƒCƒ“ƒg
+ * ã‚¨ãƒ³ãƒˆãƒªãƒã‚¤ãƒ³ãƒˆ
  */
 int main(void)
 {
@@ -22,10 +22,10 @@ int main(void)
 
 	try {
 		dx3d::Game game({
-			{1920, 1080},					// ƒEƒBƒ“ƒhƒEƒTƒCƒY
-			dx3d::Logger::LogLevel::Info	// ƒƒO
+			{1920, 1080},					// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚º
+			dx3d::Logger::LogLevel::Info	// ãƒ­ã‚°
 			});
-		game.Run();	// ƒQ[ƒ€Às
+		game.Run();	// ã‚²ãƒ¼ãƒ å®Ÿè¡Œ
 	}
 	catch (const nlohmann::json::exception& _e) {
 		DebugLogError("[main] json exception: {}", _e.what());

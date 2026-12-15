@@ -1,13 +1,13 @@
-#pragma once
+ï»¿#pragma once
 /**
 * @file MeshLoader.h
-* @brief ƒƒbƒVƒ…‚Ì“Ç‚İ‚İ‚ğs‚¤ƒNƒ‰ƒX
-* Assimp‚ğ—p‚¢‚Ä“Ç‚İ‚Ş
+* @brief ãƒ¡ãƒƒã‚·ãƒ¥ã®èª­ã¿è¾¼ã¿ã‚’è¡Œã†ã‚¯ãƒ©ã‚¹
+* Assimpã‚’ç”¨ã„ã¦èª­ã¿è¾¼ã‚€
 * @author Arima Keita
 * @date 2025-10-16
 */
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <memory>
 #include <string>
 #include <vector>

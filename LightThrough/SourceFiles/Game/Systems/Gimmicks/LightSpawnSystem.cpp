@@ -1,9 +1,9 @@
-/**
+ï»¿/**
  * @file LightSpawnSystem.cpp
- * @brief ƒ‰ƒCƒgİ’uƒVƒXƒeƒ€
+ * @brief ãƒ©ã‚¤ãƒˆè¨­ç½®ã‚·ã‚¹ãƒ†ãƒ 
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/Systems/Gimmicks/LightSpawnSystem.h>
 
 #include <Game/ECS/Coordinator.h>
@@ -36,28 +36,28 @@ namespace ecs
 			auto req = ecs_.GetComponent<LightPlaceRequest>(e);
 			auto pc = ecs_.GetComponent<PlayerController>(e);
 
-			// ãŒÀƒ`ƒFƒbƒN
+			// ä¸Šé™ãƒã‚§ãƒƒã‚¯
 			if(pc->ownedLights.size() >= pc->maxOwnedLights) {
-				// ŒÃ‚¢ƒ‰ƒCƒg‚ğíœ
+				// å¤ã„ãƒ©ã‚¤ãƒˆã‚’å‰Šé™¤
 				Entity oldLight = pc->ownedLights.front();
 				pc->ownedLights.pop_front();
 				ecs_.RequestDestroyEntity(oldLight);
 			}
 
-			// ¶¬
+			// ç”Ÿæˆ
 			PrefabFactory prefab(ecs_);
 			Entity lightEntity = prefab.CreatePlacedLight({ req->spawnPos, req->spawnDir });
 
-			// ƒV[ƒ“‚É’Ç‰Á
+			// ã‚·ãƒ¼ãƒ³ã«è¿½åŠ 
 			scene_manager_.AddEntityToScene(
 				scene_manager_.GetActiveScene().value(),
 				lightEntity
 			);
 
-			// ¶¬‚µ‚½Entity‚Éƒ‰ƒCƒg‚ğŠ‚³‚¹‚é
+			// ç”Ÿæˆã—ãŸEntityã«ãƒ©ã‚¤ãƒˆã‚’æ‰€æŒã•ã›ã‚‹
 			pc->ownedLights.push_back(lightEntity);
 
-			// ƒŠƒNƒGƒXƒgƒRƒ“ƒ|[ƒlƒ“ƒgíœ
+			// ãƒªã‚¯ã‚¨ã‚¹ãƒˆã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆå‰Šé™¤
 			ecs_.RequestRemoveComponent<LightPlaceRequest>(e);
 		}
 	}

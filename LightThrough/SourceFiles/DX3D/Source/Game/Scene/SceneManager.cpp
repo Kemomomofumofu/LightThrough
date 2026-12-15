@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file SceneManager.cpp
- * @brief SceneDataŠÇ—ƒNƒ‰ƒX
+ * @brief SceneDataç®¡ç†ã‚¯ãƒ©ã‚¹
  * @author Arima Keita
  * @date 2025-09-15
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <limits>
 #include <fstream>
 #include <sstream>
@@ -37,24 +37,24 @@
 #include <DX3D/Math/MathUtils.h>
 #include <Debug/DebugUI.h>
 
-// JSONƒ‰ƒCƒuƒ‰ƒŠ
+// JSONãƒ©ã‚¤ãƒ–ãƒ©ãƒª
 using json = nlohmann::json;
 using namespace DirectX;
 
 namespace scene {
-	//! @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	//! @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	SceneManager::SceneManager(const SceneManagerDesc& _base)
 		: dx3d::Base(_base.base)
 		, ecs_(_base.ecs)
 	{
-		// SceneSerializer‚Ì¶¬
+		// SceneSerializerã®ç”Ÿæˆ
 		serializer_ = std::make_unique<ecs_serial::SceneSerializer>(ecs_);
 
-		// ƒfƒoƒbƒOƒƒ\ƒbƒh‚Ì“o˜^
+		// ãƒ‡ãƒãƒƒã‚°ãƒ¡ã‚½ãƒƒãƒ‰ã®ç™»éŒ²
 		debug::DebugUI::ResistDebugFunction([this]() { DebugCurrentScene(); });
 	}
 
-	//! @brief ƒV[ƒ“¶¬
+	//! @brief ã‚·ãƒ¼ãƒ³ç”Ÿæˆ
 	SceneData::Id SceneManager::CreateScene(const std::string& _name)
 	{
 		SceneData::Id id = GenerateId(_name);
@@ -65,32 +65,32 @@ namespace scene {
 		return id;
 	}
 
-	//! @brief ƒV[ƒ“‚ğƒtƒ@ƒCƒ‹‚©‚ç“Ç‚İ‚Ş
+	//! @brief ã‚·ãƒ¼ãƒ³ã‚’ãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰èª­ã¿è¾¼ã‚€
 	bool SceneManager::LoadSceneFromFile(const std::string& _name)
 	{
 		try {
 			SceneData scene = serializer_->DeserializeScene(_name);
-			auto& id = scene.id_;	// move‚ÌŒã‚Åg‚¤‚½‚ßƒLƒƒƒbƒVƒ…
-			scenes_.emplace(id, std::move(scene));	// ƒV[ƒ“‚Ì’Ç‰Á
+			auto& id = scene.id_;	// moveã®å¾Œã§ä½¿ã†ãŸã‚ã‚­ãƒ£ãƒƒã‚·ãƒ¥
+			scenes_.emplace(id, std::move(scene));	// ã‚·ãƒ¼ãƒ³ã®è¿½åŠ 
 			return true;
 		}
 		catch (const std::exception& e) {
-			GameLogFError("[SceneManager] ƒV[ƒ“‚Ì“Ç‚İ‚İ‚É¸”s: {} ", std::string(e.what()));
+			GameLogFError("[SceneManager] ã‚·ãƒ¼ãƒ³ã®èª­ã¿è¾¼ã¿ã«å¤±æ•—: {} ", std::string(e.what()));
 			return false;
 		}
 	}
 
-	//! @brief ƒV[ƒ“‚ğƒvƒŠƒ[ƒh‚·‚é
+	//! @brief ã‚·ãƒ¼ãƒ³ã‚’ãƒ—ãƒªãƒ­ãƒ¼ãƒ‰ã™ã‚‹
 	bool SceneManager::PreloadScene(const std::string& _name)
 	{
-		// ‚·‚Å‚É“Ç‚İ‚İÏ‚İ
+		// ã™ã§ã«èª­ã¿è¾¼ã¿æ¸ˆã¿
 		if (preloaded_scenes_.find(_name) != preloaded_scenes_.end()) {
-			DebugLogError("[SceneManager] ‚·‚Å‚ÉƒvƒŠƒ[ƒh‚³‚ê‚½ƒV[ƒ“: {}", _name);
+			DebugLogError("[SceneManager] ã™ã§ã«ãƒ—ãƒªãƒ­ãƒ¼ãƒ‰ã•ã‚ŒãŸã‚·ãƒ¼ãƒ³: {}", _name);
 			return false;
 		}
-		// ‚·‚Å‚É‘¶İ
+		// ã™ã§ã«å­˜åœ¨
 		if (scenes_.find(_name) != scenes_.end()) {
-			DebugLogError("[SceneManager] ‚·‚Å‚É‘¶İ‚·‚éƒV[ƒ“: {}", _name);
+			DebugLogError("[SceneManager] ã™ã§ã«å­˜åœ¨ã™ã‚‹ã‚·ãƒ¼ãƒ³: {}", _name);
 			return false;
 		}
 
@@ -101,17 +101,17 @@ namespace scene {
 			return true;
 		}
 		catch (const std::exception& _e) {
-			DebugLogError("[SceneManager] ƒV[ƒ“‚ÌƒvƒŠƒ[ƒh‚É¸”s: {}", std::string(_e.what()));
+			DebugLogError("[SceneManager] ã‚·ãƒ¼ãƒ³ã®ãƒ—ãƒªãƒ­ãƒ¼ãƒ‰ã«å¤±æ•—: {}", std::string(_e.what()));
 			return false;
 		}
 	}
 
-	//! @brief ƒvƒŠƒ[ƒh‚³‚ê‚½ƒV[ƒ“‚ğƒAƒNƒeƒBƒu‚É‚·‚é
+	//! @brief ãƒ—ãƒªãƒ­ãƒ¼ãƒ‰ã•ã‚ŒãŸã‚·ãƒ¼ãƒ³ã‚’ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã«ã™ã‚‹
 	bool SceneManager::ActivatePreloadedScene(const std::string& _name)
 	{
 		auto it = preloaded_scenes_.find(_name);
 		if (it == preloaded_scenes_.end()) {
-			DebugLogError("[SceneManager] ƒvƒŠƒ[ƒh‚³‚ê‚½ƒV[ƒ“‚ªŒ©‚Â‚©‚ç‚È‚¢: {}", _name);
+			DebugLogError("[SceneManager] ãƒ—ãƒªãƒ­ãƒ¼ãƒ‰ã•ã‚ŒãŸã‚·ãƒ¼ãƒ³ãŒè¦‹ã¤ã‹ã‚‰ãªã„: {}", _name);
 			return false;
 		}
 
@@ -121,44 +121,44 @@ namespace scene {
 		return true;
 	}
 
-	//! @brief ƒV[ƒ“Ø‚è‘Ö‚¦
+	//! @brief ã‚·ãƒ¼ãƒ³åˆ‡ã‚Šæ›¿ãˆ
 	bool SceneManager::ChangeScene(const SceneData::Id& _newScene, bool _unloadPrev)
 	{
-		// ‚·‚Å‚ÉƒAƒNƒeƒBƒu‚È‚çƒXƒLƒbƒv
+		// ã™ã§ã«ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªã‚‰ã‚¹ã‚­ãƒƒãƒ—
 		if (active_scene_ && active_scene_ == _newScene) { return true; }
 
 		auto it = scenes_.find(_newScene);
-		// ƒV[ƒ“‚ª‘¶İ‚µ‚È‚¢‚È‚ç“Ç‚İ‚İ
+		// ã‚·ãƒ¼ãƒ³ãŒå­˜åœ¨ã—ãªã„ãªã‚‰èª­ã¿è¾¼ã¿
 		if (it == scenes_.end()) {
 			SceneData scene = serializer_->DeserializeScene(_newScene);
-			scenes_.emplace(_newScene, std::move(scene));	// ƒV[ƒ“‚Ì’Ç‰Á
+			scenes_.emplace(_newScene, std::move(scene));	// ã‚·ãƒ¼ãƒ³ã®è¿½åŠ 
 		}
 
 
-		// V‚µ‚¢Scene‚ğƒAƒNƒeƒBƒu‚É
+		// æ–°ã—ã„Sceneã‚’ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã«
 		if (!SetActiveScene(_newScene, _unloadPrev)) { return false; }
 
 		return true;
 	}
 
 
-	//! @brief ƒV[ƒ“Ø‚è‘Ö‚¦ƒŠƒNƒGƒXƒg
+	//! @brief ã‚·ãƒ¼ãƒ³åˆ‡ã‚Šæ›¿ãˆãƒªã‚¯ã‚¨ã‚¹ãƒˆ
 	void SceneManager::RequestChangeScene(const SceneData::Id& _newScene)
 	{
 		if (pending_scene_change_) {
-			DebugLogWarning("[SceneManager] •Û—¯’†‚ÌƒV[ƒ“Ø‚è‘Ö‚¦‚ğã‘‚« {} -> {}", *pending_scene_change_, _newScene);
+			DebugLogWarning("[SceneManager] ä¿ç•™ä¸­ã®ã‚·ãƒ¼ãƒ³åˆ‡ã‚Šæ›¿ãˆã‚’ä¸Šæ›¸ã {} -> {}", *pending_scene_change_, _newScene);
 		}
 		pending_scene_change_ = _newScene;
-		DebugLogInfo("[SceneManager] ƒV[ƒ“Ø‚è‘Ö‚¦ƒŠƒNƒGƒXƒg: {}", _newScene);
+		DebugLogInfo("[SceneManager] ã‚·ãƒ¼ãƒ³åˆ‡ã‚Šæ›¿ãˆãƒªã‚¯ã‚¨ã‚¹ãƒˆ: {}", _newScene);
 	}
-	//! @brief ƒV[ƒ“Ø‚è‘Ö‚¦ƒŠƒNƒGƒXƒgi‘JˆÚî•ñ•t‚«j
+	//! @brief ã‚·ãƒ¼ãƒ³åˆ‡ã‚Šæ›¿ãˆãƒªã‚¯ã‚¨ã‚¹ãƒˆï¼ˆé·ç§»æƒ…å ±ä»˜ãï¼‰
 	void SceneManager::RequestChangeScene(const SceneData::Id& _newScene, const SceneTransitionInfo& _info)
 	{
 		pending_transition_info_ = _info;
 		RequestChangeScene(_newScene);
 	}
 
-	//! @brief •Û—¯’†‚ÌƒV[ƒ“Ø‚è‘Ö‚¦ƒŠƒNƒGƒXƒg‚ğÀs
+	//! @brief ä¿ç•™ä¸­ã®ã‚·ãƒ¼ãƒ³åˆ‡ã‚Šæ›¿ãˆãƒªã‚¯ã‚¨ã‚¹ãƒˆã‚’å®Ÿè¡Œ
 	bool SceneManager::FlushSceneChangeRequest()
 	{
 		if (!pending_scene_change_) { return false; }
@@ -169,7 +169,7 @@ namespace scene {
 		return ChangeScene(newScene);
 	}
 
-	//! @brief ƒV[ƒ“‚Ì’Ç‰Á
+	//! @brief ã‚·ãƒ¼ãƒ³ã®è¿½åŠ 
 	bool SceneManager::AddScene(const SceneData::Id& _id)
 	{
 		if (scenes_.find(_id) != scenes_.end()) { return false; }
@@ -179,29 +179,29 @@ namespace scene {
 			return true;
 		}
 		catch (const std::exception& _e) {
-			DebugLogError("[SceneManager] ƒV[ƒ“‚Ì’Ç‰Á‚É¸”s: {}", std::string(_e.what()));
+			DebugLogError("[SceneManager] ã‚·ãƒ¼ãƒ³ã®è¿½åŠ ã«å¤±æ•—: {}", std::string(_e.what()));
 			return false;
 		}
 	}
 
 
-	//! @brief ƒAƒNƒeƒBƒu‚ÈSceneData‚ğƒŠƒ[ƒh‚·‚é
+	//! @brief ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªSceneDataã‚’ãƒªãƒ­ãƒ¼ãƒ‰ã™ã‚‹
 	bool SceneManager::ReloadActiveScene()
 	{
 		const auto& id = *active_scene_;
-		// ƒAƒ“ƒ[ƒh
+		// ã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰
 		if (!UnloadScene(id)) {
-			GameLogFError("[SceneManager] ƒV[ƒ“‚ÌƒAƒ“ƒ[ƒh‚É¸”s: {}", id);
+			GameLogFError("[SceneManager] ã‚·ãƒ¼ãƒ³ã®ã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰ã«å¤±æ•—: {}", id);
 			return false;
 		}
 
-		// ƒ[ƒh
+		// ãƒ­ãƒ¼ãƒ‰
 		if (!LoadSceneFromFile(id)) {
-			GameLogFError("[SceneManager] ƒV[ƒ“‚Ìƒ[ƒh‚É¸”s: {}", id);
+			GameLogFError("[SceneManager] ã‚·ãƒ¼ãƒ³ã®ãƒ­ãƒ¼ãƒ‰ã«å¤±æ•—: {}", id);
 			return false;
 		}
 
-		// ƒVƒXƒeƒ€‚ÉƒV[ƒ“ƒ[ƒh’Ê’m
+		// ã‚·ã‚¹ãƒ†ãƒ ã«ã‚·ãƒ¼ãƒ³ãƒ­ãƒ¼ãƒ‰é€šçŸ¥
 		for (auto& system : ecs_.GetAllSystems()) {
 			system->OnSceneLoaded();
 		}
@@ -209,38 +209,38 @@ namespace scene {
 		return true;
 	}
 
-	//! @brief ‘S‚Ä‚ÌƒV[ƒ“‚ğƒŠƒ[ƒh‚·‚é
+	//! @brief å…¨ã¦ã®ã‚·ãƒ¼ãƒ³ã‚’ãƒªãƒ­ãƒ¼ãƒ‰ã™ã‚‹
 	bool SceneManager::ReloadAllScene()
 	{
-		// ‘–¸’†‚ÉƒRƒ“ƒeƒi‚ª•ÏX‚³‚ê‚é‚½‚ßAæ‚ÉID‚ğ‘S‚ÄûW‚·‚é
+		// èµ°æŸ»ä¸­ã«ã‚³ãƒ³ãƒ†ãƒŠãŒå¤‰æ›´ã•ã‚Œã‚‹ãŸã‚ã€å…ˆã«IDã‚’å…¨ã¦åé›†ã™ã‚‹
 		std::vector<SceneData::Id> ids;
 		ids.reserve(scenes_.size());
 		for (const auto& [id, _] : scenes_) {
 			ids.push_back(id);
 		}
 
-		// Œ»İ‚ÌƒAƒNƒeƒBƒuƒV[ƒ“‚ğ•Û
+		// ç¾åœ¨ã®ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã‚·ãƒ¼ãƒ³ã‚’ä¿æŒ
 		auto& prevActive = active_scene_;
 
 		for (const auto& id : ids) {
-			// ƒAƒ“ƒ[ƒh
+			// ã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰
 			if (!UnloadScene(id)) {
-				GameLogFError("[SceneManager] ƒV[ƒ“‚ÌƒAƒ“ƒ[ƒh‚É¸”s: {}", id);
+				GameLogFError("[SceneManager] ã‚·ãƒ¼ãƒ³ã®ã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰ã«å¤±æ•—: {}", id);
 				return false;
 			}
-			// ƒ[ƒh
+			// ãƒ­ãƒ¼ãƒ‰
 			if (!LoadSceneFromFile(id)) {
-				GameLogFError("[SceneManager] ƒV[ƒ“‚Ìƒ[ƒh‚É¸”s: {}", id);
+				GameLogFError("[SceneManager] ã‚·ãƒ¼ãƒ³ã®ãƒ­ãƒ¼ãƒ‰ã«å¤±æ•—: {}", id);
 				return false;
 			}
 		}
 
-		// ƒAƒNƒeƒBƒuƒV[ƒ“‚ğ•œŒ³
+		// ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã‚·ãƒ¼ãƒ³ã‚’å¾©å…ƒ
 		if (prevActive) {
 			active_scene_ = *prevActive;
 		}
 
-		// ƒVƒXƒeƒ€‚ÉƒV[ƒ“ƒ[ƒh’Ê’m
+		// ã‚·ã‚¹ãƒ†ãƒ ã«ã‚·ãƒ¼ãƒ³ãƒ­ãƒ¼ãƒ‰é€šçŸ¥
 		for (auto& system : ecs_.GetAllSystems()) {
 			system->OnSceneLoaded();
 		}
@@ -249,17 +249,17 @@ namespace scene {
 	}
 
 
-	//! @brief ƒAƒNƒeƒBƒu‚ÈSceneData‚ğ•Û‘¶‚·‚é
+	//! @brief ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªSceneDataã‚’ä¿å­˜ã™ã‚‹
 	bool SceneManager::SaveActiveScene()
 	{
 		if (!active_scene_) {
-			GameLogError("[SceneManager] ƒAƒNƒeƒBƒu‚ÈƒV[ƒ“‚ª‘¶İ‚µ‚È‚¢B");
+			GameLogError("[SceneManager] ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªã‚·ãƒ¼ãƒ³ãŒå­˜åœ¨ã—ãªã„ã€‚");
 			return false;
 		}
 
 		auto it = scenes_.find(*active_scene_);
 		if (it == scenes_.end()) {
-			GameLogError("[SceneManager] ƒAƒNƒeƒBƒu‚ÈƒV[ƒ“‚ª‘¶İ‚µ‚È‚¢B");
+			GameLogError("[SceneManager] ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªã‚·ãƒ¼ãƒ³ãŒå­˜åœ¨ã—ãªã„ã€‚");
 			return false;
 		}
 
@@ -267,12 +267,12 @@ namespace scene {
 		return serializer_->SerializeScene(it->second);
 	}
 
-	//! @brief Scene‚Ì•Û‘¶
+	//! @brief Sceneã®ä¿å­˜
 	bool SceneManager::SaveScene(const SceneData::Id& _id)
 	{
 		auto it = scenes_.find(_id);
 		if (it == scenes_.end()) {
-			DebugLogError("[SceneManager] ƒV[ƒ“‚ª‘¶İ‚µ‚È‚¢: {}", _id);
+			DebugLogError("[SceneManager] ã‚·ãƒ¼ãƒ³ãŒå­˜åœ¨ã—ãªã„: {}", _id);
 			return false;
 		}
 
@@ -281,20 +281,20 @@ namespace scene {
 
 
 
-	//! @brief SceneData‚ÌƒAƒ“ƒ[ƒh
+	//! @brief SceneDataã®ã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰
 	bool SceneManager::UnloadScene(SceneData::Id _id, bool _destroyEntities)
 	{
 		auto it = scenes_.find(_id);
 		if (it == scenes_.end()) { return false; }
 
-		//// [ToDo] ƒAƒ“ƒ[ƒh‘Oˆ—
+		//// [ToDo] ã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰å‰å‡¦ç†
 		//if (OnBeforeSceneUnload) {
 		//	OnBeforeSceneUnload(_id);
 		//}
 
-		// Entity‚Ì”jŠü
+		// Entityã®ç ´æ£„
 		if (_destroyEntities) {
-			// memo: ‘–¸’†‚É—v‘f”‚ª•Ï‚í‚é‚Ì‚ÅAˆê“x•ÊƒRƒ“ƒeƒi‚É‘Î”ä‚µ‚Ä‚©‚ç”jŠü‚·‚éB
+			// memo: èµ°æŸ»ä¸­ã«è¦ç´ æ•°ãŒå¤‰ã‚ã‚‹ã®ã§ã€ä¸€åº¦åˆ¥ã‚³ãƒ³ãƒ†ãƒŠã«å¯¾æ¯”ã—ã¦ã‹ã‚‰ç ´æ£„ã™ã‚‹ã€‚
 			std::vector<ecs::Entity> toDestroy;
 			toDestroy.reserve(it->second.entities_.size());
 
@@ -303,13 +303,13 @@ namespace scene {
 			}
 
 			for (auto& e : toDestroy) {
-				ecs_.DestroyEntity(e);	// Entity‚Ì”jŠü
+				ecs_.DestroyEntity(e);	// Entityã®ç ´æ£„
 			}
 		}
 
-		scenes_.erase(it);	// ƒV[ƒ“‚Ìíœ
+		scenes_.erase(it);	// ã‚·ãƒ¼ãƒ³ã®å‰Šé™¤
 
-		//// [ToDo] ƒAƒ“ƒ[ƒhŒãˆ—
+		//// [ToDo] ã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰å¾Œå‡¦ç†
 		//if (OnAfterSceneUnLoad) {
 		//	OnAfterSceneUnLoad(_id);
 		//}
@@ -317,74 +317,74 @@ namespace scene {
 		return true;
 	}
 
-	//! @brief ƒAƒNƒeƒBƒu‚ÈƒV[ƒ“‚ğİ’è
+	//! @brief ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªã‚·ãƒ¼ãƒ³ã‚’è¨­å®š
 	bool SceneManager::SetActiveScene(const SceneData::Id& _id, bool _unloadPrev)
 	{
-		if (scenes_.find(_id) == scenes_.end()) { return false; } // ‘¶İ‚µ‚È‚¢ƒV[ƒ“
-		if (active_scene_.has_value() && active_scene_ == _id) { return true; } // ‚·‚Å‚ÉƒAƒNƒeƒBƒu
+		if (scenes_.find(_id) == scenes_.end()) { return false; } // å­˜åœ¨ã—ãªã„ã‚·ãƒ¼ãƒ³
+		if (active_scene_.has_value() && active_scene_ == _id) { return true; } // ã™ã§ã«ã‚¢ã‚¯ãƒ†ã‚£ãƒ–
 
-		// ‘O‚ÌƒV[ƒ“‚ğƒAƒ“ƒ[ƒh‚·‚é‚È‚ç
+		// å‰ã®ã‚·ãƒ¼ãƒ³ã‚’ã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰ã™ã‚‹ãªã‚‰
 		if (_unloadPrev && active_scene_) {
-			// ƒAƒ“ƒ[ƒh‘Oˆ—
+			// ã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰å‰å‡¦ç†
 			if (OnBeforeSceneUnload) { OnBeforeSceneUnload(active_scene_.value()); }
-			// ƒAƒ“ƒ[ƒh
+			// ã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰
 			UnloadScene(active_scene_.value());
 		}
 
-		// ƒAƒNƒeƒBƒu‚ÈƒV[ƒ“‚ğØ‚è‘Ö‚¦
+		// ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªã‚·ãƒ¼ãƒ³ã‚’åˆ‡ã‚Šæ›¿ãˆ
 		active_scene_ = _id;
 
-		// ƒVƒXƒeƒ€‚ÉƒV[ƒ“ƒ[ƒh’Ê’m
+		// ã‚·ã‚¹ãƒ†ãƒ ã«ã‚·ãƒ¼ãƒ³ãƒ­ãƒ¼ãƒ‰é€šçŸ¥
 		for (auto& system : ecs_.GetAllSystems()) {
 			system->OnSceneLoaded();
 		}
 
-		// ƒAƒNƒeƒBƒuŒãˆ—
+		// ã‚¢ã‚¯ãƒ†ã‚£ãƒ–å¾Œå‡¦ç†
 		if (OnAfterSceneLoad) { OnAfterSceneLoad(_id); }
 
 		return true;
 	}
 
-	//! @brief ƒAƒNƒeƒBƒu‚ÈƒV[ƒ“ID‚ğæ“¾
+	//! @brief ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªã‚·ãƒ¼ãƒ³IDã‚’å–å¾—
 	std::optional<SceneData::Id> SceneManager::GetActiveScene() const
 	{
 		return active_scene_;
 	}
 
-	//! @brief SceneData‚ÉEntity‚ğ’Ç‰Á
+	//! @brief SceneDataã«Entityã‚’è¿½åŠ 
 	void SceneManager::AddEntityToScene(const SceneData::Id& _id, ecs::Entity _e)
 	{
 		auto it = scenes_.find(_id);
-		if (it == scenes_.end()) { return; } // ‘¶İ‚µ‚È‚¢ƒV[ƒ“
+		if (it == scenes_.end()) { return; } // å­˜åœ¨ã—ãªã„ã‚·ãƒ¼ãƒ³
 
 		it->second.entities_.push_back(_e);
 	}
 
-	//! @brief SceneData‚©‚çEntity‚ğíœ
+	//! @brief SceneDataã‹ã‚‰Entityã‚’å‰Šé™¤
 	void SceneManager::RemoveEntityFromScene(const SceneData::Id& _id, ecs::Entity _e)
 	{
 		auto it = scenes_.find(_id);
-		if (it == scenes_.end()) { return; } // ‘¶İ‚µ‚È‚¢ƒV[ƒ“
+		if (it == scenes_.end()) { return; } // å­˜åœ¨ã—ãªã„ã‚·ãƒ¼ãƒ³
 		auto& ents = it->second.entities_;
 		ents.erase(std::remove(ents.begin(), ents.end(), _e), ents.end());
 	}
 
-	//! @brief SceneData‚ÉŠÜ‚Ü‚ê‚éEntityˆê——‚ğæ“¾
+	//! @brief SceneDataã«å«ã¾ã‚Œã‚‹Entityä¸€è¦§ã‚’å–å¾—
 	const std::vector<ecs::Entity>& SceneManager::GetEntitiesInScene(const SceneData::Id& _id) const
 	{
 		auto it = scenes_.find(_id);
 		if (it == scenes_.end()) {
-			static const std::vector<ecs::Entity> empty;	// ‘¶İ‚µ‚È‚¢ƒV[ƒ“—p‚Ì‹óƒŠƒXƒg
+			static const std::vector<ecs::Entity> empty;	// å­˜åœ¨ã—ãªã„ã‚·ãƒ¼ãƒ³ç”¨ã®ç©ºãƒªã‚¹ãƒˆ
 			return empty;
-		} // ‘¶İ‚µ‚È‚¢ƒV[ƒ“
+		} // å­˜åœ¨ã—ãªã„ã‚·ãƒ¼ãƒ³
 		return it->second.entities_;
 	}
 
 
-	//! @brief Entity”jŠüƒR[ƒ‹ƒoƒbƒN
+	//! @brief Entityç ´æ£„æ™‚ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
 	void SceneManager::OnEntityDestroyed(ecs::Entity _e)
 	{
-		// ‚·‚×‚Ä‚ÌƒV[ƒ“‚©‚çíœ
+		// ã™ã¹ã¦ã®ã‚·ãƒ¼ãƒ³ã‹ã‚‰å‰Šé™¤
 		for (auto& kv : scenes_) {
 			auto& ents = kv.second.entities_;
 			ents.erase(std::remove(ents.begin(), ents.end(), _e), ents.end());
@@ -392,9 +392,9 @@ namespace scene {
 	}
 
 	/**
-	 * @brief ƒV[ƒ“ID‚ğ¶¬
-	 * @param _base	ƒx[ƒX‚Æ‚È‚é–¼‘O
-	 * @return ƒ†ƒj[ƒN‚ÈƒV[ƒ“ID
+	 * @brief ã‚·ãƒ¼ãƒ³IDã‚’ç”Ÿæˆ
+	 * @param _base	ãƒ™ãƒ¼ã‚¹ã¨ãªã‚‹åå‰
+	 * @return ãƒ¦ãƒ‹ãƒ¼ã‚¯ãªã‚·ãƒ¼ãƒ³ID
 	 */
 	SceneData::Id SceneManager::GenerateId(const std::string& _base)
 	{
@@ -412,7 +412,7 @@ namespace scene {
 	{
 		ImGui::Begin("Scene Editor");
 
-		// ƒŒƒCƒAƒEƒg‚ÌŒvZ
+		// ãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆã®è¨ˆç®—
 		const float windowWidth = ImGui::GetContentRegionAvail().x;
 		const float leftW = windowWidth * 0.2f;			// Scene
 		const float middleW = windowWidth * 0.4f;			// entities
@@ -427,19 +427,19 @@ namespace scene {
 			ImGui::Text("Scene Ops");
 			ImGui::Separator();
 
-			// ƒV[ƒ“–¼“ü—Í
+			// ã‚·ãƒ¼ãƒ³åå…¥åŠ›
 			char buf[256]{};
 			std::snprintf(buf, sizeof(buf), "%s", debug_load_name_input_.c_str());
 			if (ImGui::InputText("LoadName", buf, sizeof(buf))) {
 				debug_load_name_input_ = buf;
 			}
 
-			// ƒV[ƒ“ƒ[ƒhƒ{ƒ^ƒ“
+			// ã‚·ãƒ¼ãƒ³ãƒ­ãƒ¼ãƒ‰ãƒœã‚¿ãƒ³
 			if (ImGui::Button("Load Scene")) {
 				if (!debug_load_name_input_.empty()) {
 					bool ok = LoadSceneFromFile(debug_load_name_input_);
 					if (ok) {
-						debug_selected_scene_ = *active_scene_; // ƒ[ƒh‚µ‚½ƒV[ƒ“‚ğ‘I‘ğó‘Ô‚É‚·‚é
+						debug_selected_scene_ = *active_scene_; // ãƒ­ãƒ¼ãƒ‰ã—ãŸã‚·ãƒ¼ãƒ³ã‚’é¸æŠçŠ¶æ…‹ã«ã™ã‚‹
 						debug_selected_entity_.reset();
 					}
 				}
@@ -501,7 +501,7 @@ namespace scene {
 
 				if (ImGui::Button("OK")) {
 					if (active_scene_ && *active_scene_ == targetScene) {
-						DebugLogError("[SceneManager] ƒAƒNƒeƒBƒu‚ÈƒV[ƒ“‚ÍƒAƒ“ƒ[ƒh‚Å‚«‚Ü‚¹‚ñ\n");
+						DebugLogError("[SceneManager] ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªã‚·ãƒ¼ãƒ³ã¯ã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰ã§ãã¾ã›ã‚“\n");
 					}
 					else {
 						UnloadScene(targetScene, true);
@@ -521,13 +521,13 @@ namespace scene {
 
 		ImGui::Text("Scenes");
 		ImGui::Separator();
-		// ‘I‘ğ‚³‚ê‚Ä‚¢‚éScene
+		// é¸æŠã•ã‚Œã¦ã„ã‚‹Scene
 		const char* activeName = "<none>";
 		if (active_scene_) {
 			activeName = active_scene_->c_str();
 		}
 		ImGui::Text("Active: %s", activeName);
-		// ƒ[ƒh‚³‚ê‚Ä‚¢‚éScene
+		// ãƒ­ãƒ¼ãƒ‰ã•ã‚Œã¦ã„ã‚‹Scene
 		if (ImGui::CollapsingHeader("Loaded Scenes", ImGuiTreeNodeFlags_DefaultOpen)) {
 			for (auto& kv : scenes_) {
 				const std::string& id = kv.first;
@@ -537,13 +537,13 @@ namespace scene {
 
 				ImGui::PushID(id.c_str());
 
-				// ‘I‘ğ‚ÌŒ©‚½–Ú‚ğ isSelected ‚É‚µ‚½‚¢‚È‚ç‘æ2ˆø”‚ğ isSelected ‚É‚·‚é
+				// é¸æŠã®è¦‹ãŸç›®ã‚’ isSelected ã«ã—ãŸã„ãªã‚‰ç¬¬2å¼•æ•°ã‚’ isSelected ã«ã™ã‚‹
 				if (ImGui::Selectable(id.c_str(), isSelected)) {
 					debug_selected_scene_ = id;
 					debug_selected_entity_.reset();
 				}
 
-				// Active‚É‚·‚é‘€ì‚Í•Êƒ{ƒ^ƒ“‚É•ª‚¯‚éiŒë”š–h~j
+				// Activeã«ã™ã‚‹æ“ä½œã¯åˆ¥ãƒœã‚¿ãƒ³ã«åˆ†ã‘ã‚‹ï¼ˆèª¤çˆ†é˜²æ­¢ï¼‰
 				if (isSelected) {
 					ImGui::SameLine();
 					if (ImGui::SmallButton("Activate")) {
@@ -552,7 +552,7 @@ namespace scene {
 					}
 				}
 
-				// Active•\¦
+				// Activeè¡¨ç¤º
 				if (isActive) {
 					ImGui::SameLine();
 					ImGui::TextDisabled("(Active)");
@@ -570,17 +570,17 @@ namespace scene {
 		ImGui::Text("Entities");
 		ImGui::Separator();
 
-		// ƒGƒ“ƒeƒBƒeƒB¶¬
+		// ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ç”Ÿæˆ
 		if (ImGui::Button("Create Entity")) {
 			ecs::Entity e = ecs_.CreateEntity();
 
-			// Å’áŒÀ‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ğ•t‚¯‚é
+			// æœ€ä½é™ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ä»˜ã‘ã‚‹
 			ecs_.AddComponent<ecs::Transform>(e, {});
 			ecs::Name nameComp;
 			nameComp.value = "Entity_" + std::to_string(e.Index());
 			ecs_.AddComponent<ecs::Name>(e, nameComp);
 
-			// Scene ‚É“o˜^
+			// Scene ã«ç™»éŒ²
 			if (debug_selected_scene_) {
 				AddEntityToScene(*debug_selected_scene_, e);
 			}
@@ -597,7 +597,7 @@ namespace scene {
 			}
 			else {
 				auto& ents = it->second.entities_;
-				// ‘I‘ğ‚³‚ê‚Ä‚¢‚éEntity‚ª‘¶İ‚µ‚È‚¢‚È‚çƒŠƒZƒbƒg
+				// é¸æŠã•ã‚Œã¦ã„ã‚‹EntityãŒå­˜åœ¨ã—ãªã„ãªã‚‰ãƒªã‚»ãƒƒãƒˆ
 				if (debug_selected_entity_) {
 					bool found = std::find(ents.begin(), ents.end(), *debug_selected_entity_) != ents.end();
 					if (!found) { debug_selected_entity_.reset(); }
@@ -613,10 +613,10 @@ namespace scene {
 
 					for (auto& e : ents) {
 						ImGui::TableNextRow();
-						// Column 0: ‘I‘ğ‚³‚ê‚Ä‚¢‚éEntity
+						// Column 0: é¸æŠã•ã‚Œã¦ã„ã‚‹Entity
 						ImGui::TableSetColumnIndex(0);
 						bool isSelected = (debug_selected_entity_ && *debug_selected_entity_ == e);
-						// •\¦–¼
+						// è¡¨ç¤ºå
 						std::string label;
 						if (ecs_.HasComponent<ecs::Name>(e)) {
 							label = ecs_.GetComponent<ecs::Name>(e)->value;
@@ -643,7 +643,7 @@ namespace scene {
 		if (debug_selected_entity_) {
 			ecs::Entity e = *debug_selected_entity_;
 
-			// Entityíœƒ{ƒ^ƒ“
+			// Entityå‰Šé™¤ãƒœã‚¿ãƒ³
 			if (ImGui::Button("Delete Entity")) {
 				ecs_.RequestDestroyEntity(e);
 				debug_selected_entity_.reset();
@@ -670,11 +670,11 @@ namespace scene {
 
 				ImGui::PushID(name.c_str());
 				if (ImGui::CollapsingHeader(name.c_str())) {
-					// Inspector•`‰æ
+					// Inspectoræç”»
 					if (entry.inspect) {
 						entry.inspect(ecs_, e, baseSpeed);
 					}
-					// ƒRƒ“ƒ|[ƒlƒ“ƒgíœƒ{ƒ^ƒ“
+					// ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆå‰Šé™¤ãƒœã‚¿ãƒ³
 					if (entry.remove && ImGui::Button("Remove Component")) {
 						entry.remove(ecs_, e);
 					}

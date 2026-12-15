@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file RenderSystem.cpp
- * @brief •`‰æƒVƒXƒeƒ€
+ * @brief æç”»ã‚·ã‚¹ãƒ†ãƒ 
  * @author Arima Keita
  * @date 2025-09-01
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <DirectXMath.h>
 #include <Game/Systems/Renderers/RenderSystem.h>
 #include <Game/Systems/Renderers/LightDepthRenderSystem.h>
@@ -27,19 +27,19 @@
 
 namespace {
 	struct CBPerFrame {
-		DirectX::XMFLOAT4X4 view;	// ƒrƒ…[s—ñ
-		DirectX::XMFLOAT4X4 proj;	// ƒvƒƒWƒFƒNƒVƒ‡ƒ“s—ñ
+		DirectX::XMFLOAT4X4 view;	// ãƒ“ãƒ¥ãƒ¼è¡Œåˆ—
+		DirectX::XMFLOAT4X4 proj;	// ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ã‚·ãƒ§ãƒ³è¡Œåˆ—
 	};
 	struct CBPerObject {
-		DirectX::XMFLOAT4X4 world;	// ƒ[ƒ‹ƒhs—ñ
-		DirectX::XMFLOAT4 color;	// F
+		DirectX::XMFLOAT4X4 world;	// ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—
+		DirectX::XMFLOAT4 color;	// è‰²
 	};
 
 }
 
 namespace ecs {
 	/**
-	 * @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	 * @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	 */
 	RenderSystem::RenderSystem(const SystemDesc& _desc)
 		: ISystem(_desc)
@@ -48,25 +48,25 @@ namespace ecs {
 
 	void RenderSystem::Init()
 	{
-		// •K{ƒRƒ“ƒ|[ƒlƒ“ƒg
+		// å¿…é ˆã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 		Signature signature;
 		signature.set(ecs_.GetComponentType<Transform>());
 		signature.set(ecs_.GetComponentType<MeshRenderer>());
 		ecs_.SetSystemSignature<RenderSystem>(signature);
 
 		auto& device = engine_.GetGraphicsDevice();
-		// ConstantBufferì¬
-		cb_per_frame_ = device.CreateConstantBuffer({	// vsƒXƒƒbƒg0
+		// ConstantBufferä½œæˆ
+		cb_per_frame_ = device.CreateConstantBuffer({	// vsã‚¹ãƒ­ãƒƒãƒˆ0
 			sizeof(CBPerFrame),
 			nullptr
 			});
 
-		cb_per_object_ = device.CreateConstantBuffer({	// vsƒXƒƒbƒg1
+		cb_per_object_ = device.CreateConstantBuffer({	// vsã‚¹ãƒ­ãƒƒãƒˆ1
 			sizeof(CBPerObject),
 			nullptr
 			});
 
-		cb_lighting_ = device.CreateConstantBuffer({	// psƒXƒƒbƒg0
+		cb_lighting_ = device.CreateConstantBuffer({	// psã‚¹ãƒ­ãƒƒãƒˆ0
 			sizeof(CBLight),
 			nullptr
 			});
@@ -74,35 +74,35 @@ namespace ecs {
 	}
 
 	/**
-	 * @brief XVˆ—
+	 * @brief æ›´æ–°å‡¦ç†
 	 */
 	void RenderSystem::Update(float _dt)
 	{
 		auto& context = engine_.GetDeferredContext();
 		auto& device = engine_.GetGraphicsDevice();
 
-		// Cameraæ“¾ memo: Œ»óƒJƒƒ‰‚Íˆê‚Â‚¾‚¯‚ğ‘z’è
+		// Cameraå–å¾— memo: ç¾çŠ¶ã‚«ãƒ¡ãƒ©ã¯ä¸€ã¤ã ã‘ã‚’æƒ³å®š
 		auto camEntities = ecs_.GetEntitiesWithComponent<Camera>();
 		if (camEntities.empty()) {
-			GameLogWarning("CameraComponent‚ğ‚ÂEntity‚ª‘¶İ‚µ‚È‚¢‚½‚ßA•`‰æ‚ğƒXƒLƒbƒv");
+			GameLogWarning("CameraComponentã‚’æŒã¤EntityãŒå­˜åœ¨ã—ãªã„ãŸã‚ã€æç”»ã‚’ã‚¹ã‚­ãƒƒãƒ—");
 			return;
 		}
-		// ƒJƒƒ‰
+		// ã‚«ãƒ¡ãƒ©
 		auto cam = ecs_.GetComponent<Camera>(camEntities[0]);
 		CBPerFrame cbPerFrameData{};
 		cbPerFrameData.view = cam->view;
 		cbPerFrameData.proj = cam->proj;
 
-		// ’è”ƒoƒbƒtƒ@XV
+		// å®šæ•°ãƒãƒƒãƒ•ã‚¡æ›´æ–°
 		cb_per_frame_->Update(context, &cbPerFrameData, sizeof(cbPerFrameData));
-		context.VSSetConstantBuffer(0, *cb_per_frame_);	// ’¸“_ƒVƒF[ƒ_[‚ÌƒXƒƒbƒg0‚ÉƒZƒbƒg
+		context.VSSetConstantBuffer(0, *cb_per_frame_);	// é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ã‚¹ãƒ­ãƒƒãƒˆ0ã«ã‚»ãƒƒãƒˆ
 
-		// ‘¼ƒVƒXƒeƒ€‚©‚çƒ‰ƒCƒg[“xî•ñ‚ğæ“¾
+		// ä»–ã‚·ã‚¹ãƒ†ãƒ ã‹ã‚‰ãƒ©ã‚¤ãƒˆæ·±åº¦æƒ…å ±ã‚’å–å¾—
 		auto depthSystem = ecs_.GetSystem<LightDepthRenderSystem>();
 		const auto& shadowLights = depthSystem->GetShadowLights();
 
-		// ---------- ƒ‰ƒCƒgˆ— ---------- // 
-		// ƒ‰ƒCƒg‹¤’Êˆ—
+		// ---------- ãƒ©ã‚¤ãƒˆå‡¦ç† ---------- // 
+		// ãƒ©ã‚¤ãƒˆå…±é€šå‡¦ç†
 		CBLight lightData{};
 		int lightSum = 0;
 
@@ -124,7 +124,7 @@ namespace ecs {
 			++lightSum;
 
 #if defined(_DEBUG) || defined(DEBUG)
-			// ƒ‰ƒCƒg‚ÌˆÊ’u‚ÉŠÛ‚ğ•`‰æB
+			// ãƒ©ã‚¤ãƒˆã®ä½ç½®ã«ä¸¸ã‚’æç”»ã€‚
 			auto debugRender = ecs_.GetSystem<DebugRenderSystem>();
 			debugRender->DrawSphere(tf);
 #endif // defined(_DEBUG) || defined(DEBUG)
@@ -132,32 +132,32 @@ namespace ecs {
 
 		lightData.lightCount = lightSum;
 
-		// SRVƒZƒbƒg
+		// SRVã‚»ãƒƒãƒˆ
 		ID3D11ShaderResourceView* srv = depthSystem->GetShadowMapSRVs();
 		context.PSSetShaderResources(0, 1, &srv);
 
-		// ƒTƒ“ƒvƒ‰[ƒZƒbƒg
+		// ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ã‚»ãƒƒãƒˆ
 		auto shadowSampler = depthSystem->GetShadowSampler();
 		context.PSSetSamplers(0, 1, &shadowSampler);
 
-		// ƒoƒbƒ`ˆ—
-		opaque_batches_.clear();	// ƒoƒbƒ`ƒNƒŠƒA
+		// ãƒãƒƒãƒå‡¦ç†
+		opaque_batches_.clear();	// ãƒãƒƒãƒã‚¯ãƒªã‚¢
 		transparent_batches_.clear();
 		auto camPos = ecs_.GetComponent<Transform>(camEntities[0])->GetWorldPosition();
-		CollectBatches(camPos);	// ƒoƒbƒ`ûW
-		UpdateBatches();	// ƒoƒbƒ`XV
+		CollectBatches(camPos);	// ãƒãƒƒãƒåé›†
+		UpdateBatches();	// ãƒãƒƒãƒæ›´æ–°
 
-		// ƒƒCƒ“ƒpƒX
+		// ãƒ¡ã‚¤ãƒ³ãƒ‘ã‚¹
 		RenderMainPass(lightData);
 	}
 
 
 
 	/**
-	 * @brief ƒoƒbƒ`ûW
+	 * @brief ãƒãƒƒãƒåé›†
 	 *
-	 * Mesh‚Ì’¸“_ƒoƒbƒtƒ@‚ÆƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ª“¯‚¶‚à‚Ì‚ğ‚Ü‚Æ‚ß‚Äƒoƒbƒ`‰»‚·‚é
-	 * ƒCƒ“ƒXƒ^ƒ“ƒXƒf[ƒ^‚ÍŠeEntity‚ÌTransform‚©‚çƒ[ƒ‹ƒhs—ñ‚ğæ“¾‚µ‚ÄŠi”[‚·‚é
+	 * Meshã®é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã¨ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ãŒåŒã˜ã‚‚ã®ã‚’ã¾ã¨ã‚ã¦ãƒãƒƒãƒåŒ–ã™ã‚‹
+	 * ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒ‡ãƒ¼ã‚¿ã¯å„Entityã®Transformã‹ã‚‰ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ã‚’å–å¾—ã—ã¦æ ¼ç´ã™ã‚‹
 	 */
 	void RenderSystem::CollectBatches(const DirectX::XMFLOAT3& _camPos)
 	{
@@ -178,7 +178,7 @@ namespace ecs {
 		};
 		std::unordered_map<Key, size_t, KeyHash> map;
 
-		// Entityˆê——‚ğ‘–¸‚µ‚Äƒoƒbƒ`‰» // todo: –ˆƒtƒŒ[ƒ€‘SEntity‚É‘Î‚µ‚Äˆ—‚·‚é‚Ì‚Í‚ ‚Ü‚è‚É‚à–³‘Ê‚È‚Ì‚ÅA·•ªXV‚Æ‚©‚É‚µ‚½‚¢B
+		// Entityä¸€è¦§ã‚’èµ°æŸ»ã—ã¦ãƒãƒƒãƒåŒ– // todo: æ¯ãƒ•ãƒ¬ãƒ¼ãƒ å…¨Entityã«å¯¾ã—ã¦å‡¦ç†ã™ã‚‹ã®ã¯ã‚ã¾ã‚Šã«ã‚‚ç„¡é§„ãªã®ã§ã€å·®åˆ†æ›´æ–°ã¨ã‹ã«ã—ãŸã„ã€‚
 		for (auto& e : entities_) {
 			auto mesh = ecs_.GetComponent<MeshRenderer>(e);
 			auto tf = ecs_.GetComponent<ecs::Transform>(e);
@@ -186,7 +186,7 @@ namespace ecs {
 			auto& mr = engine_.GetMeshRegistry();
 			auto meshData = mr.Get(mesh->handle);
 
-			// todo: ƒ}ƒeƒŠƒAƒ‹‚©‚çpso‚ğæ“¾‚·‚é‚Â‚­‚è‚É‚·‚é
+			// todo: ãƒãƒ†ãƒªã‚¢ãƒ«ã‹ã‚‰psoã‚’å–å¾—ã™ã‚‹ã¤ãã‚Šã«ã™ã‚‹
 			// auto& material = ecs_.GetComponent<Material>(e);
 			auto psoKey = dx3d::BuildPipelineKey(
 				dx3d::VertexShaderKind::Instanced,
@@ -210,11 +210,11 @@ namespace ecs {
 
 			struct Key key { meshData->vb.get(), meshData->ib.get(), psoKey };
 			size_t batchIndex{};
-			// Šù‘¶‚Ìƒoƒbƒ`
+			// æ—¢å­˜ã®ãƒãƒƒãƒ
 			if (auto it = map.find(key); it != map.end()) {
 				batchIndex = it->second;
 			}
-			// V‚µ‚¢ƒoƒbƒ`
+			// æ–°ã—ã„ãƒãƒƒãƒ
 			else {
 				batchIndex = targetBatches->size();
 				map.emplace(key, batchIndex);
@@ -228,13 +228,13 @@ namespace ecs {
 					});
 			}
 
-			// ƒCƒ“ƒXƒ^ƒ“ƒXƒf[ƒ^’Ç‰Á
+			// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒ‡ãƒ¼ã‚¿è¿½åŠ 
             dx3d::InstanceDataMain dm{};
 			dm.world = tf->world;
-			dm.color = { 1, 1, 1, 1 };	// todo: FÀ‘•Ÿ‘æAQÆ‚·‚é‚æ‚¤‚É
+			dm.color = { 1, 1, 1, 1 };	// todo: è‰²å®Ÿè£…æ¬¡ç¬¬ã€å‚ç…§ã™ã‚‹ã‚ˆã†ã«
             (*targetBatches)[batchIndex].instances.emplace_back(dm);
 
-			// ”¼“§–¾‚È‚ç
+			// åŠé€æ˜ãªã‚‰
 			if (psoKey.GetBlend() == dx3d::BlendMode::Alpha) {
 				DirectX::XMVECTOR pos = tf->GetWorldPositionV();
 				DirectX::XMVECTOR camPos = DirectX::XMLoadFloat3(&_camPos);
@@ -247,7 +247,7 @@ namespace ecs {
 
 	void RenderSystem::UpdateBatches()
 	{
-		// ‘ƒCƒ“ƒXƒ^ƒ“ƒX”
+		// ç·ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹æ•°
 		size_t totalInstance = 0;
 		for (auto& b : opaque_batches_) {
 			totalInstance += b.instances.size();
@@ -255,9 +255,9 @@ namespace ecs {
 		for (auto& b : transparent_batches_) {
 			totalInstance += b.instances.size();
 		}
-		if (totalInstance == 0) { return; } // •`‰æ‚·‚é‚à‚Ì‚ª‚È‚¢
+		if (totalInstance == 0) { return; } // æç”»ã™ã‚‹ã‚‚ã®ãŒãªã„
 
-		// ƒCƒ“ƒXƒ^ƒ“ƒXƒoƒbƒtƒ@‚Ìì¬‚Ü‚½‚ÍƒŠƒTƒCƒY
+		// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ä½œæˆã¾ãŸã¯ãƒªã‚µã‚¤ã‚º
 		CreateOrResizeInstanceBufferMain(totalInstance);
 
 		std::vector<dx3d::InstanceDataMain> instances;
@@ -265,7 +265,7 @@ namespace ecs {
 
 		size_t cursor = 0;
 
-		// ƒCƒ“ƒXƒ^ƒ“ƒXƒf[ƒ^‚ğƒCƒ“ƒXƒ^ƒ“ƒXƒoƒbƒtƒ@—p‚É•ÏŠ·‚µ‚ÄŠi”[
+		// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒ‡ãƒ¼ã‚¿ã‚’ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒƒãƒ•ã‚¡ç”¨ã«å¤‰æ›ã—ã¦æ ¼ç´
 		for (auto& b : opaque_batches_) {
 			b.instanceOffset = cursor;
 			instances.insert(instances.end(), b.instances.begin(), b.instances.end());
@@ -277,7 +277,7 @@ namespace ecs {
 			cursor += b.instances.size();
 		}
 
-		// ƒCƒ“ƒXƒ^ƒ“ƒXƒoƒbƒtƒ@‚Ìì¬
+		// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ä½œæˆ
 		{
 			dx3d::VertexBufferDesc desc{
 				.vertexList = instances.data(),
@@ -292,31 +292,31 @@ namespace ecs {
 	{
 		auto& context = engine_.GetDeferredContext();
 
-		// ƒ‰ƒCƒeƒBƒ“ƒOCBXV
+		// ãƒ©ã‚¤ãƒ†ã‚£ãƒ³ã‚°CBæ›´æ–°
 		cb_lighting_->Update(context, &_lightData, sizeof(_lightData));
-		context.PSSetConstantBuffer(0, *cb_lighting_); // ƒXƒƒbƒg0
+		context.PSSetConstantBuffer(0, *cb_lighting_); // ã‚¹ãƒ­ãƒƒãƒˆ0
 
-		// •s“§–¾ƒIƒuƒWƒFƒNƒg‚Ìƒ\[ƒg
+		// ä¸é€æ˜ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ã‚½ãƒ¼ãƒˆ
 		std::sort(opaque_batches_.begin(), opaque_batches_.end(),
 			[](const auto& _a, const auto& _b) {
 				return _a.key < _b.key;
 			});
-		// •`‰æ
+		// æç”»
 		for (auto& b : opaque_batches_) {
 			if (b.instances.empty()) { continue; }
 
-			// •`‰æ
+			// æç”»
 			engine_.RenderInstanced(*b.vb, *b.ib, *instance_buffer_main_, b.instances.size(), b.instanceOffset, b.key);
 		}
 
-		// “§–¾ƒIƒuƒWƒFƒNƒg‚Ìƒ\[ƒgiƒJƒƒ‰‚©‚ç‰“‚¢‡j
+		// é€æ˜ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ã‚½ãƒ¼ãƒˆï¼ˆã‚«ãƒ¡ãƒ©ã‹ã‚‰é ã„é †ï¼‰
 		std::sort(transparent_batches_.begin(), transparent_batches_.end(),
 			[](const auto& _a, const auto& _b) {
-				return _a.sortKey > _b.sortKey; // ~‡ƒ\[ƒg
+				return _a.sortKey > _b.sortKey; // é™é †ã‚½ãƒ¼ãƒˆ
 			});
 		for (auto& b : transparent_batches_) {
 			if (b.instances.empty()) { continue; }
-			// •`‰æ
+			// æç”»
 			engine_.RenderInstanced(*b.vb, *b.ib, *instance_buffer_main_, b.instances.size(), b.instanceOffset, b.key);
 		}
 
@@ -324,8 +324,8 @@ namespace ecs {
 	}
 
 	/**
-	 * @brief ƒCƒ“ƒXƒ^ƒ“ƒXƒoƒbƒtƒ@‚Ìì¬‚Ü‚½‚ÍƒŠƒTƒCƒY
-	 * @param _requiredInstanceCapacity •K—v‚ÈƒCƒ“ƒXƒ^ƒ“ƒX”
+	 * @brief ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ä½œæˆã¾ãŸã¯ãƒªã‚µã‚¤ã‚º
+	 * @param _requiredInstanceCapacity å¿…è¦ãªã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹æ•°
 	 */
 	void RenderSystem::CreateOrResizeInstanceBufferMain(size_t _requiredInstanceCapacity)
 	{

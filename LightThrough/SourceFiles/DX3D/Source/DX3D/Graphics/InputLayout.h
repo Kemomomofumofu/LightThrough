@@ -1,7 +1,7 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file InputLayout.h
- * @brief InputLayout ƒ‰ƒbƒp & ©“®¶¬
+ * @brief InputLayout ãƒ©ãƒƒãƒ‘ & è‡ªå‹•ç”Ÿæˆ
  */
 
 #include <DX3D/Graphics/GraphicsResource.h>
@@ -11,8 +11,8 @@
 namespace dx3d {
 
 	struct InputLayoutDesc {
-		VertexShaderSignaturePtr signature;   ///< ‰ğÍ‘ÎÛ‚Ì’¸“_ƒVƒF[ƒ_ƒVƒOƒlƒ`ƒƒ
-		const char* instancePrefix = "INSTANCE_";	///< ƒCƒ“ƒXƒ^ƒ“ƒXƒf[ƒ^‚ÌƒZƒ}ƒ“ƒeƒBƒNƒX‚ÌƒvƒŒƒtƒBƒbƒNƒX
+		VertexShaderSignaturePtr signature;   ///< è§£æå¯¾è±¡ã®é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ã‚·ã‚°ãƒãƒãƒ£
+		const char* instancePrefix = "INSTANCE_";	///< ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒ‡ãƒ¼ã‚¿ã®ã‚»ãƒãƒ³ãƒ†ã‚£ã‚¯ã‚¹ã®ãƒ—ãƒ¬ãƒ•ã‚£ãƒƒã‚¯ã‚¹
 	};
 
 	class InputLayout final : public GraphicsResource {

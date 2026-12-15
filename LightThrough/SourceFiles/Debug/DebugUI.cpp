@@ -1,41 +1,41 @@
-/**
+ï»¿/**
  * @file DebugUI.cpp
- * @brief ImGui‚ğg‚Á‚½ƒfƒoƒbƒOƒNƒ‰ƒX
+ * @brief ImGuiã‚’ä½¿ã£ãŸãƒ‡ãƒãƒƒã‚°ã‚¯ãƒ©ã‚¹
  * @author Arima Keita
  * @date 2025-09-15
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Debug/DebugUI.h>
 
 namespace debug {
 	std::vector<std::function<void(void)>> debug::DebugUI::debug_functions_{};
 
 	/**
-	 * @brief ImGui‚Ì‰Šú‰»
-	 * @param _device D3D11ƒfƒoƒCƒX
-	 * @param _context D3D11ƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg
+	 * @brief ImGuiã®åˆæœŸåŒ–
+	 * @param _device D3D11ãƒ‡ãƒã‚¤ã‚¹
+	 * @param _context D3D11ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆ
 	 */
 	void DebugUI::Init(ID3D11Device* _device, ID3D11DeviceContext* _context, void* _hwnd)
 	{
 #if defined(DEBUG) || defined(_DEBUG)
-		// ImGui‚Ì‰Šú‰»
+		// ImGuiã®åˆæœŸåŒ–
 		IMGUI_CHECKVERSION();
 		ImGui::CreateContext();
 		ImGuiIO& io = ImGui::GetIO(); (void)io;
-		io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;     // ƒL[ƒ{[ƒh‚É‚æ‚éƒiƒrƒQ[ƒVƒ‡ƒ“‚ğ—LŒø‰»
-		// ImGui‚ÌƒXƒ^ƒCƒ‹
-		ImGui::StyleColorsDark();		// ƒ_[ƒN
-		//ImGui::StyleColorsLight();	// ƒ‰ƒCƒg
+		io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;     // ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã«ã‚ˆã‚‹ãƒŠãƒ“ã‚²ãƒ¼ã‚·ãƒ§ãƒ³ã‚’æœ‰åŠ¹åŒ–
+		// ImGuiã®ã‚¹ã‚¿ã‚¤ãƒ«
+		ImGui::StyleColorsDark();		// ãƒ€ãƒ¼ã‚¯
+		//ImGui::StyleColorsLight();	// ãƒ©ã‚¤ãƒˆ
 
-		// ImGui‚ÌƒoƒbƒNƒGƒ“ƒh‰Šú‰»
+		// ImGuiã®ãƒãƒƒã‚¯ã‚¨ãƒ³ãƒ‰åˆæœŸåŒ–
 		ImGui_ImplWin32_Init(_hwnd);
 		ImGui_ImplDX11_Init(_device, _context);
 #endif // DEBUG || _DEBUG
 	}
 	/**
-	 * @brief ƒfƒoƒbƒOŠÖ”‚Ì“o˜^
-	 * @param _func “o˜^‚·‚éŠÖ”
+	 * @brief ãƒ‡ãƒãƒƒã‚°é–¢æ•°ã®ç™»éŒ²
+	 * @param _func ç™»éŒ²ã™ã‚‹é–¢æ•°
 	 */
 	void DebugUI::ResistDebugFunction(std::function<void(void)> _func)
 	{
@@ -45,35 +45,35 @@ namespace debug {
 
 	}
 	/**
-	 * @brief ƒfƒoƒbƒOUI‚Ì•`‰æ
+	 * @brief ãƒ‡ãƒãƒƒã‚°UIã®æç”»
 	 */
 	void DebugUI::Render()
 	{
 #if defined(DEBUG) || defined(_DEBUG)
-		ImGui_ImplDX11_CreateDeviceObjects();	// ‚È‚º‚©‚±‚ê‚ğ–¾¦“I‚ÉŒÄ‚Ño‚³‚È‚¢‚ÆƒtƒHƒ“ƒg‚ª•ö‚ê‚é
+		ImGui_ImplDX11_CreateDeviceObjects();	// ãªãœã‹ã“ã‚Œã‚’æ˜ç¤ºçš„ã«å‘¼ã³å‡ºã•ãªã„ã¨ãƒ•ã‚©ãƒ³ãƒˆãŒå´©ã‚Œã‚‹
 
 		ImGui_ImplDX11_NewFrame();
 		ImGui_ImplWin32_NewFrame();
 		ImGui::NewFrame();
 
-		// ƒfƒoƒbƒOî•ñ‚Ì•\¦
+		// ãƒ‡ãƒãƒƒã‚°æƒ…å ±ã®è¡¨ç¤º
 		ImGui::Begin("Debug Information");
 		ImGuiIO& io = ImGui::GetIO();
 		ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / io.Framerate, io.Framerate);
 		ImGui::End();
 
-		// “o˜^‚³‚ê‚½ƒfƒoƒbƒOŠÖ”‚ÌÀs
+		// ç™»éŒ²ã•ã‚ŒãŸãƒ‡ãƒãƒƒã‚°é–¢æ•°ã®å®Ÿè¡Œ
 		for (auto& func : debug_functions_) {
 			func();
 		}
-		// •`‰æ
+		// æç”»
 		ImGui::ShowMetricsWindow();
 		ImGui::Render();
 		ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
 #endif // DEBUG || _DEBUG
 	}
 	/**
-	 * @brief ƒfƒoƒbƒOUI‚Ì”jŠü
+	 * @brief ãƒ‡ãƒãƒƒã‚°UIã®ç ´æ£„
 	 */
 	void DebugUI::DisposeUI()
 	{

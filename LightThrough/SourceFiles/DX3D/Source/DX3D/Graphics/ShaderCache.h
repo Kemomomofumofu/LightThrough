@@ -1,10 +1,10 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file ShaderCache.h
- * @brief ƒVƒF[ƒ_[‚ğƒLƒƒƒbƒVƒ…‚·‚éƒNƒ‰ƒX
+ * @brief ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚’ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã™ã‚‹ã‚¯ãƒ©ã‚¹
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <unordered_map>
 #include <wrl/client.h>
 #include <DX3D/Graphics/GraphicsResource.h>
@@ -14,13 +14,13 @@
 
 namespace dx3d {
 
-	// ƒVƒF[ƒ_[‚Ìí—Ş
+	// ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ç¨®é¡
 	enum class VertexShaderKind : uint8_t;
 	enum class PixelShaderKind : uint8_t;
 	enum class ComputeShaderKind : uint8_t;
 
 	/**
-	 * @brief ƒVƒF[ƒ_[ƒtƒ@ƒCƒ‹‚ÌƒpƒX
+	 * @brief ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒ•ã‚¡ã‚¤ãƒ«ã®ãƒ‘ã‚¹
 	 */
 	struct ShaderSourcePaths {
 		// Vertex Shader
@@ -42,18 +42,18 @@ namespace dx3d {
 	};
 
 	/**
-	 * @brief ƒVƒF[ƒ_[‚ğƒLƒƒƒbƒVƒ…‚·‚éƒNƒ‰ƒX
+	 * @brief ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚’ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã™ã‚‹ã‚¯ãƒ©ã‚¹
 	 */
 	class ShaderCache : public GraphicsResource {
 	public:
-		// VS—pƒGƒ“ƒgƒŠiSignature + Layout ‚àˆê‚É‚Âj
+		// VSç”¨ã‚¨ãƒ³ãƒˆãƒªï¼ˆSignature + Layout ã‚‚ä¸€ç·’ã«æŒã¤ï¼‰
 		struct VSEntry {
 			ShaderBinaryPtr binary{};
 			VertexShaderSignaturePtr signature{};
 			InputLayoutPtr layout{};
 		};
 
-		// CS—pƒGƒ“ƒgƒŠ
+		// CSç”¨ã‚¨ãƒ³ãƒˆãƒª
 		struct CSEntry {
 			ShaderBinaryPtr binary{};
 			Microsoft::WRL::ComPtr<ID3D11ComputeShader> shader{};
@@ -68,7 +68,7 @@ namespace dx3d {
 			, paths_(_desc.paths) {
 		}
 
-		//! @brief ŠeƒVƒF[ƒ_[‚Ìæ“¾
+		//! @brief å„ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®å–å¾—
 		VSEntry& GetVS(VertexShaderKind _kind);
 		ShaderBinaryPtr GetPS(PixelShaderKind _kind);
 		CSEntry& GetCS(ComputeShaderKind _kind);

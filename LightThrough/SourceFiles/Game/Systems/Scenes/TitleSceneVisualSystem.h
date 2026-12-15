@@ -1,17 +1,17 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file TitleSceneVisualSystem.h
- * @brief ƒ^ƒCƒgƒ‹ƒV[ƒ“‚ÌƒrƒWƒ…ƒAƒ‹XVƒVƒXƒeƒ€
+ * @brief ã‚¿ã‚¤ãƒˆãƒ«ã‚·ãƒ¼ãƒ³ã®ãƒ“ã‚¸ãƒ¥ã‚¢ãƒ«æ›´æ–°ã‚·ã‚¹ãƒ†ãƒ 
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/ECS/ISystem.h>
 
 namespace ecs {
 	/**
-	 * @brief ƒ^ƒCƒgƒ‹ƒƒjƒ…[‚ÌŒ©‚½–Ú‚ğXV‚·‚éƒVƒXƒeƒ€
-	 * @details TitleSceneItem‚ÆSpriteRenderer‚ğ‚ÂEntity‚ğ‘ÎÛ‚Æ‚µA
-	 *          ‘I‘ğó‘Ô‚É‰‚¶‚ÄƒXƒvƒ‰ƒCƒg‚ÌF‚ğ•ÏX‚·‚éB
+	 * @brief ã‚¿ã‚¤ãƒˆãƒ«ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã®è¦‹ãŸç›®ã‚’æ›´æ–°ã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ 
+	 * @details TitleSceneItemã¨SpriteRendererã‚’æŒã¤Entityã‚’å¯¾è±¡ã¨ã—ã€
+	 *          é¸æŠçŠ¶æ…‹ã«å¿œã˜ã¦ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆã®è‰²ã‚’å¤‰æ›´ã™ã‚‹ã€‚
 	 */
 	class TitleSceneVisualSystem : public ISystem {
 	public:
@@ -21,6 +21,6 @@ namespace ecs {
 		virtual void Update(float _dt) override;
 
 	private:
-		float pulse_time_ = 0.0f;	// ‘I‘ğ’†ƒ{ƒ^ƒ“‚Ì“_–Å—pƒ^ƒCƒ}[
+		float pulse_time_ = 0.0f;	// é¸æŠä¸­ãƒœã‚¿ãƒ³ã®ç‚¹æ»…ç”¨ã‚¿ã‚¤ãƒãƒ¼
 	};
 }

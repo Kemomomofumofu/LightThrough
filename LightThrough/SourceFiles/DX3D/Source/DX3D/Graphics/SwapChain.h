@@ -1,6 +1,6 @@
-#pragma once
+ï»¿#pragma once
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Graphics/GraphicsResource.h>
 
 namespace dx3d {
@@ -20,7 +20,7 @@ namespace dx3d {
 		Microsoft::WRL::ComPtr<ID3D11Texture2D> GetBackBufferTexture() const;
 		ID3D11RenderTargetView* GetBackBufferRTV() const noexcept { return rtv_.Get(); }
 
-		//25-11-05 todo: ‰¼‚Å‚±‚±‚É’u‚¢‚Æ‚­BÅI“I‚É‚ÍPipelineState‚É“‡‚·‚é‚Ì‚ªŠÛ‚»‚¤B
+		//25-11-05 todo: ä»®ã§ã“ã“ã«ç½®ã„ã¨ãã€‚æœ€çµ‚çš„ã«ã¯PipelineStateã«çµ±åˆã™ã‚‹ã®ãŒä¸¸ãã†ã€‚
 		Microsoft::WRL::ComPtr<ID3D11Texture2D> depth_tex_{};
 		Microsoft::WRL::ComPtr<ID3D11DepthStencilView> dsv_{};
 
@@ -28,14 +28,14 @@ namespace dx3d {
 	private:
 		void ReloadBuffers();
 	private:
-		Microsoft::WRL::ComPtr<IDXGISwapChain> swap_chain_{};	// ƒXƒƒbƒvƒ`ƒFƒCƒ“
-		Microsoft::WRL::ComPtr<ID3D11RenderTargetView> rtv_{};	// ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒgƒrƒ…[
+		Microsoft::WRL::ComPtr<IDXGISwapChain> swap_chain_{};	// ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³
+		Microsoft::WRL::ComPtr<ID3D11RenderTargetView> rtv_{};	// ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãƒ“ãƒ¥ãƒ¼
 
 
 
-		Rect size_{};		// ƒEƒBƒ“ƒhƒEƒTƒCƒY
+		Rect size_{};		// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚º
 
-		// [ToDo] ‚¢‚Â‚©ˆË‘¶«‚ğ’“ü‚·‚é‚±‚Æ‚Åfriend‚ğ‚È‚­‚µ‚½‚¢...
+		// [ToDo] ã„ã¤ã‹ä¾å­˜æ€§ã‚’æ³¨å…¥ã™ã‚‹ã“ã¨ã§friendã‚’ãªãã—ãŸã„...
 		friend class DeviceContext;
 	};
 }

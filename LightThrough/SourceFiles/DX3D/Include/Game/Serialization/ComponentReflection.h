@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file ComponentReflection.h
- * @brief ƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌƒŠƒtƒŒƒNƒVƒ‡ƒ“
+ * @brief ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ãƒªãƒ•ãƒ¬ã‚¯ã‚·ãƒ§ãƒ³
  * @author Arima Keita
  * @date 2025-10-06
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <tuple>
 #include <string_view>
 #include <unordered_map>
@@ -27,12 +27,12 @@ namespace ecs_serial {
 	using json = nlohmann::json;
 
 	/**
-	 * @brief ƒtƒB[ƒ‹ƒhƒtƒ‰ƒO
+	 * @brief ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰ãƒ•ãƒ©ã‚°
 	 */
 	enum class FieldFlag : uint8_t
 	{
-		Serialize  = 1 << 0,  // JSON•Û‘¶‘ÎÛ
-		Inspect    = 1 << 1,  // ImGui•\¦‘ÎÛ
+		Serialize  = 1 << 0,  // JSONä¿å­˜å¯¾è±¡
+		Inspect    = 1 << 1,  // ImGuiè¡¨ç¤ºå¯¾è±¡
 		All        = Serialize | Inspect,
 	};
 
@@ -47,20 +47,20 @@ namespace ecs_serial {
 	}
 
 	/**
-	 * @brief ƒtƒB[ƒ‹ƒhî•ñ
-	 * @tparam T		eŒ^(Component)
-	 * @tparam MemberT	ƒƒ“ƒoŒ^
+	 * @brief ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰æƒ…å ±
+	 * @tparam T		è¦ªå‹(Component)
+	 * @tparam MemberT	ãƒ¡ãƒ³ãƒå‹
 	 */
 	template<class T, class MemberT>
 	struct FieldInfo
 	{
-		std::string_view name;	// jsonƒL[/ƒtƒB[ƒ‹ƒh–¼
-		MemberT T::* member;	// ƒƒ“ƒoƒ|ƒCƒ“ƒ^
-		FieldFlag flags = FieldFlag::All;	// ƒtƒ‰ƒO
+		std::string_view name;	// jsonã‚­ãƒ¼/ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰å
+		MemberT T::* member;	// ãƒ¡ãƒ³ãƒãƒã‚¤ãƒ³ã‚¿
+		FieldFlag flags = FieldFlag::All;	// ãƒ•ãƒ©ã‚°
 	};
 
 	/**
-	 * @brief Œ^‚ÌƒŠƒtƒŒƒNƒVƒ‡ƒ“î•ñ
+	 * @brief å‹ã®ãƒªãƒ•ãƒ¬ã‚¯ã‚·ãƒ§ãƒ³æƒ…å ±
 	 * @tparam T
 	 */
 	template<class T>
@@ -72,14 +72,14 @@ namespace ecs_serial {
 
 
 	/**
-	 * @brief ƒRƒ“ƒ|[ƒlƒ“ƒgƒŒƒWƒXƒgƒŠƒNƒ‰ƒX
+	 * @brief ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãƒ¬ã‚¸ã‚¹ãƒˆãƒªã‚¯ãƒ©ã‚¹
 	 *
-	 * SceneJson‚É‹L˜^‚³‚ê‚½ComponentName‚©‚ç“®“I‚ÉAddComponent‚ğŒÄ‚Ô
+	 * SceneJsonã«è¨˜éŒ²ã•ã‚ŒãŸComponentNameã‹ã‚‰å‹•çš„ã«AddComponentã‚’å‘¼ã¶
 	 */
 	class ComponentRegistry
 	{
 	public:
-		// ŒÄ‚Ño‚µƒ‰ƒbƒp
+		// å‘¼ã³å‡ºã—ãƒ©ãƒƒãƒ‘
 		using AddFunc = std::function<void(ecs::Coordinator&, ecs::Entity, const json&)>;
 		using HasFunc = std::function<bool(ecs::Coordinator&, ecs::Entity)>;
 		using ToJsonFunc = std::function<json(ecs::Coordinator&, ecs::Entity)>;
@@ -91,13 +91,13 @@ namespace ecs_serial {
 			AddFunc     add{};
 			HasFunc     has{};
 			ToJsonFunc  toJson{};
-			InspectFunc inspect{};   // ImGui•`‰æŠÖ”
-			RemoveFunc  remove{};    // ƒRƒ“ƒ|[ƒlƒ“ƒgíœŠÖ”
+			InspectFunc inspect{};   // ImGuiæç”»é–¢æ•°
+			RemoveFunc  remove{};    // ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆå‰Šé™¤é–¢æ•°
 		};
 
 		/**
-		 * @brief ƒVƒ“ƒOƒ‹ƒgƒ“æ“¾
-		 * @return ƒCƒ“ƒXƒ^ƒ“ƒX
+		 * @brief ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³å–å¾—
+		 * @return ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 		 */
 		static ComponentRegistry& Get()
 		{
@@ -106,7 +106,7 @@ namespace ecs_serial {
 		}
 
 		/**
-		 * @brief –¼‘O‚Æ‘SŠÖ”‚ğ“o˜^
+		 * @brief åå‰ã¨å…¨é–¢æ•°ã‚’ç™»éŒ²
 		 */
 		void Register(std::string_view _name, AddFunc _add, HasFunc _has,
 		              ToJsonFunc _toJson, InspectFunc _inspect, RemoveFunc _remove)
@@ -119,14 +119,14 @@ namespace ecs_serial {
 		}
 
 		/**
-		* @brief –¼‘O‚ª‘¶İ‚·‚ê‚ÎƒRƒ“ƒ|[ƒlƒ“ƒg‚ğ’Ç‰Á
-		* @return ’Ç‰Á‚Å‚«‚½: true, ‚Å‚«‚È‚¢: false
+		* @brief åå‰ãŒå­˜åœ¨ã™ã‚Œã°ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’è¿½åŠ 
+		* @return è¿½åŠ ã§ããŸ: true, ã§ããªã„: false
 		*/
 		[[nodiscard]] bool AddIfExists(ecs::Coordinator& _coord, ecs::Entity _e, std::string_view _name, const json& _data)
 		{
 			auto it = registry_.find(std::string(_name));
 			if (it == registry_.end()) {
-				DebugLogWarning("[ComponentReflection] ‘¶İ‚µ‚È‚¢Component: '{}'", _name);
+				DebugLogWarning("[ComponentReflection] å­˜åœ¨ã—ãªã„Component: '{}'", _name);
 				return false;
 			}
 
@@ -147,8 +147,8 @@ namespace ecs_serial {
 		}
 
 		/**
-		 * @brief “o˜^‚³‚ê‚Ä‚¢‚é‘SƒGƒ“ƒgƒŠ‚ğæ“¾
-		 * @return ƒGƒ“ƒgƒŠƒ}ƒbƒv
+		 * @brief ç™»éŒ²ã•ã‚Œã¦ã„ã‚‹å…¨ã‚¨ãƒ³ãƒˆãƒªã‚’å–å¾—
+		 * @return ã‚¨ãƒ³ãƒˆãƒªãƒãƒƒãƒ—
 		 */
 		const std::unordered_map<std::string, Entry>& GetAllEntries() const
 		{
@@ -160,7 +160,7 @@ namespace ecs_serial {
 			auto it = registry_.find(_name);
 			if (it == registry_.end()) { return false; }
 
-			// ƒfƒtƒHƒ‹ƒg“o˜^
+			// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆç™»éŒ²
 			it->second.add(_coord, _e, json::object());
 			return true;
 
@@ -177,7 +177,7 @@ namespace ecs_serial {
 	json Serialize(const T& _src);
 
 
-	// tuple for_each ƒwƒ‹ƒp[
+	// tuple for_each ãƒ˜ãƒ«ãƒ‘ãƒ¼
 	template<class Tuple, class F, std::size_t... I>
 	constexpr void for_each_impl(Tuple&& _t, F&& _f, std::index_sequence<I...>)
 	{
@@ -191,13 +191,13 @@ namespace ecs_serial {
 			std::make_index_sequence<std::tuple_size_v<std::decay_t<Tuple>>>{});
 	}
 
-	// std::array ”»’èƒwƒ‹ƒp[
+	// std::array åˆ¤å®šãƒ˜ãƒ«ãƒ‘ãƒ¼
 	template<class T> struct is_std_array : std::false_type {};
 	template<class U, std::size_t N> struct is_std_array<std::array<U, N>> : std::true_type {};
 	template<class T> inline constexpr bool is_std_array_v = is_std_array<T>::value;
 
 
-	// Vec2, Vec3, Vec4 ”»’èƒwƒ‹ƒp[
+	// Vec2, Vec3, Vec4 åˆ¤å®šãƒ˜ãƒ«ãƒ‘ãƒ¼
 	template<class T>
 	concept Vec2Like = requires(T _v)
 	{
@@ -221,16 +221,16 @@ namespace ecs_serial {
 		{ _v.z } -> std::convertible_to<float>;
 	};
 
-	// static_assert —pƒwƒ‹ƒp[
+	// static_assert ç”¨ãƒ˜ãƒ«ãƒ‘ãƒ¼
 	template<class> inline constexpr bool always_false_v = false;
 
 	/**
-	 * @brief JSON‚©‚çŒ^T‚É‘ã“ü(Deserialize)
+	 * @brief JSONã‹ã‚‰å‹Tã«ä»£å…¥(Deserialize)
 	 */
 	template<class T>
 	inline void assign_value(T& _dst, const json& _j)
 	{
-		// ZpŒ^/bool
+		// ç®—è¡“å‹/bool
 		if constexpr (std::is_arithmetic_v<T> || std::is_same_v<T, bool>) {
 			_dst = _j.get<T>();
 		}
@@ -239,11 +239,11 @@ namespace ecs_serial {
 			using UT = std::underlying_type_t<T>;
 			_dst = static_cast<T>(_j.get<UT>());
 		}
-		// •¶š—ñ
+		// æ–‡å­—åˆ—
 		else if constexpr (std::is_same_v<T, std::string>) {
 			_dst = _j.get<std::string>();
 		}
-		// C”z—ñ
+		// Cé…åˆ—
 		else if constexpr (std::is_array_v<T>) {
 			using Elem = std::remove_extent_t<T>;
 			for (size_t i = 0; i < std::extent_v<T>; ++i) {
@@ -256,7 +256,7 @@ namespace ecs_serial {
 				assign_value(_dst[i], _j.at(i));
 			}
 		}
-		// —v‘f‚ªl‚Â‚Ì‚à‚Ì
+		// è¦ç´ ãŒå››ã¤ã®ã‚‚ã®
 		else if constexpr (Vec4Like<T>) {
 			if (_j.is_object()) {
 				_dst.x = _j.value("x", 0.0f);
@@ -272,7 +272,7 @@ namespace ecs_serial {
 				_dst.w = _j.size() > 3 ? _j.at(3).get<float>() : 1.0f;
 			}
 		}
-		// —v‘f‚ªO‚Â‚Ì‚à‚Ì
+		// è¦ç´ ãŒä¸‰ã¤ã®ã‚‚ã®
 		else if constexpr (Vec3Like<T>) {
 			if (_j.is_object()) {
 				_dst.x = _j.value("x", 0.0f);
@@ -295,21 +295,21 @@ namespace ecs_serial {
 				_dst.y = _j.size() > 1 ? _j.at(1).get<float>() : 0.0f;
 			}
 		}
-		// ƒNƒ‰ƒXŒ^
+		// ã‚¯ãƒ©ã‚¹å‹
 		else if constexpr (std::is_class_v<T>) {
 			_dst = Deserialize<T>(_j);
 		}
-		// ‚Ç‚ê‚Å‚à‚È‚¢
+		// ã©ã‚Œã§ã‚‚ãªã„
 		else {
-			static_assert(always_false_v<T>, "[ComponentReflection.h] –¢‘Î‰‚ÌŒ^‚ª‚ ‚è‚Ü‚·");
+			static_assert(always_false_v<T>, "[ComponentReflection.h] æœªå¯¾å¿œã®å‹ãŒã‚ã‚Šã¾ã™");
 		}
 	}
 
-	// ƒVƒŠƒAƒ‰ƒCƒY‚Åg‚¤
+	// ã‚·ãƒªã‚¢ãƒ©ã‚¤ã‚ºã§ä½¿ã†
 	template<class T>
 	inline json to_json_value(const T& _src)
 	{
-		// ZpŒ^/bool
+		// ç®—è¡“å‹/bool
 		if constexpr (std::is_arithmetic_v<T> || std::is_same_v<T, bool>) {
 			return json(_src);
 		}
@@ -317,11 +317,11 @@ namespace ecs_serial {
 		else if constexpr (std::is_enum_v<T>) {
 			return static_cast<std::underlying_type_t<T>>(_src);
 		}
-		// •¶š—ñ
+		// æ–‡å­—åˆ—
 		else if constexpr (std::is_same_v<T, std::string>) {
 			return json(_src);
 		}
-		// C”z—ñ
+		// Cé…åˆ—
 		else if constexpr (std::is_array_v<T>) {
 			json arr = json::array();
 			for (size_t i = 0; i < std::extent_v<T>; ++i) {
@@ -337,29 +337,29 @@ namespace ecs_serial {
 			}
 			return arr;
 		}
-		// —v‘f‚ªl‚Â‚Ì‚à‚Ì
+		// è¦ç´ ãŒå››ã¤ã®ã‚‚ã®
 		else if constexpr (Vec4Like<T>) {
 			return json{ {"x", _src.x}, {"y", _src.y}, {"z", _src.z}, {"w", _src.w} };
 		}
-		// —v‘f‚ªO‚Â‚Ì‚à‚Ì
+		// è¦ç´ ãŒä¸‰ã¤ã®ã‚‚ã®
 		else if constexpr (Vec3Like<T>) {
 			return json{ {"x", _src.x}, {"y", _src.y}, {"z", _src.z} };
 		}
-		// —v‘f‚ª“ñ‚Â‚Ì‚à‚Ì
+		// è¦ç´ ãŒäºŒã¤ã®ã‚‚ã®
 		else if constexpr (Vec2Like<T>) {
 			return json{ {"x", _src.x}, {"y", _src.y} };
 		}
-		// ƒNƒ‰ƒXŒ^
+		// ã‚¯ãƒ©ã‚¹å‹
 		else if constexpr (std::is_class_v<T>) {
 			return Serialize(_src);
 		}
 		else {
-			static_assert(always_false_v<T>, "[ComponentReflection.h] –¢‘Î‰‚ÌŒ^‚ª‚ ‚è‚Ü‚·");
+			static_assert(always_false_v<T>, "[ComponentReflection.h] æœªå¯¾å¿œã®å‹ãŒã‚ã‚Šã¾ã™");
 		}
 	}
 
 	/**
-	 * @brief ƒIƒuƒWƒFƒNƒg -> JSONiSerializeƒtƒ‰ƒO‚Ì‚ ‚éƒtƒB[ƒ‹ƒh‚Ì‚İj
+	 * @brief ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ -> JSONï¼ˆSerializeãƒ•ãƒ©ã‚°ã®ã‚ã‚‹ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰ã®ã¿ï¼‰
 	 */
 	template<class T>
 	json Serialize(const T& _obj)
@@ -376,7 +376,7 @@ namespace ecs_serial {
 	}
 
 	/**
-	 * @brief JSON -> ƒIƒuƒWƒFƒNƒgiSerializeƒtƒ‰ƒO‚Ì‚ ‚éƒtƒB[ƒ‹ƒh‚Ì‚İj
+	 * @brief JSON -> ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆï¼ˆSerializeãƒ•ãƒ©ã‚°ã®ã‚ã‚‹ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰ã®ã¿ï¼‰
 	 */
 	template<class T>
 	T Deserialize(const json& _j)
@@ -397,10 +397,10 @@ namespace ecs_serial {
 
 
 
-// ---------- ƒŠƒtƒŒƒNƒVƒ‡ƒ“’è‹`ƒ}ƒNƒ ---------- // 
+// ---------- ãƒªãƒ•ãƒ¬ã‚¯ã‚·ãƒ§ãƒ³å®šç¾©ãƒã‚¯ãƒ­ ---------- // 
 /**
- * @brief Œ^“Áê‰»ŠJn
- * —á:
+ * @brief å‹ç‰¹æ®ŠåŒ–é–‹å§‹
+ * ä¾‹:
  *   ECS_REFLECT_BEGIN(Transform)
  *     ECS_REFLECT_FIELD(position),
  *     ECS_REFLECT_FIELD(scale)
@@ -414,35 +414,35 @@ template<> struct ecs_serial::TypeReflection<Type> { \
 		return std::make_tuple(
 
  /**
-  * @brief ƒtƒB[ƒ‹ƒh—ñ‹“ƒ}ƒNƒi•Û‘¶ + •\¦j
+  * @brief ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰åˆ—æŒ™ãƒã‚¯ãƒ­ï¼ˆä¿å­˜ + è¡¨ç¤ºï¼‰
   */
 #define ECS_REFLECT_FIELD(Member) \
 		ecs_serial::FieldInfo<This, decltype(This::Member)>{ \
 			std::string_view(#Member), &This::Member, ecs_serial::FieldFlag::All }
 
 /**
- * @brief •\¦ê—pƒtƒB[ƒ‹ƒhi•Û‘¶‚³‚ê‚È‚¢j
+ * @brief è¡¨ç¤ºå°‚ç”¨ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰ï¼ˆä¿å­˜ã•ã‚Œãªã„ï¼‰
  */
 #define ECS_REFLECT_FIELD_INSPECT_ONLY(Member) \
 		ecs_serial::FieldInfo<This, decltype(This::Member)>{ \
 			std::string_view(#Member), &This::Member, ecs_serial::FieldFlag::Inspect }
 
 /**
- * @brief •Û‘¶ê—pƒtƒB[ƒ‹ƒhiImGui‚É•\¦‚³‚ê‚È‚¢j
+ * @brief ä¿å­˜å°‚ç”¨ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰ï¼ˆImGuiã«è¡¨ç¤ºã•ã‚Œãªã„ï¼‰
  */
 #define ECS_REFLECT_FIELD_SERIALIZE_ONLY(Member) \
 		ecs_serial::FieldInfo<This, decltype(This::Member)>{ \
 			std::string_view(#Member), &This::Member, ecs_serial::FieldFlag::Serialize }
 
 /**
- * @brief Œ^“Áê‰»I—¹
+ * @brief å‹ç‰¹æ®ŠåŒ–çµ‚äº†
  */
 #define ECS_REFLECT_END() ); } };
 
 
    /**
-	* @brief ƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌƒŠƒtƒŒƒNƒVƒ‡ƒ““o˜^ƒ}ƒNƒ
-	* @tparam ComponentT	ƒRƒ“ƒ|[ƒlƒ“ƒgŒ^
+	* @brief ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ãƒªãƒ•ãƒ¬ã‚¯ã‚·ãƒ§ãƒ³ç™»éŒ²ãƒã‚¯ãƒ­
+	* @tparam ComponentT	ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆå‹
 	*/
 #define REGISTER_COMPONENT_REFLECTION(ComponentT) \
     do { \

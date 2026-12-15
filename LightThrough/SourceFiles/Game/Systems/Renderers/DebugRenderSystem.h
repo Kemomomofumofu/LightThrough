@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file DebugRenderSystem.h
- * @brief ƒfƒoƒbƒO—p‚Ì•`‰æƒVƒXƒeƒ€
+ * @brief ãƒ‡ãƒãƒƒã‚°ç”¨ã®æç”»ã‚·ã‚¹ãƒ†ãƒ 
  * @author Arima Keita
  * @date 2025-09-12
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <vector>
 #include <DirectXMath.h>
 #include <Game/ECS/ISystem.h>
@@ -22,14 +22,14 @@ namespace dx3d {
 
 
 namespace ecs {
-	// ---------- –¼‘O‹óŠÔ ---------- // 
+	// ---------- åå‰ç©ºé–“ ---------- // 
 	struct Transform;
 
 	/**
-	 * @brief ƒfƒoƒbƒO•`‰æƒVƒXƒeƒ€
+	 * @brief ãƒ‡ãƒãƒƒã‚°æç”»ã‚·ã‚¹ãƒ†ãƒ 
 	 *
-	 * “–‚½‚è”»’è‚È‚Ç‚Ì•`‰æ‚Ég‚¤
-	 * DrawHOGE()‚ÅŒÄ‚Î‚ê‚½‚à‚Ì‚ğCommand‚Æ‚µ‚Ä•Û‚µ‚Ä•`‰æ‚É‘‚«o‚·
+	 * å½“ãŸã‚Šåˆ¤å®šãªã©ã®æç”»ã«ä½¿ã†
+	 * DrawHOGE()ã§å‘¼ã°ã‚ŒãŸã‚‚ã®ã‚’Commandã¨ã—ã¦ä¿æŒã—ã¦æç”»æ™‚ã«æ›¸ãå‡ºã™
 	 */
 	class DebugRenderSystem : public ISystem {
 	public:
@@ -45,17 +45,17 @@ namespace ecs {
 		void DrawSphereWireframe(const collision::WorldSphere& _sphere, DirectX::XMFLOAT4 _color = { 1.0f, 1.0f, 1.0f, 1.0f });
 
 		/**
-		 * @brief ƒ|ƒCƒ“ƒg•`‰æ
-		 * @param _position ˆÊ’u
-		 * @param _color F
-		 * @param _size ƒTƒCƒY
+		 * @brief ãƒã‚¤ãƒ³ãƒˆæç”»
+		 * @param _position ä½ç½®
+		 * @param _color è‰²
+		 * @param _size ã‚µã‚¤ã‚º
 		 */
 		void DrawPoint(const DirectX::XMFLOAT3& _position, DirectX::XMFLOAT4 _color = { 1.0f, 1.0f, 1.0f, 1.0f }, float _size = 0.1f);
 
 		/**
-		 * @brief OBB•`‰æ
-		 * @param _obb OBBî•ñ
-		 * @param _color F
+		 * @brief OBBæç”»
+		 * @param _obb OBBæƒ…å ±
+		 * @param _color è‰²
 		 */
 		void DrawOBB(const collision::WorldOBB& _obb, DirectX::XMFLOAT4 _color = { 1.0f, 1.0f, 1.0f, 1.0f });
 		void DrawOBBWireframe(const collision::WorldOBB& _obb, DirectX::XMFLOAT4 _color = { 1.0f, 1.0f, 1.0f, 1.0f });
@@ -66,13 +66,13 @@ namespace ecs {
 		void DrawShadowMap(ID3D11ShaderResourceView* _srv);
 
 		/**
-		 * @brief XV
+		 * @brief æ›´æ–°
 		 */
 		void Update(float _dt) override;
 
 
 	private:
-		// Command\‘¢‘Ì
+		// Commandæ§‹é€ ä½“
 		struct DebugCommand {
 			MeshRenderer mesh{};
 			DirectX::XMFLOAT4X4 world{};
@@ -86,7 +86,7 @@ namespace ecs {
 		dx3d::ConstantBufferPtr cb_per_frame_{};
 		dx3d::ConstantBufferPtr cb_per_object_{};
 
-		// Mesh‚ÌƒLƒƒƒbƒVƒ…
+		// Meshã®ã‚­ãƒ£ãƒƒã‚·ãƒ¥
 		MeshRenderer cube_mesh_{};
 		MeshRenderer sphere_mesh_{};
 		MeshRenderer quad_mesh_{};

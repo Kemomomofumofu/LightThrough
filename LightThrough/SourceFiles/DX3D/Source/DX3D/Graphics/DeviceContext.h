@@ -1,254 +1,254 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file DeviceContext.h
- * @brief ƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg
+ * @brief ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆ
  * @author Arima Keita
  * @date 2025-06-25
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DirectXMath.h>
 #include <DX3D/Graphics/GraphicsResource.h>
 
 
 /**
- * @brief ƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg
+ * @brief ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆ
  *
- * ƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg‚Ìd–‚ğ‚Ü‚Æ‚ß‚½ƒNƒ‰ƒX
+ * ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã®ä»•äº‹ã‚’ã¾ã¨ã‚ãŸã‚¯ãƒ©ã‚¹
  */
 namespace dx3d {
 	class DeviceContext final : public GraphicsResource
 	{
 	public:
 		/**
-		 * @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-		 * @param _gDesc ƒOƒ‰ƒtƒBƒbƒNƒXƒŠƒ\[ƒX‚Ìİ’è
+		 * @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+		 * @param _gDesc ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¹ãƒªã‚½ãƒ¼ã‚¹ã®è¨­å®š
 		 */
 		explicit DeviceContext(const GraphicsResourceDesc& _gDesc);
 
 		/**
-		 * @brief ƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg‚ğæ“¾
-		 * @return ID3D11DeviceContext‚ÌComPtr
+		 * @brief ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã‚’å–å¾—
+		 * @return ID3D11DeviceContextã®ComPtr
 		 */
 		Microsoft::WRL::ComPtr<ID3D11DeviceContext> GetDeferredContext() const noexcept;
 
 		/**
-		 * @brief ƒoƒbƒNƒoƒbƒtƒ@‚ğƒNƒŠƒA‚µ‚ÄƒZƒbƒg
-		 * @param _swapChain ƒXƒƒbƒvƒ`ƒFƒCƒ“
-		 * @param _color ƒNƒŠƒA‚·‚éF
+		 * @brief ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã‚’ã‚¯ãƒªã‚¢ã—ã¦ã‚»ãƒƒãƒˆ
+		 * @param _swapChain ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³
+		 * @param _color ã‚¯ãƒªã‚¢ã™ã‚‹è‰²
 		 */
 		void ClearAndSetBackBuffer(const SwapChain& _swapChain, const DirectX::XMFLOAT4& _color);
 
       /**
-		 * @brief ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg‚ğƒNƒŠƒA‚µ‚ÄƒZƒbƒg
-		 * @param _rtv ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒgƒrƒ…[
-		 * @param _dsv [“xƒXƒeƒ“ƒVƒ‹ƒrƒ…[
-		 * @param _color ƒNƒŠƒA‚·‚éF
+		 * @brief ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚’ã‚¯ãƒªã‚¢ã—ã¦ã‚»ãƒƒãƒˆ
+		 * @param _rtv ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãƒ“ãƒ¥ãƒ¼
+		 * @param _dsv æ·±åº¦ã‚¹ãƒ†ãƒ³ã‚·ãƒ«ãƒ“ãƒ¥ãƒ¼
+		 * @param _color ã‚¯ãƒªã‚¢ã™ã‚‹è‰²
 		 */
 		void ClearAndSetRenderTarget(ID3D11RenderTargetView* _rtv, ID3D11DepthStencilView* _dsv, const DirectX::XMFLOAT4& _color);
        /**
-		 * @brief ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg‚ğƒZƒbƒg
-		 * @param _numRtvs ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒgƒrƒ…[”
-		 * @param _rtvs ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒgƒrƒ…[”z—ñ
-		 * @param _dsv [“xƒXƒeƒ“ƒVƒ‹ƒrƒ…[
+		 * @brief ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚’ã‚»ãƒƒãƒˆ
+		 * @param _numRtvs ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãƒ“ãƒ¥ãƒ¼æ•°
+		 * @param _rtvs ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãƒ“ãƒ¥ãƒ¼é…åˆ—
+		 * @param _dsv æ·±åº¦ã‚¹ãƒ†ãƒ³ã‚·ãƒ«ãƒ“ãƒ¥ãƒ¼
 		 */
 		void SetRenderTargets(uint32_t _numRtvs, ID3D11RenderTargetView* const* _rtvs, ID3D11DepthStencilView* _dsv);
       /**
-		 * @brief ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg‚ğƒNƒŠƒA
-		 * @param _rtv ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒgƒrƒ…[
-		 * @param _color ƒNƒŠƒA‚·‚éF
+		 * @brief ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚’ã‚¯ãƒªã‚¢
+		 * @param _rtv ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãƒ“ãƒ¥ãƒ¼
+		 * @param _color ã‚¯ãƒªã‚¢ã™ã‚‹è‰²
 		 */
 		void ClearRenderTarget(ID3D11RenderTargetView* _rtv, const DirectX::XMFLOAT4& _color);
         /**
-		 * @brief [“xƒXƒeƒ“ƒVƒ‹‚ğƒNƒŠƒA
-		 * @param _dsv [“xƒXƒeƒ“ƒVƒ‹ƒrƒ…[
-		 * @param _depth ƒNƒŠƒA‚·‚é[“x’l
-		 * @param _stencil ƒNƒŠƒA‚·‚éƒXƒeƒ“ƒVƒ‹’l
+		 * @brief æ·±åº¦ã‚¹ãƒ†ãƒ³ã‚·ãƒ«ã‚’ã‚¯ãƒªã‚¢
+		 * @param _dsv æ·±åº¦ã‚¹ãƒ†ãƒ³ã‚·ãƒ«ãƒ“ãƒ¥ãƒ¼
+		 * @param _depth ã‚¯ãƒªã‚¢ã™ã‚‹æ·±åº¦å€¤
+		 * @param _stencil ã‚¯ãƒªã‚¢ã™ã‚‹ã‚¹ãƒ†ãƒ³ã‚·ãƒ«å€¤
 		 */
 		void ClearDepthStencil(ID3D11DepthStencilView* _dsv, float _depth = 1.0f, uint8_t _stencil = 0);
 
 
 		/**
-		 * @brief ƒOƒ‰ƒtƒBƒbƒNƒXƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ğƒZƒbƒg
-		 * @param _pipepline ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg
+		 * @brief ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¹ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã‚’ã‚»ãƒƒãƒˆ
+		 * @param _pipepline ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆ
 		 */
 		void SetGraphicsPipelineState(const GraphicsPipelineState& _pipepline);
 
 		/**
-		 * @brief ’¸“_ƒoƒbƒtƒ@‚ğƒZƒbƒg
-		 * @param _buffer ’¸“_ƒoƒbƒtƒ@
+		 * @brief é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
+		 * @param _buffer é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡
 		 */
 		void SetVertexBuffer(const VertexBuffer& _buffer);
 
 		/**
-		 * @brief •¡”‚Ì’¸“_ƒoƒbƒtƒ@‚ğƒZƒbƒg
-		 * @param _startSlot ŠJnƒXƒƒbƒg
-		 * @param _buffers ’¸“_ƒoƒbƒtƒ@‚Ì”z—ñ
-		 * @param _count ƒoƒbƒtƒ@‚Ì”
+		 * @brief è¤‡æ•°ã®é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
+		 * @param _startSlot é–‹å§‹ã‚¹ãƒ­ãƒƒãƒˆ
+		 * @param _buffers é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®é…åˆ—
+		 * @param _count ãƒãƒƒãƒ•ã‚¡ã®æ•°
 		 */
 		void SetVertexBuffers(uint32_t _startSlot, const VertexBuffer* const* _buffers, uint32_t _count);
 
 		/**
-		 * @brief 2‚Â‚Ì’¸“_ƒoƒbƒtƒ@‚ğƒZƒbƒg
-		 * @param _vb0 1‚Â–Ú‚Ì’¸“_ƒoƒbƒtƒ@
-		 * @param _vb1 2‚Â–Ú‚Ì’¸“_ƒoƒbƒtƒ@
+		 * @brief 2ã¤ã®é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
+		 * @param _vb0 1ã¤ç›®ã®é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡
+		 * @param _vb1 2ã¤ç›®ã®é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡
 		 */
 		void SetVertexBuffers(const VertexBuffer& _vb0, const VertexBuffer& _vb1);
 
 		/**
-		 * @brief “ü—ÍƒŒƒCƒAƒEƒg‚ğƒZƒbƒg
-		 * @param _layout “ü—ÍƒŒƒCƒAƒEƒg
+		 * @brief å…¥åŠ›ãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆã‚’ã‚»ãƒƒãƒˆ
+		 * @param _layout å…¥åŠ›ãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆ
 		 */
 		void SetInputLayout(const InputLayout& _layout);
 
 		/**
-		 * @brief ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ğƒZƒbƒg
-		 * @param _buffer ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@
+		 * @brief ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
+		 * @param _buffer ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡
 		 */
 		void SetIndexBuffer(const IndexBuffer& _buffer);
 
 		/**
-		 * @brief ’¸“_ƒVƒF[ƒ_‚É’è”ƒoƒbƒtƒ@‚ğƒZƒbƒg
-		 * @param _slot ƒXƒƒbƒg”Ô†
-		 * @param _buffer ’è”ƒoƒbƒtƒ@
+		 * @brief é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ã«å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
+		 * @param _slot ã‚¹ãƒ­ãƒƒãƒˆç•ªå·
+		 * @param _buffer å®šæ•°ãƒãƒƒãƒ•ã‚¡
 		 */
 		void VSSetConstantBuffer(uint32_t _slot, const ConstantBuffer& _buffer);
 
 		/**
-		 * @brief ƒsƒNƒZƒ‹ƒVƒF[ƒ_‚É’è”ƒoƒbƒtƒ@‚ğƒZƒbƒg
-		 * @param _slot ƒXƒƒbƒg”Ô†
-		 * @param _buffer ’è”ƒoƒbƒtƒ@
+		 * @brief ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ã«å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
+		 * @param _slot ã‚¹ãƒ­ãƒƒãƒˆç•ªå·
+		 * @param _buffer å®šæ•°ãƒãƒƒãƒ•ã‚¡
 		 */
 		void PSSetConstantBuffer(uint32_t _slot, const ConstantBuffer& _buffer);
 		/**
-		 * @brief ƒsƒNƒZƒ‹ƒVƒF[ƒ_‚ÌƒVƒF[ƒ_[ƒŠƒ\[ƒXƒrƒ…[‚ğƒZƒbƒg‚·‚é
-		 * @param _slot ŠJnƒXƒƒbƒg
-		 * @param _numResources ƒŠƒ\[ƒX”
-		 * @param _srv ƒVƒF[ƒ_[ƒŠƒ\[ƒXƒrƒ…[
+		 * @brief ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ã®ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼ã‚’ã‚»ãƒƒãƒˆã™ã‚‹
+		 * @param _slot é–‹å§‹ã‚¹ãƒ­ãƒƒãƒˆ
+		 * @param _numResources ãƒªã‚½ãƒ¼ã‚¹æ•°
+		 * @param _srv ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼
 		 */
 		void PSSetShaderResources(uint32_t _startSlot, uint32_t _numResources, ID3D11ShaderResourceView* const* _ppSrv);
 
 		/**
-		 * @brief ƒsƒNƒZƒ‹ƒVƒF[ƒ_‚ÌƒTƒ“ƒvƒ‰[‚ğƒZƒbƒg‚·‚é
-		 * @param _slot ŠJnƒXƒƒbƒg
-		 * @param _numSamplers ƒTƒ“ƒvƒ‰[”
-		 * @param _sampler ƒTƒ“ƒvƒ‰[
+		 * @brief ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ã®ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ã‚’ã‚»ãƒƒãƒˆã™ã‚‹
+		 * @param _slot é–‹å§‹ã‚¹ãƒ­ãƒƒãƒˆ
+		 * @param _numSamplers ã‚µãƒ³ãƒ—ãƒ©ãƒ¼æ•°
+		 * @param _sampler ã‚µãƒ³ãƒ—ãƒ©ãƒ¼
 		 */
 		void PSSetSamplers(uint32_t _startSlot, uint32_t _numSamplers, ID3D11SamplerState* const* _ppSampler);
 
 		/**
-		 * @brief ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_‚ğƒZƒbƒg
-		 * @param _cs ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_[
+		 * @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ã‚’ã‚»ãƒƒãƒˆ
+		 * @param _cs ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ãƒ¼
 		 */
 		void CSSetShader(ID3D11ComputeShader* _cs);
 
 		/**
-		 * @brief ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_‚Ì’è”ƒoƒbƒtƒ@‚ğƒZƒbƒg
-		 * @param _slot ƒXƒƒbƒg”Ô†
-		 * @param _cb ’è”ƒoƒbƒtƒ@
+		 * @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
+		 * @param _slot ã‚¹ãƒ­ãƒƒãƒˆç•ªå·
+		 * @param _cb å®šæ•°ãƒãƒƒãƒ•ã‚¡
 		 */
 		void CSSetConstantBuffer(uint32_t _slot, const ConstantBuffer& _cb);
 
 		/**
-		 * @brief ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_‚Ì’è”ƒoƒbƒtƒ@‚ğ•¡”ƒZƒbƒg
-		 * @param _startSlot ŠJnƒXƒƒbƒg
-		 * @param _numBuffers ƒoƒbƒtƒ@”
-		 * @param _buffers ƒoƒbƒtƒ@‚Ì”z—ñ
+		 * @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’è¤‡æ•°ã‚»ãƒƒãƒˆ
+		 * @param _startSlot é–‹å§‹ã‚¹ãƒ­ãƒƒãƒˆ
+		 * @param _numBuffers ãƒãƒƒãƒ•ã‚¡æ•°
+		 * @param _buffers ãƒãƒƒãƒ•ã‚¡ã®é…åˆ—
 		 */
 		void CSSetConstantBuffers(uint32_t _startSlot, uint32_t _numBuffers, const ConstantBuffer* const* _buffers);
 
 		/**
-		 * @brief ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_‚ÌƒVƒF[ƒ_[ƒŠƒ\[ƒXƒrƒ…[‚ğƒZƒbƒg
-		 * @param _startSlot ŠJnƒXƒƒbƒg
-		 * @param _buffer \‘¢‰»ƒoƒbƒtƒ@
+		 * @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ã®ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼ã‚’ã‚»ãƒƒãƒˆ
+		 * @param _startSlot é–‹å§‹ã‚¹ãƒ­ãƒƒãƒˆ
+		 * @param _buffer æ§‹é€ åŒ–ãƒãƒƒãƒ•ã‚¡
 		 */
 		void CSSetShaderResources(uint32_t _startSlot, StructuredBuffer& _buffer);
 		/**
-		 * @brief ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_‚ÌƒVƒF[ƒ_[ƒŠƒ\[ƒXƒrƒ…[‚ğƒZƒbƒg
-		 * @param _startSlot ŠJnƒXƒƒbƒg
-		 * @param _srv ƒVƒF[ƒ_[ƒŠƒ\[ƒXƒrƒ…[
+		 * @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ã®ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼ã‚’ã‚»ãƒƒãƒˆ
+		 * @param _startSlot é–‹å§‹ã‚¹ãƒ­ãƒƒãƒˆ
+		 * @param _srv ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼
 		 */
 		void CSSetShaderResources(uint32_t _startSlot, ID3D11ShaderResourceView* _srv);
 		/**
-		 * @brief ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_‚ÌƒVƒF[ƒ_[ƒŠƒ\[ƒXƒrƒ…[‚ğƒZƒbƒg
-		 * @param _startSlot ŠJnƒXƒƒbƒg
-		 * @param _numViews ƒrƒ…[”
-		 * @param _srvs SRV‚Ì”z—ñ
+		 * @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ã®ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼ã‚’ã‚»ãƒƒãƒˆ
+		 * @param _startSlot é–‹å§‹ã‚¹ãƒ­ãƒƒãƒˆ
+		 * @param _numViews ãƒ“ãƒ¥ãƒ¼æ•°
+		 * @param _srvs SRVã®é…åˆ—
 		 */
 		void CSSetShaderResources(uint32_t _startSlot, uint32_t _numViews, ID3D11ShaderResourceView* const* _srvs);
 
 		/**
-		 * @brief ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_[‚ÌƒAƒ“ƒI[ƒ_[ƒhƒAƒNƒZƒXƒrƒ…[‚ğƒZƒbƒg
-		 * @param _slot ƒXƒƒbƒg”Ô†
-		 * @param _buffer \‘¢‰»ƒoƒbƒtƒ@
+		 * @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ã‚¢ãƒ³ã‚ªãƒ¼ãƒ€ãƒ¼ãƒ‰ã‚¢ã‚¯ã‚»ã‚¹ãƒ“ãƒ¥ãƒ¼ã‚’ã‚»ãƒƒãƒˆ
+		 * @param _slot ã‚¹ãƒ­ãƒƒãƒˆç•ªå·
+		 * @param _buffer æ§‹é€ åŒ–ãƒãƒƒãƒ•ã‚¡
 		 */
 		void CSSetUnorderedAccessView(uint32_t _slot, RWStructuredBuffer* _buffer);
 
 		/**
-		 * @brief ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_‚ÌƒŠƒ\[ƒX‚ğƒNƒŠƒA
-		 * @param _numSRVs ƒNƒŠƒA‚·‚éSRV‚Ì”
-		 * @param _numUAVs ƒNƒŠƒA‚·‚éUAV‚Ì”
+		 * @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ã®ãƒªã‚½ãƒ¼ã‚¹ã‚’ã‚¯ãƒªã‚¢
+		 * @param _numSRVs ã‚¯ãƒªã‚¢ã™ã‚‹SRVã®æ•°
+		 * @param _numUAVs ã‚¯ãƒªã‚¢ã™ã‚‹UAVã®æ•°
 		 */
 		void CSClearResources(uint32_t _numSRVs, uint32_t _numUAVs);
 
 		/**
-		 * @brief ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_[ƒfƒBƒXƒpƒbƒ`
-		 * @param _x ƒXƒŒƒbƒhƒOƒ‹[ƒv”X
-		 * @param _y ƒXƒŒƒbƒhƒOƒ‹[ƒv”Y
-		 * @param _z ƒXƒŒƒbƒhƒOƒ‹[ƒv”Z
+		 * @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒ‡ã‚£ã‚¹ãƒ‘ãƒƒãƒ
+		 * @param _x ã‚¹ãƒ¬ãƒƒãƒ‰ã‚°ãƒ«ãƒ¼ãƒ—æ•°X
+		 * @param _y ã‚¹ãƒ¬ãƒƒãƒ‰ã‚°ãƒ«ãƒ¼ãƒ—æ•°Y
+		 * @param _z ã‚¹ãƒ¬ãƒƒãƒ‰ã‚°ãƒ«ãƒ¼ãƒ—æ•°Z
 		 */
 		void Dispatch(uint32_t _x, uint32_t _y, uint32_t _z);
 
 		/**
-		 * @brief ƒŠƒ\[ƒXƒRƒs[
-		 * @param _dst ƒRƒs[æƒXƒe[ƒWƒ“ƒOƒoƒbƒtƒ@
-		 * @param _src ƒRƒs[Œ³\‘¢‰»ƒoƒbƒtƒ@
+		 * @brief ãƒªã‚½ãƒ¼ã‚¹ã‚³ãƒ”ãƒ¼
+		 * @param _dst ã‚³ãƒ”ãƒ¼å…ˆã‚¹ãƒ†ãƒ¼ã‚¸ãƒ³ã‚°ãƒãƒƒãƒ•ã‚¡
+		 * @param _src ã‚³ãƒ”ãƒ¼å…ƒæ§‹é€ åŒ–ãƒãƒƒãƒ•ã‚¡
 		 */
 		void CopyResource(StagingBuffer& _dst, RWStructuredBuffer& _src);
 
 		/**
-		 * @brief ’è”ƒoƒbƒtƒ@‚ğƒZƒbƒg
-		 * @param _slot ƒXƒƒbƒg”Ô†
-		 * @param _buffer ’è”ƒoƒbƒtƒ@
+		 * @brief å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
+		 * @param _slot ã‚¹ãƒ­ãƒƒãƒˆç•ªå·
+		 * @param _buffer å®šæ•°ãƒãƒƒãƒ•ã‚¡
 		 */
 		void SetConstantBuffer(uint32_t _slot, const ConstantBuffer& _buffer);
 
 		/**
-		 * @brief ƒrƒ…[ƒ|[ƒgƒTƒCƒY‚ğƒZƒbƒg
-		 * @param _size ƒrƒ…[ƒ|[ƒg‚ÌƒTƒCƒY
+		 * @brief ãƒ“ãƒ¥ãƒ¼ãƒãƒ¼ãƒˆã‚µã‚¤ã‚ºã‚’ã‚»ãƒƒãƒˆ
+		 * @param _size ãƒ“ãƒ¥ãƒ¼ãƒãƒ¼ãƒˆã®ã‚µã‚¤ã‚º
 		 */
 		void SetViewportSize(const Rect& _size);
 
 		/**
-		 * @brief OŠpŒ`ƒŠƒXƒg‚ğ•`‰æ
-		 * @param _vertexCount ’¸“_”
-		 * @param _startVertexLocation ŠJn’¸“_ˆÊ’u
+		 * @brief ä¸‰è§’å½¢ãƒªã‚¹ãƒˆã‚’æç”»
+		 * @param _vertexCount é ‚ç‚¹æ•°
+		 * @param _startVertexLocation é–‹å§‹é ‚ç‚¹ä½ç½®
 		 */
 		void DrawTriangleList(uint32_t _vertexCount, uint32_t _startVertexLocation);
 
 		/**
-		 * @brief ƒCƒ“ƒfƒbƒNƒX•t‚«•`‰æ
-		 * @param _indexCount ƒCƒ“ƒfƒbƒNƒX”
-		 * @param _startIndex ŠJnƒCƒ“ƒfƒbƒNƒX
-		 * @param _baseVertex ƒx[ƒX’¸“_
+		 * @brief ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ä»˜ãæç”»
+		 * @param _indexCount ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
+		 * @param _startIndex é–‹å§‹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+		 * @param _baseVertex ãƒ™ãƒ¼ã‚¹é ‚ç‚¹
 		 */
 		void DrawIndexed(uint32_t _indexCount, uint32_t _startIndex, uint32_t _baseVertex);
 
 		/**
-		 * @brief ƒCƒ“ƒXƒ^ƒ“ƒX•`‰æ
-		 * @param _indexCount ƒCƒ“ƒfƒbƒNƒX”
-		 * @param _instanceCount ƒCƒ“ƒXƒ^ƒ“ƒX”
-		 * @param _startIndex ŠJnƒCƒ“ƒfƒbƒNƒX
-		 * @param _baseVertex ƒx[ƒX’¸“_
-		 * @param _startInstance ŠJnƒCƒ“ƒXƒ^ƒ“ƒX
+		 * @brief ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹æç”»
+		 * @param _indexCount ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
+		 * @param _instanceCount ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹æ•°
+		 * @param _startIndex é–‹å§‹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+		 * @param _baseVertex ãƒ™ãƒ¼ã‚¹é ‚ç‚¹
+		 * @param _startInstance é–‹å§‹ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 		 */
 		void DrawIndexedInstanced(uint32_t _indexCount, uint32_t _instanceCount, uint32_t _startIndex, uint32_t _baseVertex, uint32_t _startInstance);
 
 		/**
-		 * @brief ƒoƒbƒtƒ@‚ğƒŠ[ƒhƒoƒbƒN
-		 * @param _dst “Ç‚İ–ß‚µæƒXƒe[ƒWƒ“ƒOƒoƒbƒtƒ@
-		 * @param _src “Ç‚İ–ß‚µŒ³\‘¢‰»ƒoƒbƒtƒ@
-		 * @return “Ç‚İ–ß‚µ‚½ƒf[ƒ^‚Ö‚Ìƒ|ƒCƒ“ƒ^
+		 * @brief ãƒãƒƒãƒ•ã‚¡ã‚’ãƒªãƒ¼ãƒ‰ãƒãƒƒã‚¯
+		 * @param _dst èª­ã¿æˆ»ã—å…ˆã‚¹ãƒ†ãƒ¼ã‚¸ãƒ³ã‚°ãƒãƒƒãƒ•ã‚¡
+		 * @param _src èª­ã¿æˆ»ã—å…ƒæ§‹é€ åŒ–ãƒãƒƒãƒ•ã‚¡
+		 * @return èª­ã¿æˆ»ã—ãŸãƒ‡ãƒ¼ã‚¿ã¸ã®ãƒã‚¤ãƒ³ã‚¿
 		 */
 		void* ReadbackBuffer(StagingBuffer& _dst, RWStructuredBuffer& _src);
 		// void UnmapReadback(StagingBuffer& _buffer);

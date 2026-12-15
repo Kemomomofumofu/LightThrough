@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file ECSUtils.h
- * @brief ECS‚Åg‚¤•Ö—˜‹@”\‚ğ’u‚¢‚Æ‚­êŠ
+ * @brief ECSã§ä½¿ã†ä¾¿åˆ©æ©Ÿèƒ½ã‚’ç½®ã„ã¨ãå ´æ‰€
  * @author Arima Keita
  * @date 2025-08-06
  */
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <cstdint>
 #include <bitset>
 
@@ -15,19 +15,19 @@ namespace ecs {
 
 
 	// ---------- Entity ---------- // 
-	constexpr uint32_t INDEX_BITS = 24;	// id‚ÌBit”
-	constexpr uint32_t VERSION_BITS = 8;	// Version‚ÌBit”
+	constexpr uint32_t INDEX_BITS = 24;	// idã®Bitæ•°
+	constexpr uint32_t VERSION_BITS = 8;	// Versionã®Bitæ•°
 	constexpr uint32_t INDEX_MASK = (1 << INDEX_BITS) - 1;
 	constexpr uint32_t VERSION_MASK = (1 << VERSION_BITS) - 1;
 
-	constexpr uint32_t ENTITY_NONE = 0u; // –³Œø‚ÈEntity
-	constexpr uint32_t ENTITY_INVALID = (VERSION_MASK << INDEX_BITS) | INDEX_MASK; // ‘Sƒrƒbƒg1‚Å–³Œø‚ÈEntity
+	constexpr uint32_t ENTITY_NONE = 0u; // ç„¡åŠ¹ãªEntity
+	constexpr uint32_t ENTITY_INVALID = (VERSION_MASK << INDEX_BITS) | INDEX_MASK; // å…¨ãƒ“ãƒƒãƒˆ1ã§ç„¡åŠ¹ãªEntity
 
 	/**
-	 * @brief Entity¶¬
-	 * @param _index Entity‚ÌIndex
-	 * @param _version Entity‚ÌVersion
-	 * @return Entity‚ÌIndex‚ÆVersion‚ğ‚Ü‚Æ‚ß‚½•¨
+	 * @brief Entityç”Ÿæˆ
+	 * @param _index Entityã®Index
+	 * @param _version Entityã®Version
+	 * @return Entityã®Indexã¨Versionã‚’ã¾ã¨ã‚ãŸç‰©
 	 */
 	inline uint32_t CreateEntity(uint32_t _index, uint32_t _version) {
 		return((_version & VERSION_MASK) << INDEX_BITS) | (_index & INDEX_MASK);
@@ -43,10 +43,10 @@ namespace ecs {
 
 
 	// ---------- Component ---------- // 
-	constexpr std::size_t MAX_COMPONENTS = 64;	// Å‘åComponent”
-	using ComponentType = std::uint8_t;	// Component‚ÌType( 0 ~ MAX_COMPONENT - 1 ‚ğ•\‚¹‚ê‚é®”) 
+	constexpr std::size_t MAX_COMPONENTS = 64;	// æœ€å¤§Componentæ•°
+	using ComponentType = std::uint8_t;	// Componentã®Type( 0 ~ MAX_COMPONENT - 1 ã‚’è¡¨ã›ã‚Œã‚‹æ•´æ•°) 
 
 
 	// ---------- System ---------- // 
-	using Signature = std::bitset<MAX_COMPONENTS>;	// ŠeEntity‚ª‚ÂComponent‚ÌSignature
+	using Signature = std::bitset<MAX_COMPONENTS>;	// å„EntityãŒæŒã¤Componentã®Signature
 }

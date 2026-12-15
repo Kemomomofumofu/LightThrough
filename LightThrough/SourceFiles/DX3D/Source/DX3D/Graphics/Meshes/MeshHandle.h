@@ -1,21 +1,21 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file MeshHandle.h
- * @brief ƒƒbƒVƒ…‚Ìƒnƒ“ƒhƒ‹
+ * @brief ãƒ¡ãƒƒã‚·ãƒ¥ã®ãƒãƒ³ãƒ‰ãƒ«
  * @author Arima Keita
  * @date 2025-10-16
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <cstdint>
 #include <Game/Serialization/ComponentReflection.h>
 
 namespace dx3d {
 	/**
-	 * @brief ƒƒbƒVƒ…‚Ìƒnƒ“ƒhƒ‹
+	 * @brief ãƒ¡ãƒƒã‚·ãƒ¥ã®ãƒãƒ³ãƒ‰ãƒ«
 	 *
-	 * ƒƒbƒVƒ…‚ğ¯•Ê‚·‚é‚½‚ß‚Ìƒnƒ“ƒhƒ‹
-	 * MeshRegistry‚ÅƒƒbƒVƒ…‚ğ“o˜^EŠÇ—‚·‚éÛ‚Ég—p‚·‚é
+	 * ãƒ¡ãƒƒã‚·ãƒ¥ã‚’è­˜åˆ¥ã™ã‚‹ãŸã‚ã®ãƒãƒ³ãƒ‰ãƒ«
+	 * MeshRegistryã§ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ç™»éŒ²ãƒ»ç®¡ç†ã™ã‚‹éš›ã«ä½¿ç”¨ã™ã‚‹
 	 */
 	struct MeshHandle {
 		uint32_t id = 0;

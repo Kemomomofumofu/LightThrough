@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file TitleSceneSystem.h
- * @brief ƒ^ƒCƒgƒ‹ƒV[ƒ“‚Ì‚Ó‚é‚Ü‚¢
+ * @brief ã‚¿ã‚¤ãƒˆãƒ«ã‚·ãƒ¼ãƒ³ã®ãµã‚‹ã¾ã„
  * @author Arima Keita
  * @date 2025-09-22
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <Game/ECS/ISystem.h>
 
 namespace ecs {

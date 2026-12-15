@@ -1,13 +1,13 @@
-#pragma once
+ï»¿#pragma once
 
 /**
  * @file GraphicsLogUtils.h
- * @brief ƒOƒ‰ƒtƒBƒbƒN—p‚ÌƒƒOo—Íƒƒ\ƒbƒh
+ * @brief ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ç”¨ã®ãƒ­ã‚°å‡ºåŠ›ãƒ¡ã‚½ãƒƒãƒ‰
  * @author Arima Keita
  * @date 2025-06-25
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Core/Logger.h>
 #include <d3d11.h>
 #include <stdexcept>
@@ -24,7 +24,7 @@ namespace dx3d {
 			auto errorMsg = _errorBlob ? static_cast<const char*>(_errorBlob->GetBufferPointer()) : nullptr;
 
 			if (FAILED(_hr)) {
-				DX3DLogThrow(_logger, std::runtime_error, Logger::LogLevel::Error, errorMsg ? errorMsg : "Shader compilation ‚ğ¸”s‚µ‚½B");
+				DX3DLogThrow(_logger, std::runtime_error, Logger::LogLevel::Error, errorMsg ? errorMsg : "Shader compilation ã‚’å¤±æ•—ã—ãŸã€‚");
 
 				if (errorMsg) {
 					DX3DLog(_logger, Logger::LogLevel::Warning, errorMsg);

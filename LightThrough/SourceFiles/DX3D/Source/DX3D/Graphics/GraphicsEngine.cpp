@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file GraphicsEngine.cpp
- * @brief ƒOƒ‰ƒtƒBƒbƒNƒXƒGƒ“ƒWƒ“ƒNƒ‰ƒX‚Ì’è‹`
+ * @brief ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¹ã‚¨ãƒ³ã‚¸ãƒ³ã‚¯ãƒ©ã‚¹ã®å®šç¾©
  * @author Arima Keita
  * @date 2025-07-11
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <fstream>
 #include <algorithm>
 
@@ -46,39 +46,39 @@ namespace dx3d {
 		InitPostProcessChain();
 	}
 
-	//! @brief ƒfƒXƒgƒ‰ƒNƒ^
+	//! @brief ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	GraphicsEngine::~GraphicsEngine()
 	{
 	}
 
-	//! @brief ƒOƒ‰ƒtƒBƒbƒNƒXƒfƒoƒCƒXæ“¾
+	//! @brief ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¹ãƒ‡ãƒã‚¤ã‚¹å–å¾—
 	GraphicsDevice& GraphicsEngine::GetGraphicsDevice() noexcept
 	{
 		return *graphics_device_;
 	}
-	//! @brief ƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒgæ“¾
+	//! @brief ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆå–å¾—
 	DeviceContext& GraphicsEngine::GetDeferredContext() noexcept
 	{
 		return *deferred_context_;
 	}
-	//! @brief ‘¦ƒRƒ“ƒeƒLƒXƒgæ“¾
+	//! @brief å³æ™‚ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆå–å¾—
 	ID3D11DeviceContext* GraphicsEngine::GetImmediateContext() noexcept
 	{
 		return graphics_device_->GetImmediateContext();
 	}
-	//! @brief ƒXƒƒbƒvƒ`ƒFƒCƒ“İ’è
+	//! @brief ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³è¨­å®š
 	void GraphicsEngine::SetSwapChain(SwapChain& _swapChain)
 	{
 		swap_chain_ = &_swapChain;
 		EnsureFrameResources();
 	}
-	//! @brief ƒƒbƒVƒ…ƒŒƒWƒXƒgƒŠæ“¾
+	//! @brief ãƒ¡ãƒƒã‚·ãƒ¥ãƒ¬ã‚¸ã‚¹ãƒˆãƒªå–å¾—
 	MeshRegistry& GraphicsEngine::GetMeshRegistry() noexcept
 	{
 		return *mesh_registry_;
 	}
 
-	//! @brief •`‰æŠJnˆ—
+	//! @brief æç”»é–‹å§‹å‡¦ç†
 	void GraphicsEngine::BeginFrame()
 	{
 		EnsureFrameResources();
@@ -88,11 +88,11 @@ namespace dx3d {
 #ifdef _DEBUG || DEBUG
 		clearColor = { 0.2, 0.3f, 0.5f, 1.0f };
 #endif
-		context.ClearAndSetRenderTarget(scene_color_.rtv.Get(), scene_depth_dsv_.Get(), clearColor); // ƒŠƒ\[ƒX‚ÌƒNƒŠƒA
+		context.ClearAndSetRenderTarget(scene_color_.rtv.Get(), scene_depth_dsv_.Get(), clearColor); // ãƒªã‚½ãƒ¼ã‚¹ã®ã‚¯ãƒªã‚¢
 		context.SetViewportSize(swap_chain_->GetSize());	}
 
 
-	//! @brief •`‰æˆ—
+	//! @brief æç”»å‡¦ç†
 	void GraphicsEngine::Render(VertexBuffer& _vb, IndexBuffer& _ib, PipelineKey _key)
 	{
 		auto pso = pipeline_cache_->GetOrCreate(_key);
@@ -103,7 +103,7 @@ namespace dx3d {
 		deferred_context_->DrawIndexed(_ib.GetIndexCount(), 0, 0);
 	}
 
-	//! @brief ’x‰„ƒRƒ“ƒeƒLƒXƒg‚Å‚ÌƒCƒ“ƒXƒ^ƒ“ƒX•`‰æ
+	//! @brief é…å»¶ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã§ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹æç”»
 	void GraphicsEngine::RenderInstanced(VertexBuffer& _vb, IndexBuffer& _ib, VertexBuffer& _instanceVB, uint32_t _instanceCount, uint32_t _startInstance, PipelineKey _key)
 	{
 		auto pso = pipeline_cache_->GetOrCreate(_key);
@@ -116,12 +116,12 @@ namespace dx3d {
 		deferred_context_->SetIndexBuffer(_ib);
 		deferred_context_->DrawIndexedInstanced(_ib.GetIndexCount(), _instanceCount, 0, 0, _startInstance);
 	}
-	//! @brief ‘¦ƒRƒ“ƒeƒLƒXƒg‚Å‚ÌƒCƒ“ƒXƒ^ƒ“ƒX•`‰æ
+	//! @brief å³æ™‚ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã§ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹æç”»
 	void GraphicsEngine::RenderInstancedOnImmediate(VertexBuffer& _vb, IndexBuffer& _ib, VertexBuffer& _instanceVB, uint32_t _instanceCount, uint32_t _startInstance, PipelineKey _key)
 	{
 		auto immediateContext = graphics_device_->GetImmediateContext();
 
-		// ‘¦ƒRƒ“ƒeƒLƒXƒg‚ÉƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ğƒZƒbƒg
+		// å³æ™‚ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã«ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã‚’ã‚»ãƒƒãƒˆ
 		auto pso = pipeline_cache_->GetOrCreate(_key);
 		pso->Apply(immediateContext);
 
@@ -131,12 +131,12 @@ namespace dx3d {
 		immediateContext->IASetVertexBuffers(0, 2, vbs, strides, offsets);
 
 		immediateContext->IASetIndexBuffer(_ib.GetBuffer(), DXGI_FORMAT_R32_UINT, 0);
-		// •`‰æ
+		// æç”»
 		immediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		immediateContext->DrawIndexedInstanced(_ib.GetIndexCount(), _instanceCount, 0, 0, _startInstance);
 	}
 
-	//! @brief •`‰æI—¹ˆ—
+	//! @brief æç”»çµ‚äº†å‡¦ç†
 	void GraphicsEngine::EndFrame()
 	{
 		RunPostProcessChain();
@@ -173,7 +173,7 @@ namespace dx3d {
 			useA = !useA;
 		}
 
-		// ÅIŒ‹‰Ê‚ğ SceneColor ‚É–ß‚µ‚Ä‚¨‚­iŒã’i‚Ì Resolve ‚ª‚»‚Ì‚Ü‚Üg‚¦‚éj
+		// æœ€çµ‚çµæœã‚’ SceneColor ã«æˆ»ã—ã¦ãŠãï¼ˆå¾Œæ®µã® Resolve ãŒãã®ã¾ã¾ä½¿ãˆã‚‹ï¼‰
 		if (current != &scene_color_) {
 			auto* ctx = deferred_context_->GetDeferredContext().Get();
 			ctx->CopyResource(scene_color_.texture.Get(), current->texture.Get());
@@ -228,7 +228,7 @@ namespace dx3d {
 	{
 		auto* ctx = deferred_context_->GetDeferredContext().Get();
 
-		// SRV/RTV‹£‡‚Ì—\–h
+		// SRV/RTVç«¶åˆã®äºˆé˜²
 		ID3D11ShaderResourceView* nullSrvs[D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT]{};
 		ctx->PSSetShaderResources(0, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT, nullSrvs);
 
@@ -301,7 +301,7 @@ namespace dx3d {
 
 		DX3DGraphicsLogThrowOnFail(
 			graphics_device_->CreateTexture2D(&depthDesc, nullptr, &scene_depth_tex_),
-			"CreateTexture2D(SceneDepth) ‚É¸”s"
+			"CreateTexture2D(SceneDepth) ã«å¤±æ•—"
 		);
 
 		D3D11_DEPTH_STENCIL_VIEW_DESC dsvDesc{};
@@ -310,7 +310,7 @@ namespace dx3d {
 		dsvDesc.Texture2D.MipSlice = 0;
 		DX3DGraphicsLogThrowOnFail(
 			graphics_device_->CreateDepthStencilView(scene_depth_tex_.Get(), &dsvDesc, &scene_depth_dsv_),
-			"CreateDepthStencilView(SceneDepth) ‚É¸”s"
+			"CreateDepthStencilView(SceneDepth) ã«å¤±æ•—"
 		);
 
 		D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc{};
@@ -320,7 +320,7 @@ namespace dx3d {
 		srvDesc.Texture2D.MostDetailedMip = 0;
 		DX3DGraphicsLogThrowOnFail(
 			graphics_device_->CreateShaderResourceView(scene_depth_tex_.Get(), &srvDesc, &scene_depth_srv_),
-			"CreateShaderResourceView(SceneDepth) ‚É¸”s"
+			"CreateShaderResourceView(SceneDepth) ã«å¤±æ•—"
 		);
 
 		if (!post_linear_sampler_) {
@@ -334,7 +334,7 @@ namespace dx3d {
 
 			DX3DGraphicsLogThrowOnFail(
 				graphics_device_->GetD3DDevice()->CreateSamplerState(&samplerDesc, &post_linear_sampler_),
-				"CreateSamplerState(PostLinear) ‚É¸”s"
+				"CreateSamplerState(PostLinear) ã«å¤±æ•—"
 			);
 		}
 	}
@@ -354,7 +354,7 @@ namespace dx3d {
 
 		DX3DGraphicsLogThrowOnFail(
 			graphics_device_->CreateTexture2D(&texDesc, nullptr, &(_outTarget.texture)),
-			"CreateTexture2D(Offscreen) ‚É¸”s"
+			"CreateTexture2D(Offscreen) ã«å¤±æ•—"
 		);
 
 		D3D11_RENDER_TARGET_VIEW_DESC rtvDesc{};
@@ -363,7 +363,7 @@ namespace dx3d {
 		rtvDesc.Texture2D.MipSlice = 0;
 		DX3DGraphicsLogThrowOnFail(
 			graphics_device_->GetD3DDevice()->CreateRenderTargetView(_outTarget.texture.Get(), &rtvDesc, &(_outTarget.rtv)),
-			"CreateRenderTargetView(Offscreen) ‚É¸”s"
+			"CreateRenderTargetView(Offscreen) ã«å¤±æ•—"
 		);
 
 		D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc{};
@@ -373,7 +373,7 @@ namespace dx3d {
 		srvDesc.Texture2D.MostDetailedMip = 0;
 		DX3DGraphicsLogThrowOnFail(
 			graphics_device_->CreateShaderResourceView(_outTarget.texture.Get(), &srvDesc, &(_outTarget.srv)),
-			"CreateShaderResourceView(Offscreen) ‚É¸”s"
+			"CreateShaderResourceView(Offscreen) ã«å¤±æ•—"
 		);
 	}
 

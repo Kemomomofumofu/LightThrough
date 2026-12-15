@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file Game.h
- * @brief ƒQ[ƒ€‚ÌÀs‚ğ‚·‚é
+ * @brief ã‚²ãƒ¼ãƒ ã®å®Ÿè¡Œã‚’ã™ã‚‹
  * @author Arima Keita
  * @date 2025-06-25
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <memory>
 #include <chrono>
 #include <DX3D/Core/Base.h>
@@ -16,12 +16,12 @@
 
 
 namespace dx3d {
-	// ---------- ‘O•ûéŒ¾ ---------- //
+	// ---------- å‰æ–¹å®£è¨€ ---------- //
 	/**
-	 * @brief ƒQ[ƒ€ƒNƒ‰ƒX
+	 * @brief ã‚²ãƒ¼ãƒ ã‚¯ãƒ©ã‚¹
 	 *
-	 * ƒQ[ƒ€‚ÌÀsAXV‚ğ‚·‚éƒNƒ‰ƒX
-	 * [ToDo] InputListener‚É‚Â‚¢‚Ä‚ÍŠeƒIƒuƒWƒFƒNƒg‚É‚½‚¹‚½‚Ù‚¤‚ªÓ–±‚ª‚í‚©‚è‚â‚·‚¢B
+	 * ã‚²ãƒ¼ãƒ ã®å®Ÿè¡Œã€æ›´æ–°ã‚’ã™ã‚‹ã‚¯ãƒ©ã‚¹
+	 * [ToDo] InputListenerã«ã¤ã„ã¦ã¯å„ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«æŒãŸã›ãŸã»ã†ãŒè²¬å‹™ãŒã‚ã‹ã‚Šã‚„ã™ã„ã€‚
 	 */
 	class Game :public Base{
 	public:
@@ -32,26 +32,26 @@ namespace dx3d {
 
 	private:
 		/**
-		 * @brief XV
+		 * @brief æ›´æ–°
 		 */
 		void OnInternalUpdate();
 
 		/**
-		 * @brief ƒV[ƒ“‚Ì•Û‘¶
+		 * @brief ã‚·ãƒ¼ãƒ³ã®ä¿å­˜
 		 */
 		void SaveScene();
 		/**
-		 * @brief ƒV[ƒ“‚ÌƒŠƒ[ƒh
+		 * @brief ã‚·ãƒ¼ãƒ³ã®ãƒªãƒ­ãƒ¼ãƒ‰
 		 */
 		void ReloadScene();
 		/**
-		 * @brief ƒV[ƒ“‚ÌØ‚è‘Ö‚¦
-		 * @param _newScene V‚µ‚¢ƒV[ƒ“ID
+		 * @brief ã‚·ãƒ¼ãƒ³ã®åˆ‡ã‚Šæ›¿ãˆ
+		 * @param _newScene æ–°ã—ã„ã‚·ãƒ¼ãƒ³ID
 		 */
 		void ChangeScene(const scene::SceneData::Id& _newScene);
 
 		/**
-		 * @brief ƒV[ƒ“‘JˆÚ‚ÌƒIƒtƒZƒbƒg‚ğ“K—p
+		 * @brief ã‚·ãƒ¼ãƒ³é·ç§»ã®ã‚ªãƒ•ã‚»ãƒƒãƒˆã‚’é©ç”¨
 		 */
 		void ApplySceneTransitionOffset();
 
@@ -62,12 +62,12 @@ namespace dx3d {
 		std::unique_ptr<Display> display_{};
 		bool is_running_ = true;
 
-		std::unique_ptr<ecs::Coordinator> ecs_coordinator_{};	// ECS‚ÌƒR[ƒfƒBƒl[ƒ^[
+		std::unique_ptr<ecs::Coordinator> ecs_coordinator_{};	// ECSã®ã‚³ãƒ¼ãƒ‡ã‚£ãƒãƒ¼ã‚¿ãƒ¼
 		std::unique_ptr<scene::SceneManager> scene_manager_{};
-		std::chrono::high_resolution_clock::time_point last_time_{};	// ŠÔŠÇ——p
+		std::chrono::high_resolution_clock::time_point last_time_{};	// æ™‚é–“ç®¡ç†ç”¨
 
-		float accumulated_time_ = 0.0f; // ŒÅ’èXV—p‚Ì—İÏŠÔ
-		float fixed_time_step_ = 1.0f / 60.0f; // ŒÅ’èXV‚ÌŠÔŠÔŠu
+		float accumulated_time_ = 0.0f; // å›ºå®šæ›´æ–°ç”¨ã®ç´¯ç©æ™‚é–“
+		float fixed_time_step_ = 1.0f / 60.0f; // å›ºå®šæ›´æ–°ã®æ™‚é–“é–“éš”
 
 	};
 }

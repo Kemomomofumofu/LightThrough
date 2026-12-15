@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file Material.h
- * @brief ƒ}ƒeƒŠƒAƒ‹‚Ì’è‹`
+ * @brief ãƒãƒ†ãƒªã‚¢ãƒ«ã®å®šç¾©
  * @author Arima Keita
  * @date 2025-09-27
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <string>
 #include <unordered_map>
 
@@ -15,9 +15,9 @@
 
 namespace dx3d {
 	/**
-	 * @brief ƒ}ƒeƒŠƒAƒ‹‚Ì’è‹`
+	 * @brief ãƒãƒ†ãƒªã‚¢ãƒ«ã®å®šç¾©
 	 *
-	 * ƒ}ƒeƒŠƒAƒ‹‚ÍƒVƒF[ƒ_[‚âƒeƒNƒXƒ`ƒƒAƒŒƒ“ƒ_[ƒXƒe[ƒg‚È‚Ç‚Ìî•ñ‚ğ‚Â
+	 * ãƒãƒ†ãƒªã‚¢ãƒ«ã¯ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚„ãƒ†ã‚¯ã‚¹ãƒãƒ£ã€ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¹ãƒ†ãƒ¼ãƒˆãªã©ã®æƒ…å ±ã‚’æŒã¤
 	 */
 	class Material {
 	public:
@@ -30,9 +30,9 @@ namespace dx3d {
 		TexturePtr GetTexture(const std::string& _name) const;
 
 	private:
-		GraphicsPipelineStatePtr pso_;	// ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒgƒIƒuƒWƒFƒNƒg
-		std::unordered_map<std::string, ConstantBufferPtr> constant_baffers_; // ’è”ƒoƒbƒtƒ@
-		std::unordered_map<std::string, TexturePtr> textures_; // [ToDo] ƒeƒNƒXƒ`ƒƒ
+		GraphicsPipelineStatePtr pso_;	// ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
+		std::unordered_map<std::string, ConstantBufferPtr> constant_baffers_; // å®šæ•°ãƒãƒƒãƒ•ã‚¡
+		std::unordered_map<std::string, TexturePtr> textures_; // [ToDo] ãƒ†ã‚¯ã‚¹ãƒãƒ£
 		
 	};
 }

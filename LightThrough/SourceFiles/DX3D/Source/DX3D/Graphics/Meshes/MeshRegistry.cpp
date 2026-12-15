@@ -1,9 +1,9 @@
-/**
+ï»¿/**
  * @file MeshRegistry.cpp
- * @brief ƒƒbƒVƒ…‚Ì“o˜^EŠÇ—‚ğs‚¤ƒNƒ‰ƒX
+ * @brief ãƒ¡ãƒƒã‚·ãƒ¥ã®ç™»éŒ²ãƒ»ç®¡ç†ã‚’è¡Œã†ã‚¯ãƒ©ã‚¹
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <DX3D/Graphics/Meshes/MeshRegistry.h>
 #include <DX3D/Graphics/Meshes/Mesh.h>
 
@@ -12,14 +12,14 @@
 namespace dx3d {
 
     /**
-     * @brief ƒƒbƒVƒ…‚ğ“o˜^‚·‚é
-     * @param _mesh “o˜^‚·‚éƒƒbƒVƒ…
-     * @param _name ƒƒbƒVƒ…‚Ì–¼‘O(d•¡•s‰Â)
-     * @return “o˜^‚³‚ê‚½ƒƒbƒVƒ…‚Ìƒnƒ“ƒhƒ‹
+     * @brief ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ç™»éŒ²ã™ã‚‹
+     * @param _mesh ç™»éŒ²ã™ã‚‹ãƒ¡ãƒƒã‚·ãƒ¥
+     * @param _name ãƒ¡ãƒƒã‚·ãƒ¥ã®åå‰(é‡è¤‡ä¸å¯)
+     * @return ç™»éŒ²ã•ã‚ŒãŸãƒ¡ãƒƒã‚·ãƒ¥ã®ãƒãƒ³ãƒ‰ãƒ«
 	 */
     MeshHandle MeshRegistry::Register(std::shared_ptr<Mesh> _mesh, const std::string& _name)
     {
-        // V‚µ‚¢ID‚ğ¶¬(0‚Í–³Œø’l‚Æ‚µ‚Äæ‚Á‚Ä‚¨‚­)
+        // æ–°ã—ã„IDã‚’ç”Ÿæˆ(0ã¯ç„¡åŠ¹å€¤ã¨ã—ã¦å–ã£ã¦ãŠã)
         HandleType newId = static_cast<HandleType>(meshes_.size() + 1); 
         meshes_.push_back(std::move(_mesh));
         MeshHandle handle{ newId };
@@ -29,9 +29,9 @@ namespace dx3d {
     }
 
     /**
-     * @brief ƒnƒ“ƒhƒ‹‚©‚çƒƒbƒVƒ…‚ğæ“¾‚·‚é
-     * @param _handle æ“¾‚·‚éƒƒbƒVƒ…‚Ìƒnƒ“ƒhƒ‹
-     * @return —L‚é: ƒƒbƒVƒ…‚Ìƒ|ƒCƒ“ƒ^, –³‚¢: nullptr
+     * @brief ãƒãƒ³ãƒ‰ãƒ«ã‹ã‚‰ãƒ¡ãƒƒã‚·ãƒ¥ã‚’å–å¾—ã™ã‚‹
+     * @param _handle å–å¾—ã™ã‚‹ãƒ¡ãƒƒã‚·ãƒ¥ã®ãƒãƒ³ãƒ‰ãƒ«
+     * @return æœ‰ã‚‹: ãƒ¡ãƒƒã‚·ãƒ¥ã®ãƒã‚¤ãƒ³ã‚¿, ç„¡ã„: nullptr
 	 */
     Mesh* MeshRegistry::Get(const MeshHandle& _handle)
     {
@@ -41,34 +41,34 @@ namespace dx3d {
 
         const size_t index = static_cast<size_t>(_handle.id - 1);
 
-		// ID‚ª”ÍˆÍ“à‚©ƒ`ƒFƒbƒN
+		// IDãŒç¯„å›²å†…ã‹ãƒã‚§ãƒƒã‚¯
         if (index < meshes_.size()) {
 			return meshes_[index].get();
         }
 
-		// ”ÍˆÍŠO‚È‚çnullptr‚ğ•Ô‚·
+		// ç¯„å›²å¤–ãªã‚‰nullptrã‚’è¿”ã™
         return nullptr;
     }
 
     /**
-     * @brief –¼‘O‚©‚çƒƒbƒVƒ…‚ğæ“¾‚·‚é
-     * @param _name æ“¾‚·‚éƒƒbƒVƒ…‚Ì–¼‘O
-	 * @return —L‚é: ƒƒbƒVƒ…‚Ìƒ|ƒCƒ“ƒ^, –³‚¢: nullptr
+     * @brief åå‰ã‹ã‚‰ãƒ¡ãƒƒã‚·ãƒ¥ã‚’å–å¾—ã™ã‚‹
+     * @param _name å–å¾—ã™ã‚‹ãƒ¡ãƒƒã‚·ãƒ¥ã®åå‰
+	 * @return æœ‰ã‚‹: ãƒ¡ãƒƒã‚·ãƒ¥ã®ãƒã‚¤ãƒ³ã‚¿, ç„¡ã„: nullptr
      */
     Mesh* MeshRegistry::GetByName(const std::string& _name)
     {
         auto it = name_to_handle_.find(_name);
-        // Œ©‚Â‚©‚ç‚È‚¢ê‡
+        // è¦‹ã¤ã‹ã‚‰ãªã„å ´åˆ
         if (it == name_to_handle_.end()) { return nullptr; }
 
-		// Œ©‚Â‚©‚Á‚½ê‡
+		// è¦‹ã¤ã‹ã£ãŸå ´åˆ
         return Get(it->second);
     }
 
     /**
-     * @brief –¼‘O‚©‚çƒƒbƒVƒ…ƒnƒ“ƒhƒ‹‚ğæ“¾‚·‚é
-     * @param _name æ“¾‚·‚éƒƒbƒVƒ…‚Ì–¼‘O
-	 * @return —L‚é: ƒƒbƒVƒ…ƒnƒ“ƒhƒ‹, –³‚¢: –³Œø‚ÈƒƒbƒVƒ…ƒnƒ“ƒhƒ‹
+     * @brief åå‰ã‹ã‚‰ãƒ¡ãƒƒã‚·ãƒ¥ãƒãƒ³ãƒ‰ãƒ«ã‚’å–å¾—ã™ã‚‹
+     * @param _name å–å¾—ã™ã‚‹ãƒ¡ãƒƒã‚·ãƒ¥ã®åå‰
+	 * @return æœ‰ã‚‹: ãƒ¡ãƒƒã‚·ãƒ¥ãƒãƒ³ãƒ‰ãƒ«, ç„¡ã„: ç„¡åŠ¹ãªãƒ¡ãƒƒã‚·ãƒ¥ãƒãƒ³ãƒ‰ãƒ«
      */
     MeshHandle MeshRegistry::GetHandleByName(const std::string& _name)
     {
@@ -78,8 +78,8 @@ namespace dx3d {
             return it->second;
         }
 
-		DebugLogWarning("MeshRegistry::GetHandleByName: ƒƒbƒVƒ…–¼ '{}' ‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñB", _name);
-		return dx3d::MeshHandle{}; // –³Œø‚Èƒnƒ“ƒhƒ‹‚ğ•Ô‚·
+		DebugLogWarning("MeshRegistry::GetHandleByName: ãƒ¡ãƒƒã‚·ãƒ¥å '{}' ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ã€‚", _name);
+		return dx3d::MeshHandle{}; // ç„¡åŠ¹ãªãƒãƒ³ãƒ‰ãƒ«ã‚’è¿”ã™
     }
 
 

@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file VertexBuffer.cpp
- * @brief ’¸“_ƒoƒbƒtƒ@‚Ì’è‹`
+ * @brief é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®å®šç¾©
  * @author Arima Keita
  * @date 2025-06-25
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Graphics/Buffers/VertexBuffer.h>
 
 
@@ -13,9 +13,9 @@ namespace dx3d
 {
 
 	/**
-	 * @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	 * @param _desc ’¸“_ƒoƒbƒtƒ@‚Ìİ’è
-	 * @param _gDesc ƒOƒ‰ƒtƒBƒbƒNƒŠƒ\[ƒX‚Ìİ’è
+	 * @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	 * @param _desc é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®è¨­å®š
+	 * @param _gDesc ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ãƒªã‚½ãƒ¼ã‚¹ã®è¨­å®š
 	 */
 	VertexBuffer::VertexBuffer(const VertexBufferDesc& _desc, const GraphicsResourceDesc& _gDesc)
 		:GraphicsResource(_gDesc),
@@ -23,24 +23,24 @@ namespace dx3d
 		vertex_list_size_(_desc.vertexListSize)
 	{
 		if (!_desc.vertexList) {
-			DX3DLogThrowInvalidArg("VertexList ‚ª ‘¶İ‚µ‚Ü‚¹‚ñ");
+			DX3DLogThrowInvalidArg("VertexList ãŒ å­˜åœ¨ã—ã¾ã›ã‚“");
 		}
 		if (!_desc.vertexListSize) {
-			DX3DLogThrowInvalidArg("VertexListSize ‚ª 0 ‚Å‚·");
+			DX3DLogThrowInvalidArg("VertexListSize ãŒ 0 ã§ã™");
 		}
 		if (!_desc.vertexSize) {
-			DX3DLogThrowInvalidArg("VertexSize ‚ª 0 ‚Å‚·");
+			DX3DLogThrowInvalidArg("VertexSize ãŒ 0 ã§ã™");
 		}
 
 		D3D11_BUFFER_DESC buffDesc{};
-		// ‘S‘Ì‚ÌƒTƒCƒY‚ğŒvZ
+		// å…¨ä½“ã®ã‚µã‚¤ã‚ºã‚’è¨ˆç®—
 		buffDesc.ByteWidth = _desc.vertexListSize;
 		buffDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 
 		D3D11_SUBRESOURCE_DATA initData{};
 		initData.pSysMem = _desc.vertexList;
 
-		DX3DGraphicsLogThrowOnFail(device_.CreateBuffer(&buffDesc, &initData, &buffer_), "VertexBuffer CreateBuffer‚É¸”s‚µ‚Ü‚µ‚½");
+		DX3DGraphicsLogThrowOnFail(device_.CreateBuffer(&buffDesc, &initData, &buffer_), "VertexBuffer CreateBufferã«å¤±æ•—ã—ã¾ã—ãŸ");
 	}
 
 	ID3D11Buffer* VertexBuffer::GetBuffer() const noexcept

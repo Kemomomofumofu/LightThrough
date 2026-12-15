@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file DeviceContext.cpp
- * @brief ƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg
+ * @brief ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆ
  * @author Arima Keita
  * @date 2025-06-25
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Graphics/DeviceContext.h>
 #include <DX3D/Graphics/GraphicsDevice.h>
 #include <DX3D/Graphics/SwapChain.h>
@@ -18,20 +18,20 @@
 
 
 namespace dx3d {
-	//! @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	//! @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	DeviceContext::DeviceContext(const GraphicsResourceDesc& _gDesc)
 		: GraphicsResource(_gDesc)
 	{
-		DX3DGraphicsLogThrowOnFail(device_.CreateDeferredContext(0, &deferred_context_), "CreateDeferredContext ‚ğ ¸”s‚µ‚Ü‚µ‚½");
+		DX3DGraphicsLogThrowOnFail(device_.CreateDeferredContext(0, &deferred_context_), "CreateDeferredContext ã‚’ å¤±æ•—ã—ã¾ã—ãŸ");
 	}
 
-	//! @brief ƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg‚ğæ“¾
+	//! @brief ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã‚’å–å¾—
 	Microsoft::WRL::ComPtr<ID3D11DeviceContext> DeviceContext::GetDeferredContext() const noexcept
 	{
 		return deferred_context_;
 	}
 
-	//! @brief ƒoƒbƒNƒoƒbƒtƒ@‚ğƒNƒŠƒA‚µ‚ÄƒZƒbƒg
+	//! @brief ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã‚’ã‚¯ãƒªã‚¢ã—ã¦ã‚»ãƒƒãƒˆ
 	void DeviceContext::ClearAndSetBackBuffer(const SwapChain& _swapChain, const DirectX::XMFLOAT4& _color)
 	{
 		float fColor[] = { _color.x, _color.y, _color.z, _color.w };
@@ -42,7 +42,7 @@ namespace dx3d {
 		deferred_context_->OMSetRenderTargets(1, &rtv, dsv);
 	}
 
-	//! @brief ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg‚ğƒNƒŠƒA‚µ‚ÄƒZƒbƒg
+	//! @brief ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚’ã‚¯ãƒªã‚¢ã—ã¦ã‚»ãƒƒãƒˆ
 	void DeviceContext::ClearAndSetRenderTarget(ID3D11RenderTargetView* _rtv, ID3D11DepthStencilView* _dsv, const DirectX::XMFLOAT4& _color)
 	{
 		float fColor[] = { _color.x, _color.y, _color.z, _color.w };
@@ -53,20 +53,20 @@ namespace dx3d {
 		deferred_context_->OMSetRenderTargets(1, &_rtv, _dsv);
 	}
 
-	//! @brief ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg‚ğƒZƒbƒg
+	//! @brief ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚’ã‚»ãƒƒãƒˆ
 	void DeviceContext::SetRenderTargets(uint32_t _numRtvs, ID3D11RenderTargetView* const* _rtvs, ID3D11DepthStencilView* _dsv)
 	{
 		deferred_context_->OMSetRenderTargets(_numRtvs, _rtvs, _dsv);
 	}
 
-	//! @brief ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg‚ğƒNƒŠƒA
+	//! @brief ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚’ã‚¯ãƒªã‚¢
 	void DeviceContext::ClearRenderTarget(ID3D11RenderTargetView* _rtv, const DirectX::XMFLOAT4& _color)
 	{
 		float fColor[] = { _color.x, _color.y, _color.z, _color.w };
 		deferred_context_->ClearRenderTargetView(_rtv, fColor);
 	}
 
-	//! @brief [“xƒXƒeƒ“ƒVƒ‹‚ğƒNƒŠƒA
+	//! @brief æ·±åº¦ã‚¹ãƒ†ãƒ³ã‚·ãƒ«ã‚’ã‚¯ãƒªã‚¢
 	void DeviceContext::ClearDepthStencil(ID3D11DepthStencilView* _dsv, float _depth, uint8_t _stencil)
 	{
 		if (!_dsv) { return; }
@@ -74,13 +74,13 @@ namespace dx3d {
 		deferred_context_->ClearDepthStencilView(_dsv, D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, _depth, _stencil);
 	}
 
-	//! @brief ƒOƒ‰ƒtƒBƒbƒNƒXƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ğƒZƒbƒg
+	//! @brief ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¹ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã‚’ã‚»ãƒƒãƒˆ
 	void DeviceContext::SetGraphicsPipelineState(const GraphicsPipelineState& _pipeline)
 	{
 		_pipeline.Apply(deferred_context_.Get());
 	}
 
-	//! @brief ’¸“_ƒoƒbƒtƒ@‚ğƒZƒbƒg
+	//! @brief é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
 	void DeviceContext::SetVertexBuffer(const VertexBuffer& _buffer)
 	{
 		auto stride = _buffer.vertex_size_;
@@ -89,7 +89,7 @@ namespace dx3d {
 		deferred_context_->IASetVertexBuffers(0, 1, &buf, &stride, &offset);
 	}
 
-	//! @brief •¡”‚Ì’¸“_ƒoƒbƒtƒ@‚ğƒZƒbƒg
+	//! @brief è¤‡æ•°ã®é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
 	void DeviceContext::SetVertexBuffers(uint32_t _startSlot, const VertexBuffer* const* _buffers, uint32_t _count)
 	{
 		ID3D11Buffer* bufs[D3D11_IA_VERTEX_INPUT_RESOURCE_SLOT_COUNT]{};
@@ -104,66 +104,66 @@ namespace dx3d {
 		deferred_context_->IASetVertexBuffers(_startSlot, _count, bufs, strides, offsets);
 	}
 
-	//! @brief 2‚Â‚Ì’¸“_ƒoƒbƒtƒ@‚ğƒZƒbƒg
+	//! @brief 2ã¤ã®é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
 	void DeviceContext::SetVertexBuffers(const VertexBuffer& _vb0, const VertexBuffer& _vb1)
 	{
 		const VertexBuffer* arr[2] = { &_vb0, &_vb1 };
 		SetVertexBuffers(0, arr, 2);
 	}
 
-	//! @brief “ü—ÍƒŒƒCƒAƒEƒg‚ğƒZƒbƒg
+	//! @brief å…¥åŠ›ãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆã‚’ã‚»ãƒƒãƒˆ
 	void DeviceContext::SetInputLayout(const InputLayout& _layout)
 	{
 		deferred_context_->IASetInputLayout(_layout.Get());
 	}
 
-	//! @brief ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ğƒZƒbƒg
+	//! @brief ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
 	void DeviceContext::SetIndexBuffer(const IndexBuffer& _buffer)
 	{
 		deferred_context_->IASetIndexBuffer(_buffer.GetBuffer(), DXGI_FORMAT_R32_UINT, 0);
 	}
 
-	//! @brief ’¸“_ƒVƒF[ƒ_‚É’è”ƒoƒbƒtƒ@‚ğƒZƒbƒg
+	//! @brief é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ã«å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
 	void DeviceContext::VSSetConstantBuffer(uint32_t _slot, const ConstantBuffer& _buffer)
 	{
 		ID3D11Buffer* buffer = _buffer.GetBuffer();
 		deferred_context_->VSSetConstantBuffers(_slot, 1, &buffer);
 	}
 
-	//---------- ƒsƒNƒZƒ‹ƒVƒF[ƒ_[ŠÖŒW ----------//
-	//! @brief ƒsƒNƒZƒ‹ƒVƒF[ƒ_‚É’è”ƒoƒbƒtƒ@‚ğƒZƒbƒg
+	//---------- ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼é–¢ä¿‚ ----------//
+	//! @brief ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ã«å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
 	void DeviceContext::PSSetConstantBuffer(uint32_t _slot, const ConstantBuffer& _buffer)
 	{
 		ID3D11Buffer* buffer = _buffer.GetBuffer();
 		deferred_context_->PSSetConstantBuffers(_slot, 1, &buffer);
 	}
 
-	//! @brief ƒsƒNƒZƒ‹ƒVƒF[ƒ_‚ÌƒVƒF[ƒ_[ƒŠƒ\[ƒXƒrƒ…[‚ğƒZƒbƒg‚·‚é
+	//! @brief ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ã®ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼ã‚’ã‚»ãƒƒãƒˆã™ã‚‹
 	void DeviceContext::PSSetShaderResources(uint32_t _startSlot, uint32_t _numResources, ID3D11ShaderResourceView* const* _ppSrv)
 	{
 		deferred_context_->PSSetShaderResources(_startSlot, _numResources, _ppSrv);
 	}
 
-	//! @brief ƒsƒNƒZƒ‹ƒVƒF[ƒ_‚ÌƒTƒ“ƒvƒ‰[‚ğƒZƒbƒg‚·‚é
+	//! @brief ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ã®ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ã‚’ã‚»ãƒƒãƒˆã™ã‚‹
 	void DeviceContext::PSSetSamplers(uint32_t _startSlot, uint32_t _numSamplers, ID3D11SamplerState* const* _ppSampler)
 	{
 		deferred_context_->PSSetSamplers(_startSlot, _numSamplers, _ppSampler);
 	}
 
-	//! @brief ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_‚ğƒZƒbƒg
+	//! @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ã‚’ã‚»ãƒƒãƒˆ
 	void DeviceContext::CSSetShader(ID3D11ComputeShader* _cs)
 	{
 		deferred_context_->CSSetShader(_cs, nullptr, 0);
 	}
 
-	//! @brief ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_‚Ì’è”ƒoƒbƒtƒ@‚ğƒZƒbƒg
+	//! @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
 	void DeviceContext::CSSetConstantBuffer(uint32_t _slot, const ConstantBuffer& _cb)
 	{
 		ID3D11Buffer* buffer = _cb.GetBuffer();
 		deferred_context_->CSSetConstantBuffers(_slot, 1, &buffer);
 	}
 
-	//! @brief ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_‚Ì’è”ƒoƒbƒtƒ@‚ğ•¡”ƒZƒbƒg
+	//! @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’è¤‡æ•°ã‚»ãƒƒãƒˆ
 	void DeviceContext::CSSetConstantBuffers(uint32_t _startSlot, uint32_t _numBuffers, const ConstantBuffer* const* _buffers)
 	{
 		ID3D11Buffer* bufs[D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT]{};
@@ -173,33 +173,33 @@ namespace dx3d {
 		deferred_context_->CSSetConstantBuffers(_startSlot, _numBuffers, bufs);
 	}
 
-	//! @brief ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_‚ÌƒVƒF[ƒ_[ƒŠƒ\[ƒXƒrƒ…[‚ğƒZƒbƒg
+	//! @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ã®ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼ã‚’ã‚»ãƒƒãƒˆ
 	void DeviceContext::CSSetShaderResources(uint32_t _startSlot, StructuredBuffer& _buffer)
 	{
 		ID3D11ShaderResourceView* srv = _buffer.GetSRV();
 		deferred_context_->CSSetShaderResources(_startSlot, 1, &srv);
 	}
 
-	//! @brief ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_‚ÌƒVƒF[ƒ_[ƒŠƒ\[ƒXƒrƒ…[‚ğƒZƒbƒg
+	//! @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ã®ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼ã‚’ã‚»ãƒƒãƒˆ
 	void DeviceContext::CSSetShaderResources(uint32_t _startSlot, ID3D11ShaderResourceView* _srv)
 	{
 		deferred_context_->CSSetShaderResources(_startSlot, 1, &_srv);
 	}
 
-	//! @brief ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_‚ÌƒVƒF[ƒ_[ƒŠƒ\[ƒXƒrƒ…[‚ğƒZƒbƒg
+	//! @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ã®ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼ã‚’ã‚»ãƒƒãƒˆ
 	void DeviceContext::CSSetShaderResources(uint32_t _startSlot, uint32_t _numViews, ID3D11ShaderResourceView* const* _srvs)
 	{
 		deferred_context_->CSSetShaderResources(_startSlot, _numViews, _srvs);
 	}
 
-	//! @brief ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_[‚ÌƒAƒ“ƒI[ƒ_[ƒhƒAƒNƒZƒXƒrƒ…[‚ğƒZƒbƒg
+	//! @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ã‚¢ãƒ³ã‚ªãƒ¼ãƒ€ãƒ¼ãƒ‰ã‚¢ã‚¯ã‚»ã‚¹ãƒ“ãƒ¥ãƒ¼ã‚’ã‚»ãƒƒãƒˆ
 	void DeviceContext::CSSetUnorderedAccessView(uint32_t _slot, RWStructuredBuffer* _buffer)
 	{
 		ID3D11UnorderedAccessView* uav = _buffer->GetUAV();
 		deferred_context_->CSSetUnorderedAccessViews(_slot, 1, &uav, nullptr);
 	}
 
-	//! @brief ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_‚ÌƒŠƒ\[ƒX‚ğƒNƒŠƒA
+	//! @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ã®ãƒªã‚½ãƒ¼ã‚¹ã‚’ã‚¯ãƒªã‚¢
 	void DeviceContext::CSClearResources(uint32_t _numSRVs, uint32_t _numUAVs)
 	{
 		ID3D11ShaderResourceView* nullSRVs[8] = {};
@@ -209,26 +209,26 @@ namespace dx3d {
 		deferred_context_->CSSetUnorderedAccessViews(0, _numUAVs, nullUAVs, nullptr);
 	}
 
-	//! @brief ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_[ƒfƒBƒXƒpƒbƒ`
+	//! @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒ‡ã‚£ã‚¹ãƒ‘ãƒƒãƒ
 	void DeviceContext::Dispatch(uint32_t _x, uint32_t _y, uint32_t _z)
 	{
 		deferred_context_->Dispatch(_x, _y, _z);
 	}
 
-	//! @brief ƒŠƒ\[ƒXƒRƒs[
+	//! @brief ãƒªã‚½ãƒ¼ã‚¹ã‚³ãƒ”ãƒ¼
 	void DeviceContext::CopyResource(StagingBuffer& _dst, RWStructuredBuffer& _src)
 	{
 		deferred_context_->CopyResource(_dst.GetBuffer(), _src.GetBuffer());
 	}
 
-	//! @brief ’è”ƒoƒbƒtƒ@‚ğƒZƒbƒg
+	//! @brief å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
 	void DeviceContext::SetConstantBuffer(uint32_t _slot, const ConstantBuffer& _buffer)
 	{
 		VSSetConstantBuffer(_slot, _buffer);
 		PSSetConstantBuffer(_slot, _buffer);
 	}
 
-	//! @brief ƒrƒ…[ƒ|[ƒgƒTƒCƒY‚ğƒZƒbƒg
+	//! @brief ãƒ“ãƒ¥ãƒ¼ãƒãƒ¼ãƒˆã‚µã‚¤ã‚ºã‚’ã‚»ãƒƒãƒˆ
 	void dx3d::DeviceContext::SetViewportSize(const Rect& _size)
 	{
 		D3D11_VIEWPORT vp{};
@@ -239,14 +239,14 @@ namespace dx3d {
 		deferred_context_->RSSetViewports(1, &vp);
 	}
 
-	//! @brief OŠpŒ`ƒŠƒXƒg‚ğ•`‰æ
+	//! @brief ä¸‰è§’å½¢ãƒªã‚¹ãƒˆã‚’æç”»
 	void dx3d::DeviceContext::DrawTriangleList(uint32_t _vertexCount, uint32_t _startVertexLocation)
 	{
 		deferred_context_->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		deferred_context_->Draw(_vertexCount, _startVertexLocation);
 	}
 
-	//! @brief ƒCƒ“ƒfƒbƒNƒX•t‚«•`‰æ
+	//! @brief ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ä»˜ãæç”»
 	void dx3d::DeviceContext::DrawIndexed(uint32_t _indexCount, uint32_t _startIndex, uint32_t _baseVertex)
 	{
 		deferred_context_->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);

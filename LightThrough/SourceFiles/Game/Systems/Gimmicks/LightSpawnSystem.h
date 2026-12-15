@@ -1,22 +1,22 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file LightSpawnSystem.h
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/ECS/ISystem.h>
 
 namespace ecs
 {
 	/**
-	 * @brief ƒ‰ƒCƒgİ’uƒVƒXƒeƒ€
+	 * @brief ãƒ©ã‚¤ãƒˆè¨­ç½®ã‚·ã‚¹ãƒ†ãƒ 
 	 */
 	class LightSpawnSystem : public ISystem {
 	public:
 		explicit LightSpawnSystem(const SystemDesc& _desc);
-		//! @brief ‰Šú‰»
+		//! @brief åˆæœŸåŒ–
 		void Init() override;
-		//! @brief ŒÅ’èXV
+		//! @brief å›ºå®šæ›´æ–°
 		void FixedUpdate(float _fixedDt) override;
 	};
 }

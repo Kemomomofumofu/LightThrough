@@ -1,17 +1,17 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file TitleSceneInputSystem.h
- * @brief ƒ^ƒCƒgƒ‹ƒV[ƒ“‚Ì“ü—Íˆ—ƒVƒXƒeƒ€
+ * @brief ã‚¿ã‚¤ãƒˆãƒ«ã‚·ãƒ¼ãƒ³ã®å…¥åŠ›å‡¦ç†ã‚·ã‚¹ãƒ†ãƒ 
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/ECS/ISystem.h>
 
 namespace ecs {
 	/**
-	 * @brief ƒ^ƒCƒgƒ‹ƒƒjƒ…[‚Ì“ü—Í‚ğˆ—‚·‚éƒVƒXƒeƒ€
-	 * @details TitleSceneState‚ğ‚ÂEntity‚ğ‘ÎÛ‚Æ‚µA
-	 *          ã‰ºƒL[‚Å‘I‘ğ•ÏXAŒˆ’èƒL[‚ÅƒAƒNƒVƒ‡ƒ“Às‚ğs‚¤B
+	 * @brief ã‚¿ã‚¤ãƒˆãƒ«ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã®å…¥åŠ›ã‚’å‡¦ç†ã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ 
+	 * @details TitleSceneStateã‚’æŒã¤Entityã‚’å¯¾è±¡ã¨ã—ã€
+	 *          ä¸Šä¸‹ã‚­ãƒ¼ã§é¸æŠå¤‰æ›´ã€æ±ºå®šã‚­ãƒ¼ã§ã‚¢ã‚¯ã‚·ãƒ§ãƒ³å®Ÿè¡Œã‚’è¡Œã†ã€‚
 	 */
 	class TitleSceneInputSystem : public ISystem {
 	public:
@@ -22,8 +22,8 @@ namespace ecs {
 
 	private:
 		/**
-		 * @brief ‘I‘ğ‚³‚ê‚½ƒAƒNƒVƒ‡ƒ“‚ğÀs‚·‚é
-		 * @param _action ƒAƒNƒVƒ‡ƒ“í•Ê
+		 * @brief é¸æŠã•ã‚ŒãŸã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã‚’å®Ÿè¡Œã™ã‚‹
+		 * @param _action ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ç¨®åˆ¥
 		 */
 		void ExecuteAction(int _action);
 	};

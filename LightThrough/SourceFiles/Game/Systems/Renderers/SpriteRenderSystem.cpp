@@ -1,9 +1,9 @@
-/**
+ï»¿/**
  * @file SpriteRenderSystem.cpp
- * @brief ƒXƒvƒ‰ƒCƒg•`‰æƒVƒXƒeƒ€
+ * @brief ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆæç”»ã‚·ã‚¹ãƒ†ãƒ 
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <DirectXMath.h>
 
 #include <Game/Systems/Renderers/SpriteRenderSystem.h>
@@ -30,8 +30,8 @@
 
 namespace {
 	struct CBPerFrame {
-		DirectX::XMFLOAT4X4 view;	// ƒrƒ…[s—ñ
-		DirectX::XMFLOAT4X4 proj;	// ƒvƒƒWƒFƒNƒVƒ‡ƒ“s—ñ
+		DirectX::XMFLOAT4X4 view;	// ãƒ“ãƒ¥ãƒ¼è¡Œåˆ—
+		DirectX::XMFLOAT4X4 proj;	// ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ã‚·ãƒ§ãƒ³è¡Œåˆ—
 	};
 
 	DirectX::XMFLOAT4X4 MakeIdentity()
@@ -63,14 +63,14 @@ namespace {
 	}
 
 	static DirectX::XMFLOAT4X4 MakeUISpriteWorldCenteredOrigin(
-		float px, float py,           // pivotˆÊ’u‚ÌÀ•Wi‰æ–Ê’†SŒ´“_j
-		float w, float h,             // ƒsƒNƒZƒ‹ƒTƒCƒY
+		float px, float py,           // pivotä½ç½®ã®åº§æ¨™ï¼ˆç”»é¢ä¸­å¿ƒåŸç‚¹ï¼‰
+		float w, float h,             // ãƒ”ã‚¯ã‚»ãƒ«ã‚µã‚¤ã‚º
 		float pivotX, float pivotY,   // 0..1
 		float z = 0.0f)
 	{
 		using namespace DirectX;
 
-		// pivot=(0.5,0.5)‚È‚ç•â³0‚Å’†SˆÊ’u‚É‚È‚é
+		// pivot=(0.5,0.5)ãªã‚‰è£œæ­£0ã§ä¸­å¿ƒä½ç½®ã«ãªã‚‹
 		const float cx = px + (0.5f - pivotX) * w;
 		const float cy = py + (0.5f - pivotY) * h;
 
@@ -93,7 +93,7 @@ namespace ecs {
 
 	void SpriteRenderSystem::Init()
 	{
-		// •K{ƒRƒ“ƒ|[ƒlƒ“ƒg
+		// å¿…é ˆã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 		Signature signature;
 		signature.set(ecs_.GetComponentType<Transform>());
 		signature.set(ecs_.GetComponentType<SpriteRenderer>());
@@ -101,13 +101,13 @@ namespace ecs {
 
 		auto& device = engine_.GetGraphicsDevice();
 
-		// vsƒXƒƒbƒg0
+		// vsã‚¹ãƒ­ãƒƒãƒˆ0
 		cb_per_frame_ = device.CreateConstantBuffer({
 			sizeof(CBPerFrame),
 			nullptr
 			});
 
-		// UI—pƒTƒ“ƒvƒ‰iLinear + Clampj
+		// UIç”¨ã‚µãƒ³ãƒ—ãƒ©ï¼ˆLinear + Clampï¼‰
 		ID3D11Device* d3d = device.GetD3DDevice().Get();
 		if (d3d) {
 			D3D11_SAMPLER_DESC sd{};
@@ -122,11 +122,11 @@ namespace ecs {
 
 			HRESULT hr = d3d->CreateSamplerState(&sd, sampler_linear_clamp_.GetAddressOf());
 			if (FAILED(hr)) {
-				DebugLogWarning("[SpriteRenderSystem] SamplerState‚Ìì¬‚É¸”s\n");
+				DebugLogWarning("[SpriteRenderSystem] SamplerStateã®ä½œæˆã«å¤±æ•—\n");
 			}
 		}
 
-		// ƒpƒCƒvƒ‰ƒCƒ“Key¶¬
+		// ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³Keyç”Ÿæˆ
 		pso_key_ = dx3d::BuildPipelineKey(
 			dx3d::VertexShaderKind::Instanced,
 			dx3d::PixelShaderKind::Sprite,
@@ -136,7 +136,7 @@ namespace ecs {
 			dx3d::PipelineFlags::Instancing
 		);
 
-		// ƒƒbƒVƒ…ƒf[ƒ^æ“¾
+		// ãƒ¡ãƒƒã‚·ãƒ¥ãƒ‡ãƒ¼ã‚¿å–å¾—
 		quad_mesh_ = engine_.GetMeshRegistry().GetByName("Quad");
 	}
 
@@ -144,12 +144,12 @@ namespace ecs {
 	{
 		auto& context = engine_.GetDeferredContext();
 
-		// ƒXƒNƒŠ[ƒ“
+		// ã‚¹ã‚¯ãƒªãƒ¼ãƒ³
 		const auto& screen = engine_.GetScreenSize();
 
-		// d—v: •/‚‚³‚ª–³Œøi0j‚¾‚Æ Orthographic matrix ¶¬‚ÅƒAƒT[ƒg‚·‚é‚½‚ß•`‰æ‚ğƒXƒLƒbƒv‚·‚é
+		// é‡è¦: å¹…/é«˜ã•ãŒç„¡åŠ¹ï¼ˆ0ï¼‰ã ã¨ Orthographic matrix ç”Ÿæˆã§ã‚¢ã‚µãƒ¼ãƒˆã™ã‚‹ãŸã‚æç”»ã‚’ã‚¹ã‚­ãƒƒãƒ—ã™ã‚‹
 		if (screen.width <= 0 || screen.height <= 0) {
-			DebugLogWarning("[SpriteRenderSystem] –³Œø‚ÈƒXƒNƒŠ[ƒ“ƒTƒCƒY‚Ì‚½‚ßƒXƒvƒ‰ƒCƒg•`‰æ‚ğƒXƒLƒbƒv\n");
+			DebugLogWarning("[SpriteRenderSystem] ç„¡åŠ¹ãªã‚¹ã‚¯ãƒªãƒ¼ãƒ³ã‚µã‚¤ã‚ºã®ãŸã‚ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆæç”»ã‚’ã‚¹ã‚­ãƒƒãƒ—\n");
 			return;
 		}
 
@@ -160,12 +160,12 @@ namespace ecs {
 		cb_per_frame_->Update(context, &cb, sizeof(cb));
 		context.VSSetConstantBuffer(0, *cb_per_frame_);
 
-		// ƒoƒbƒ`ˆ—
+		// ãƒãƒƒãƒå‡¦ç†
 		batches_.clear();
 		CollectBatches();
 		UpdateBatches();
 
-		// UIƒpƒX
+		// UIãƒ‘ã‚¹
 		RenderSpritePass();
 	}
 
@@ -212,7 +212,7 @@ namespace ecs {
 				layer
 			};
 
-			// ƒoƒbƒ`ŒŸõ‚Ü‚½‚ÍV‹Kì¬
+			// ãƒãƒƒãƒæ¤œç´¢ã¾ãŸã¯æ–°è¦ä½œæˆ
 			size_t batchIndex{};
 			if (auto it = map.find(key); it != map.end()) {
 				batchIndex = it->second;
@@ -247,10 +247,10 @@ namespace ecs {
 			batches_[batchIndex].instances.push_back(inst);
 		}
 
-		// ƒ\[ƒg
+		// ã‚½ãƒ¼ãƒˆ
 		std::sort(batches_.begin(), batches_.end(),
 			[](const InstanceBatchSprite& _a, const InstanceBatchSprite& _b) {
-				if (_a.layer != _b.layer) { return _a.layer < _b.layer; } // ¬‚³‚¢‚Ù‚Çè‘O‚É•`‰æ
+				if (_a.layer != _b.layer) { return _a.layer < _b.layer; } // å°ã•ã„ã»ã©æ‰‹å‰ã«æç”»
 				return _a.textureHandle < _b.textureHandle;
 			});
 	}
@@ -298,7 +298,7 @@ namespace ecs {
 		for (auto& b : batches_) {
 			if (b.instances.empty()) continue;
 
-			// ƒeƒNƒXƒ`ƒƒæ“¾
+			// ãƒ†ã‚¯ã‚¹ãƒãƒ£å–å¾—
 			auto tex = texReg.Get(b.textureHandle);
 			if (!tex) continue;
 
@@ -307,7 +307,7 @@ namespace ecs {
 
 			engine_.RenderInstanced(*b.vb, *b.ib, *instance_buffer_, static_cast<uint32_t>(b.instances.size()), static_cast<uint32_t>(b.instanceOffset), b.pipelineKey);
 
-			// SRV‚ğŠO‚·
+			// SRVã‚’å¤–ã™
 			ID3D11ShaderResourceView* nullSrv = nullptr;
 			context.PSSetShaderResources(0, 1, &nullSrv);
 		}

@@ -1,13 +1,13 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file PipelineKey.h
- * @brief ƒpƒCƒvƒ‰ƒCƒ“¯•ÊƒL[
+ * @brief ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³è­˜åˆ¥ã‚­ãƒ¼
  */
 
 #include <cstdint>
 
 namespace dx3d {
-	// --- ƒ‚[ƒh—ñ‹“ ---
+	// --- ãƒ¢ãƒ¼ãƒ‰åˆ—æŒ™ ---
 	enum class VertexShaderKind : uint8_t {
 		None = 0,
 		Default,
@@ -55,15 +55,15 @@ namespace dx3d {
 		Max,
 	};
 
-	// --- FlagsiŒy‚¢ƒXƒCƒbƒ`—pj ---
+	// --- Flagsï¼ˆè»½ã„ã‚¹ã‚¤ãƒƒãƒç”¨ï¼‰ ---
 	namespace PipelineFlags {
 		constexpr uint8_t Instancing = 0x01;
-		constexpr uint8_t ShadowPass = 0x02;  // ŒİŠ·—pi¡Œã‚Íg‚í‚¸ƒ‚[ƒh‚ÅŒˆ’èj
+		constexpr uint8_t ShadowPass = 0x02;  // äº’æ›ç”¨ï¼ˆä»Šå¾Œã¯ä½¿ã‚ãšãƒ¢ãƒ¼ãƒ‰ã§æ±ºå®šï¼‰
 		constexpr uint8_t AlphaTest = 0x04;
 	}
 
 	/**
-	 * bit\¬:
+	 * bitæ§‹æˆ:
 	 *  0-3   : VertexShaderKind
 	 *  4-7   : PixelShaderKind
 	 *  8-11  : BlendMode
@@ -122,10 +122,10 @@ namespace dx3d {
 		}
 	};
 
-	// --- ŒİŠ·—pi‰e/’Êíj ---
+	// --- äº’æ›ç”¨ï¼ˆå½±/é€šå¸¸ï¼‰ ---
 	inline PipelineKey BuildPipelineKey(bool _shadowPass, BlendMode _blend = BlendMode::Opaque) noexcept {
 		PipelineKey key{};
-		key.AddFlags(PipelineFlags::Instancing); // Šù‘¶ŒİŠ·
+		key.AddFlags(PipelineFlags::Instancing); // æ—¢å­˜äº’æ›
 
 		if (_shadowPass) {
 			key.SetVS(VertexShaderKind::ShadowMap);
@@ -144,7 +144,7 @@ namespace dx3d {
 		return key;
 	}
 
-	// --- –¾¦w’è”Å ---
+	// --- æ˜ç¤ºæŒ‡å®šç‰ˆ ---
 	inline PipelineKey BuildPipelineKey(
 		VertexShaderKind _vs,
 		PixelShaderKind  _ps,

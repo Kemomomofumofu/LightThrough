@@ -1,23 +1,23 @@
-#pragma once
+ï»¿#pragma once
 #include <DX3D/Graphics/GraphicsResource.h>
 #include <DX3D/Graphics/DeviceContext.h>
 
 namespace dx3d {
 
-	//! @brief \‘¢‰»ƒoƒbƒtƒ@ƒNƒ‰ƒX
+	//! @brief æ§‹é€ åŒ–ãƒãƒƒãƒ•ã‚¡ã‚¯ãƒ©ã‚¹
     class StructuredBuffer final : public GraphicsResource
     {
     public:
         StructuredBuffer(const StructuredBufferDesc& _desc, const GraphicsResourceDesc& _gDesc);
-		// @brief ƒVƒF[ƒ_[ƒŠƒ\[ƒXƒrƒ…[‚ğæ“¾
+		// @brief ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼ã‚’å–å¾—
         ID3D11ShaderResourceView* GetSRV() const { return srv_.Get(); }
-		// @brief ƒoƒbƒtƒ@‚ğæ“¾
+		// @brief ãƒãƒƒãƒ•ã‚¡ã‚’å–å¾—
         ID3D11Buffer* GetBuffer() const { return buffer_.Get(); }
 
         /**
-         * @brief ƒoƒbƒtƒ@XV
-		 * @param _data: XVƒf[ƒ^
-		 * @param _size: ƒf[ƒ^ƒTƒCƒY
+         * @brief ãƒãƒƒãƒ•ã‚¡æ›´æ–°
+		 * @param _data: æ›´æ–°ãƒ‡ãƒ¼ã‚¿
+		 * @param _size: ãƒ‡ãƒ¼ã‚¿ã‚µã‚¤ã‚º
          */
         void Update(const void* _data, size_t _size);
 
@@ -27,7 +27,7 @@ namespace dx3d {
 		ID3D11DeviceContext* immediate_{};
     };
 
-	//! @brief “Ç‚İ‘‚«‰Â”\‚È\‘¢‰»ƒoƒbƒtƒ@ƒNƒ‰ƒX
+	//! @brief èª­ã¿æ›¸ãå¯èƒ½ãªæ§‹é€ åŒ–ãƒãƒƒãƒ•ã‚¡ã‚¯ãƒ©ã‚¹
     class RWStructuredBuffer final : public GraphicsResource
     {
     public:
@@ -39,7 +39,7 @@ namespace dx3d {
         Microsoft::WRL::ComPtr<ID3D11UnorderedAccessView> uav_{};
     };
 
-	//! @brief ƒXƒe[ƒWƒ“ƒOƒoƒbƒtƒ@ƒNƒ‰ƒX
+	//! @brief ã‚¹ãƒ†ãƒ¼ã‚¸ãƒ³ã‚°ãƒãƒƒãƒ•ã‚¡ã‚¯ãƒ©ã‚¹
     class StagingBuffer : public GraphicsResource {
     public:
         StagingBuffer(const StagingBufferDesc& _desc, const GraphicsResourceDesc& _gDesc);

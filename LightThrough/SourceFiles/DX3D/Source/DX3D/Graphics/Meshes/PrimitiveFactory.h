@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file PrimitiveFactory.h
- * @brief }Œ`‚ğ¶¬‚·‚é
+ * @brief å›³å½¢ã‚’ç”Ÿæˆã™ã‚‹
  * @author Arima Keita
  * @date 2025-09-12
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 
 namespace dx3d {
 	class GraphicsDevice;

@@ -1,13 +1,13 @@
-#pragma once
+ï»¿#pragma once
 
 /**
  * @file Display.h
- * @brief ƒXƒƒbƒvƒ`ƒFƒCƒ“‚ğ‚Á‚Ä‚¢‚é
+ * @brief ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ã‚’æŒã£ã¦ã„ã‚‹
  * @author Arima Keita
  * @date 2025-06-25
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Window/Window.h>
 
 namespace dx3d {
@@ -15,8 +15,8 @@ namespace dx3d {
 	public:
 		explicit Display(const DisplayDesc& _desc);
 
-		SwapChain& GetSwapChain() noexcept;	// ƒXƒƒbƒvƒ`ƒFƒCƒ“æ“¾
-		void* GetHandle() { return handle_; }	// ƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹æ“¾
+		SwapChain& GetSwapChain() noexcept;	// ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³å–å¾—
+		void* GetHandle() { return handle_; }	// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«å–å¾—
 
 	private:
 		SwapChainPtr swap_chain_{};

@@ -1,7 +1,7 @@
-#pragma once
+ï»¿#pragma once
 
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <string>
 #include <DirectXMath.h>
 #include <Game/ECS/Entity.h>
@@ -14,7 +14,7 @@ namespace ecs {
 		std::string targetName;
 
 
-		Entity target{};	// QÆæƒGƒ“ƒeƒBƒeƒB
+		Entity target{};	// å‚ç…§å…ˆã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£
 	};
 }
 

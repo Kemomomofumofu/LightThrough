@@ -1,16 +1,16 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file TriggerEventDispatchSystem.h
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/ECS/ISystem.h>
 
 
 namespace ecs {
 	
 	/**
-	 * @brief ƒgƒŠƒK[ƒCƒxƒ“ƒg‚ğÁ‰»‚·‚éƒVƒXƒeƒ€
+	 * @brief ãƒˆãƒªã‚¬ãƒ¼ã‚¤ãƒ™ãƒ³ãƒˆã‚’æ¶ˆåŒ–ã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ 
 	 */
 	class TriggerEventDispatchSystem : public ISystem
 	{

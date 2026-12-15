@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file SystemManager.cpp
- * @brief ƒVƒXƒeƒ€ƒ}ƒl[ƒWƒƒƒƒ“ƒoŠÖ”‚Ì’è‹`
+ * @brief ã‚·ã‚¹ãƒ†ãƒ ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¡ãƒ³ãƒé–¢æ•°ã®å®šç¾©
  * @author Arima Keita
  * @date 2025-08-16
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/ECS/SystemManager.h>
 #include <Game/ECS/Entity.h>
 #include <Game/ECS/ECSUtils.h>
@@ -14,21 +14,21 @@
 
 namespace ecs {
 	/**
-	 * @brief ƒVƒXƒeƒ€ŒQ‚Ìæ“¾
-	 * @return “o˜^‚³‚ê‚½ƒVƒXƒeƒ€ŒQ
+	 * @brief ã‚·ã‚¹ãƒ†ãƒ ç¾¤ã®å–å¾—
+	 * @return ç™»éŒ²ã•ã‚ŒãŸã‚·ã‚¹ãƒ†ãƒ ç¾¤
 	 */
 	const std::unordered_map<std::type_index, std::shared_ptr<ISystem>>& SystemManager::GetAllSystems() const
 	{
 		return systems_;
 	}
 
-	//! ƒVƒXƒeƒ€ŒQ‚Ìæ“¾iXV‡j
+	//! ã‚·ã‚¹ãƒ†ãƒ ç¾¤ã®å–å¾—ï¼ˆæ›´æ–°é †ï¼‰
 	const std::vector<std::shared_ptr<ISystem>>& SystemManager::GetAllSystemsInOrder() const
 	{
 		return systems_in_order_;
 	}
 
-	//! @brief ‘S‚Ä‚ÌƒVƒXƒeƒ€‚ğXV
+	//! @brief å…¨ã¦ã®ã‚·ã‚¹ãƒ†ãƒ ã‚’æ›´æ–°
 	void SystemManager::UpdateAllSystems(float _dt)
 	{
 		for(auto system : systems_in_order_) {
@@ -36,7 +36,7 @@ namespace ecs {
 		}
 	}
 
-	//! @brief “o˜^‚³‚ê‚½System‚ğ‚·‚×‚ÄÄƒAƒNƒeƒBƒu‰»
+	//! @brief ç™»éŒ²ã•ã‚ŒãŸSystemã‚’ã™ã¹ã¦å†ã‚¢ã‚¯ãƒ†ã‚£ãƒ–åŒ–
 	void SystemManager::ReactivateAllSystems()
 	{
 		for (auto& pair : systems_) {
@@ -45,7 +45,7 @@ namespace ecs {
 	}
 
 
-	//! ƒGƒ“ƒeƒBƒeƒB‚ÌƒVƒOƒlƒ`ƒƒ‚ª•Ï‚í‚Á‚½‚Æ‚«‚Ìˆ—
+	//! ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ã®ã‚·ã‚°ãƒãƒãƒ£ãŒå¤‰ã‚ã£ãŸã¨ãã®å‡¦ç†
 	void SystemManager::EntitySignatureChanged(Entity _e, Signature _eSignature)
 	{
 		for (auto const& pair : systems_) {
@@ -62,7 +62,7 @@ namespace ecs {
 		}
 	}
 
-	//! ƒGƒ“ƒeƒBƒeƒB‚ª”jŠü‚³‚ê‚½‚Æ‚«‚Ìˆ—
+	//! ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ãŒç ´æ£„ã•ã‚ŒãŸã¨ãã®å‡¦ç†
 	void SystemManager::EntityDestroyed(Entity _e)
 	{
 		for (auto const& pair : systems_) {

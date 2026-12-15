@@ -1,9 +1,9 @@
-/**
+ï»¿/**
  * @file CollisionResolveSystem.cpp
- * @brief ‰Ÿ‚µo‚µE”½”­E–€C‚ğ‰ğŒˆ‚·‚éƒVƒXƒeƒ€
+ * @brief æŠ¼ã—å‡ºã—ãƒ»åç™ºãƒ»æ‘©æ“¦ã‚’è§£æ±ºã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ 
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ----------
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------
 #include <optional>
 #include <cmath>
 #include <variant>
@@ -30,7 +30,7 @@ namespace ecs {
 		struct Overloaded : Ts... { using Ts::operator()...; };
 		template <class... Ts>
 		Overloaded(Ts...) -> Overloaded< Ts...>;
-		// ƒiƒ[ƒtƒF[ƒY‚Ì“–‚½‚è”»’èƒfƒBƒXƒpƒbƒ`ƒƒ[
+		// ãƒŠãƒ­ãƒ¼ãƒ•ã‚§ãƒ¼ã‚ºã®å½“ãŸã‚Šåˆ¤å®šãƒ‡ã‚£ã‚¹ãƒ‘ãƒƒãƒãƒ£ãƒ¼
 		std::optional<collision::ContactResult> DispatchContact(const Collider* _a, const Collider* _b)
 		{
 			using collision::SphereShape;
@@ -55,7 +55,7 @@ namespace ecs {
 			);
 		}
 
-		// ƒRƒ‰ƒCƒ_[‚Ìƒ[ƒ‹ƒh’†S‚ğæ“¾‚·‚éƒwƒ‹ƒp[
+		// ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ã®ãƒ¯ãƒ¼ãƒ«ãƒ‰ä¸­å¿ƒã‚’å–å¾—ã™ã‚‹ãƒ˜ãƒ«ãƒ‘ãƒ¼
 		XMFLOAT3 GetColliderWorldCenter(const Collider* _col)
 		{
 			switch (_col->type) {
@@ -68,13 +68,13 @@ namespace ecs {
 			}
 		}
 
-		// Transform •ÏX’¼Œã‚É Collider ‚Ì world î•ñ‚ğ‘¦XV‚·‚éƒwƒ‹ƒp[
+		// Transform å¤‰æ›´ç›´å¾Œã« Collider ã® world æƒ…å ±ã‚’å³æ™‚æ›´æ–°ã™ã‚‹ãƒ˜ãƒ«ãƒ‘ãƒ¼
 		void UpdateColliderWorldFromTransform(Entity _e, Transform* _tf, Collider* _col)
 		{
 			switch (_col->type) {
 			case collision::ShapeType::Sphere:
 			{
-				// ƒXƒP[ƒ‹‚ÍÅ‘å²‚Åˆµ‚¤iŠù‘¶À‘•‚Æˆê’v‚³‚¹‚éj
+				// ã‚¹ã‚±ãƒ¼ãƒ«ã¯æœ€å¤§è»¸ã§æ‰±ã†ï¼ˆæ—¢å­˜å®Ÿè£…ã¨ä¸€è‡´ã•ã›ã‚‹ï¼‰
 				float maxScale = (std::max)({ _tf->scale.x, _tf->scale.y, _tf->scale.z });
 				_col->worldSphere.center = _tf->position;
 				_col->worldSphere.radius = _col->sphere.radius * maxScale;
@@ -114,12 +114,12 @@ namespace ecs {
 
 	} // namespace anonymous
 
-	//! @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	//! @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	CollisionResolveSystem::CollisionResolveSystem(const SystemDesc& _desc)
 		: ISystem(_desc) {
 	}
 
-	//! @brief ‰Šú‰»
+	//! @brief åˆæœŸåŒ–
 	void CollisionResolveSystem::Init()
 	{
 		Signature sig;
@@ -130,10 +130,10 @@ namespace ecs {
 		shadow_test_system_ = ecs_.GetSystem<ShadowTestSystem>();
 	}
 
-	//! @brief ŒÅ’èXV
+	//! @brief å›ºå®šæ›´æ–°
 	void CollisionResolveSystem::FixedUpdate(float _fixedDt)
 	{
-		// memo: ‰Šú¶¬‚É‚·‚è”²‚¯‚Ä‚µ‚Ü‚¤–â‘è‚ğ”ğ‚¯‚é‚½‚ßAÅ‰‚Ì”ƒtƒŒ[ƒ€‚Í‰e”»’è‚ğƒXƒLƒbƒv‚·‚é (‰‹}“I‚È‘[’u‚Å‚Í‚ ‚é‚Ì‚ÅAˆêƒtƒŒ[ƒ€‚Í•K‚¸deltaTime‚ğ0‚É‚·‚é‚æ‚¤‚Èd‘g‚İ‚ª‚ ‚é‚Æ‚¢‚¢‚©‚àB)
+		// memo: åˆæœŸç”Ÿæˆæ™‚ã«ã™ã‚ŠæŠœã‘ã¦ã—ã¾ã†å•é¡Œã‚’é¿ã‘ã‚‹ãŸã‚ã€æœ€åˆã®æ•°ãƒ•ãƒ¬ãƒ¼ãƒ ã¯å½±åˆ¤å®šã‚’ã‚¹ã‚­ãƒƒãƒ—ã™ã‚‹ (å¿œæ€¥çš„ãªæªç½®ã§ã¯ã‚ã‚‹ã®ã§ã€ä¸€ãƒ•ãƒ¬ãƒ¼ãƒ ã¯å¿…ãšdeltaTimeã‚’0ã«ã™ã‚‹ã‚ˆã†ãªä»•çµ„ã¿ãŒã‚ã‚‹ã¨ã„ã„ã‹ã‚‚ã€‚)
 		constexpr float SHADOW_SKIP_Time = 1.0f;
 		bool skipShadowCheck = false;
 		if (time_ < SHADOW_SKIP_Time) {
@@ -144,12 +144,12 @@ namespace ecs {
 		auto shadow = shadow_test_system_.lock();
 
 		std::unordered_set<std::pair<Entity, Entity>, EntityPairHash> currentContacts;
-		// ---------- Õ“ËƒyƒA‚ÌûW ---------- //
+		// ---------- è¡çªãƒšã‚¢ã®åé›† ---------- //
 		CollectCollisionPairs(currentContacts);
 
-		// ---------- ‰e”»’èƒXƒLƒbƒvƒŠƒXƒgXV ---------- //
+		// ---------- å½±åˆ¤å®šã‚¹ã‚­ãƒƒãƒ—ãƒªã‚¹ãƒˆæ›´æ–° ---------- //
 		for (auto it = shadow_skip_pairs_.begin(); it != shadow_skip_pairs_.end();) {
-			// ¡‰ñ‚ÌÚGƒŠƒXƒg‚É‘¶İ‚µ‚È‚¢ƒyƒA‚Ííœ
+			// ä»Šå›ã®æ¥è§¦ãƒªã‚¹ãƒˆã«å­˜åœ¨ã—ãªã„ãƒšã‚¢ã¯å‰Šé™¤
 			if (currentContacts.count(*it) == 0) {
 				it = shadow_skip_pairs_.erase(it);
 			}
@@ -158,34 +158,34 @@ namespace ecs {
 			}
 		}
 
-		// ---------- Contact ‚Ì³‹K‰» ---------- // 
+		// ---------- Contact ã®æ­£è¦åŒ– ---------- // 
 		NormalizeContacts();
 
-		// ---------- ‰e”»’è—pƒTƒ“ƒvƒ‹“_“o˜^ ---------- // 
+		// ---------- å½±åˆ¤å®šç”¨ã‚µãƒ³ãƒ—ãƒ«ç‚¹ç™»éŒ² ---------- // 
 		if (!skipShadowCheck) {
 			RegisterShadowTestPoints();
 		}
 
-		// ---------- ‰e”»’èÀs ---------- //
+		// ---------- å½±åˆ¤å®šå®Ÿè¡Œ ---------- //
 		shadow->ExecuteShadowTests();
 
-		// ---------- ‰e”»’èŒ‹‰Ê‚ÉŠî‚Ã‚­ƒtƒBƒ‹ƒ^ƒŠƒ“ƒO ---------- //
+		// ---------- å½±åˆ¤å®šçµæœã«åŸºã¥ããƒ•ã‚£ãƒ«ã‚¿ãƒªãƒ³ã‚° ---------- //
 		ShadowFilterCollisions();
 
-		// ---------- ƒgƒŠƒK[ƒCƒxƒ“ƒgˆ— ---------- //
+		// ---------- ãƒˆãƒªã‚¬ãƒ¼ã‚¤ãƒ™ãƒ³ãƒˆå‡¦ç† ---------- //
 		ProcessTriggerEvents();
 
-		// ---------- ‰ğŒˆƒtƒF[ƒY ---------- //
+		// ---------- è§£æ±ºãƒ•ã‚§ãƒ¼ã‚º ---------- //
 		SolvePenetration();
 		SolveVelocity(_fixedDt);
 
 
-		// ---------- ‰eÕ“ËƒXƒLƒbƒvƒyƒA‚ÌXV ---------- //
+		// ---------- å½±è¡çªã‚¹ã‚­ãƒƒãƒ—ãƒšã‚¢ã®æ›´æ–° ---------- //
 		UpdateShadowSkipPairs();
 
 	}
 
-	//! @brief ƒV[ƒ““Ç‚İ‚İˆ—
+	//! @brief ã‚·ãƒ¼ãƒ³èª­ã¿è¾¼ã¿æ™‚å‡¦ç†
 	void CollisionResolveSystem::OnSceneLoaded()
 	{
 		contact_records_.clear();
@@ -194,7 +194,7 @@ namespace ecs {
 		time_ = 0.0f;
 	}
 
-	//!@ Õ“ËƒyƒA‚ÌûW
+	//!@ è¡çªãƒšã‚¢ã®åé›†
 	void CollisionResolveSystem::CollectCollisionPairs(std::unordered_set<std::pair<Entity, Entity>, EntityPairHash>& _currentContacts)
 	{
 		contact_records_.clear();
@@ -213,7 +213,7 @@ namespace ecs {
 				auto tfB = ecs_.GetComponent<Transform>(eB);
 				auto colB = ecs_.GetComponent<Collider>(eB);
 
-				// ƒuƒ[ƒhƒtƒF[ƒY
+				// ãƒ–ãƒ­ãƒ¼ãƒ‰ãƒ•ã‚§ãƒ¼ã‚º
 				const XMFLOAT3 centerA = GetColliderWorldCenter(colA);
 				const XMFLOAT3 centerB = GetColliderWorldCenter(colB);
 				const float r = colA->broadPhaseRadius + colB->broadPhaseRadius;
@@ -233,18 +233,18 @@ namespace ecs {
 		}
 	}
 
-	//! @brief Õ“Ë–@ü‚Ì³‹K‰»
+	//! @brief è¡çªæ³•ç·šã®æ­£è¦åŒ–
 	void CollisionResolveSystem::NormalizeContacts()
 	{
-		// ˆÈ~‚Í rec.contact.normal ‚ğ—Bˆê‚Ì–@ü‚Æ‚µ‚Äg‚¤
+		// ä»¥é™ã¯ rec.contact.normal ã‚’å”¯ä¸€ã®æ³•ç·šã¨ã—ã¦ä½¿ã†
 		for (auto& rec : contact_records_) {
 			auto colA = ecs_.GetComponent<Collider>(rec.a);
 			auto colB = ecs_.GetComponent<Collider>(rec.b);
 
-			// Normal ‚ğ³‹K‰»
+			// Normal ã‚’æ­£è¦åŒ–
 			XMFLOAT3 n = math::Normalize(rec.contact.normal);
 
-			// •Ğ‘¤‚ª static ‚Ìê‡Aí‚É rec.a ‚ğ dynamic ‘¤‚É
+			// ç‰‡å´ãŒ static ã®å ´åˆã€å¸¸ã« rec.a ã‚’ dynamic å´ã«
 			if (colA->isStatic && !colB->isStatic) {
 				std::swap(rec.a, rec.b);
 				n = math::Negate(n);
@@ -254,7 +254,7 @@ namespace ecs {
 		}
 	}
 
-	//! @brief ‰e”»’è‚ÌƒTƒ“ƒvƒ‹“_¶¬
+	//! @brief å½±åˆ¤å®šã®ã‚µãƒ³ãƒ—ãƒ«ç‚¹ç”Ÿæˆ
 	void CollisionResolveSystem::RegisterShadowTestPoints()
 	{
 		auto shadow = shadow_test_system_.lock();
@@ -265,11 +265,11 @@ namespace ecs {
 				auto otherCol = ecs_.GetComponent<Collider>(rec.b);
 				const XMFLOAT3 n = rec.contact.normal;
 
-				// ‘ã•\“_‚Ìæ“¾
+				// ä»£è¡¨ç‚¹ã®å–å¾—
 				XMFLOAT3 center = collision::GetRepresentativeContactPointOnOBB(baseCol->worldOBB, n);
 				collision::GenerateOverlapSamplePoints(baseCol->worldOBB, otherCol->worldOBB, rec.samplePoints);
 
-				constexpr float EPS = 0.00005f; // ­‚µ‚¾‚¯–@ü•ûŒü‚ÉƒIƒtƒZƒbƒg‚µ‚Ä“o˜^
+				constexpr float EPS = 0.00005f; // å°‘ã—ã ã‘æ³•ç·šæ–¹å‘ã«ã‚ªãƒ•ã‚»ãƒƒãƒˆã—ã¦ç™»éŒ²
 				for (auto& p : rec.samplePoints) {
 					p = math::Add(p, math::Scale(n, EPS));
 					shadow->RegisterCollisionPair(rec.a, rec.b, p);
@@ -279,11 +279,11 @@ namespace ecs {
 
 	}
 
-	//! @brief ƒgƒŠƒK[ƒCƒxƒ“ƒg‚Ìˆ—
+	//! @brief ãƒˆãƒªã‚¬ãƒ¼ã‚¤ãƒ™ãƒ³ãƒˆã®å‡¦ç†
 	void CollisionResolveSystem::ProcessTriggerEvents()
 	{
 		for (const auto& rec : trigger_records_) {
-			// ƒCƒxƒ“ƒg’Ê’m—p‚Ìƒƒ\ƒbƒh
+			// ã‚¤ãƒ™ãƒ³ãƒˆé€šçŸ¥ç”¨ã®ãƒ¡ã‚½ãƒƒãƒ‰
 			auto emitTrigger = [&](Entity _self, Entity _other) {
 				if (!ecs_.HasComponent<TriggerTag>(_other)) { return; }
 				const auto* tag = ecs_.GetComponent<TriggerTag>(_other);
@@ -293,7 +293,7 @@ namespace ecs {
 				entry.type = static_cast<TriggerType>(tag->type);
 				entry.param = tag->param;
 
-				// ƒgƒŠƒK[ƒRƒ“ƒ^ƒNƒg‚ğ•t—^
+				// ãƒˆãƒªã‚¬ãƒ¼ã‚³ãƒ³ã‚¿ã‚¯ãƒˆã‚’ä»˜ä¸
 				if (ecs_.HasComponent<TriggerContact>(_self)) {
 					ecs_.GetComponent<TriggerContact>(_self)->entries.push_back(entry);
 				}
@@ -304,13 +304,13 @@ namespace ecs {
 				}
 				};
 
-			// ‘o•ûŒü‚ÉƒCƒxƒ“ƒg’Ê’m
+			// åŒæ–¹å‘ã«ã‚¤ãƒ™ãƒ³ãƒˆé€šçŸ¥
 			emitTrigger(rec.a, rec.b);
 			emitTrigger(rec.b, rec.a);
 		}
 	}
 
-	//! @brief ‰e”»’è
+	//! @brief å½±åˆ¤å®š
 	void CollisionResolveSystem::ShadowFilterCollisions()
 	{
 		auto shadow = shadow_test_system_.lock();
@@ -318,12 +318,12 @@ namespace ecs {
 		for (auto& rec : contact_records_) {
 			std::pair<Entity, Entity> key = std::minmax(rec.a, rec.b);
 
-			// Šù‚ÉƒXƒLƒbƒv‘ÎÛ‚ÌƒyƒA
+			// æ—¢ã«ã‚¹ã‚­ãƒƒãƒ—å¯¾è±¡ã®ãƒšã‚¢
 			if (shadow_skip_pairs_.count(key)) {
 				rec.shadowSkiped = true;
 				continue;
 			}
-			// V‚½‚É—¼•û‰e‚Ì’†‚É‚¢‚éƒyƒA
+			// æ–°ãŸã«ä¸¡æ–¹å½±ã®ä¸­ã«ã„ã‚‹ãƒšã‚¢
 			if (shadow_collision_enabled_ && shadow && shadow->AreBothInShadow(rec.a, rec.b)) {
 				shadow_skip_pairs_.insert(key);
 				rec.shadowSkiped = true;
@@ -332,27 +332,27 @@ namespace ecs {
 		}
 	}
 
-	//! @brief d‚È‚è‰ğŒˆ
+	//! @brief é‡ãªã‚Šè§£æ±º
 	void CollisionResolveSystem::SolvePenetration()
 	{
 		for (auto& rec : contact_records_) {
 			if (rec.shadowSkiped) { continue; }
 
-			// Äæ“¾irec.a/rec.b ‚Í³‹K‰»Œã‚Ì‡˜j
+			// å†å–å¾—ï¼ˆrec.a/rec.b ã¯æ­£è¦åŒ–å¾Œã®é †åºï¼‰
 			auto colA = ecs_.GetComponent<Collider>(rec.a);
 			auto colB = ecs_.GetComponent<Collider>(rec.b);
 			auto tfA = ecs_.GetComponent<Transform>(rec.a);
 			auto tfB = ecs_.GetComponent<Transform>(rec.b);
 
-			// ---------- ‰Ÿ‚µo‚µiˆÊ’u•â³j ---------- //
+			// ---------- æŠ¼ã—å‡ºã—ï¼ˆä½ç½®è£œæ­£ï¼‰ ---------- //
 			auto [dispA, dispB] =
 				collision::ComputePushOut(rec.contact, colA->isStatic, colB->isStatic, solve_percent_, solve_slop_);
 
-			// Transform ‚ğ’¼ÚXViposition ‚ğ•Ï‚¦‚½‚ç•K‚¸ Collider ‚Ì world î•ñ‚à‘¦XV‚·‚éj
+			// Transform ã‚’ç›´æ¥æ›´æ–°ï¼ˆposition ã‚’å¤‰ãˆãŸã‚‰å¿…ãš Collider ã® world æƒ…å ±ã‚‚å³æ™‚æ›´æ–°ã™ã‚‹ï¼‰
 			if (!colA->isStatic && !math::IsZeroVec(dispA)) {
 				tfA->AddPosition(dispA);
-				tfA->dirty = true; // Transform ‚Ì dirty ƒtƒ‰ƒOiTransform À‘•‚É‡‚í‚¹‚Äj
-				UpdateColliderWorldFromTransform(rec.a, tfA, colA); // ‘¦”½‰f
+				tfA->dirty = true; // Transform ã® dirty ãƒ•ãƒ©ã‚°ï¼ˆTransform å®Ÿè£…ã«åˆã‚ã›ã¦ï¼‰
+				UpdateColliderWorldFromTransform(rec.a, tfA, colA); // å³æ™‚åæ˜ 
 			}
 			if (!colB->isStatic && !math::IsZeroVec(dispB)) {
 				tfB->AddPosition(dispB);
@@ -362,7 +362,7 @@ namespace ecs {
 		}
 	}
 
-	//! @brief ‰Á‘¬“x‰ğŒˆ
+	//! @brief åŠ é€Ÿåº¦è§£æ±º
 	void CollisionResolveSystem::SolveVelocity(float _dt)
 	{
 		const float baumgarte = 0.2f;
@@ -373,21 +373,21 @@ namespace ecs {
 			auto colA = ecs_.GetComponent<Collider>(rec.a);
 			auto colB = ecs_.GetComponent<Collider>(rec.b);
 
-			// —¼•ûstatic‚ÍƒXƒLƒbƒv
+			// ä¸¡æ–¹staticã¯ã‚¹ã‚­ãƒƒãƒ—
 			if (colA->isStatic && colB->isStatic) { continue; }
 
-			// Rigidbody •K—v«ƒ`ƒFƒbƒNidynamic ‘¤‚É Rigidbody ‚ª–³‚¯‚ê‚Î‘¬“xˆ—‚Í•s—vj
+			// Rigidbody å¿…è¦æ€§ãƒã‚§ãƒƒã‚¯ï¼ˆdynamic å´ã« Rigidbody ãŒç„¡ã‘ã‚Œã°é€Ÿåº¦å‡¦ç†ã¯ä¸è¦ï¼‰
 			Rigidbody* rbA = ecs_.HasComponent<Rigidbody>(rec.a) ? ecs_.GetComponent<Rigidbody>(rec.a) : nullptr;
 			Rigidbody* rbB = ecs_.HasComponent<Rigidbody>(rec.b) ? ecs_.GetComponent<Rigidbody>(rec.b) : nullptr;
 
 			if ((!rbA || rbA->isStatic || rbA->isKinematic) && (!rbB || rbB->isStatic || rbB->isKinematic)) { continue; }
 
-			// penetration ‚Æ bias ‚ÌZo
+			// penetration ã¨ bias ã®ç®—å‡º
 			const float pen = (std::max)(rec.contact.penetration - solve_slop_, 0.0f);
 			const bool bothDynamic = !(colA->isStatic || colB->isStatic);
 			const float bias = (bothDynamic && pen > 0.0f && _dt > 0.0f) ? (baumgarte * (pen / _dt)) : 0.0f;
 
-			// ‘¬“x·ivB - vAj
+			// é€Ÿåº¦å·®ï¼ˆvB - vAï¼‰
 			XMFLOAT3 vA{ 0,0,0 }, vB{ 0,0,0 };
 			if (rbA) vA = rbA->linearVelocity;
 			if (rbB) vB = rbB->linearVelocity;
@@ -398,7 +398,7 @@ namespace ecs {
 			if (rbA) e = (std::max)(e, std::clamp(rbA->restitution, 0.0f, 1.0f));
 			if (rbB) e = (std::max)(e, std::clamp(rbB->restitution, 0.0f, 1.0f));
 
-			// ¿—ÊŒW”
+			// è³ªé‡ä¿‚æ•°
 			const float invA = (rbA && rbA->mass > 0.0f && !rbA->isStatic && !rbA->isKinematic) ? (1.0f / rbA->mass) : 0.0f;
 			const float invB = (rbB && rbB->mass > 0.0f && !rbB->isStatic && !rbB->isKinematic) ? (1.0f / rbB->mass) : 0.0f;
 
@@ -417,7 +417,7 @@ namespace ecs {
 				rbB->linearVelocity = math::Add(rbB->linearVelocity, math::Scale(impulseN, invB));
 			}
 
-			// ---------- –€Cˆ— ---------- //
+			// ---------- æ‘©æ“¦å‡¦ç† ---------- //
 			XMFLOAT3 t = math::Sub(vRel, math::Scale(rec.contact.normal, vRelN));
 			const float tLen = math::Length(t);
 			if (tLen > 1e-6f) {
@@ -442,7 +442,7 @@ namespace ecs {
 		}
 	}
 
-	//! @brief ƒXƒLƒbƒv‚·‚éƒyƒA‚ÌXV
+	//! @brief ã‚¹ã‚­ãƒƒãƒ—ã™ã‚‹ãƒšã‚¢ã®æ›´æ–°
 	void CollisionResolveSystem::UpdateShadowSkipPairs()
 	{
 		auto shadow = shadow_test_system_.lock();
@@ -452,7 +452,7 @@ namespace ecs {
 			if (shadow_collision_enabled_ && shadow) {
 				std::pair<Entity, Entity> key = std::minmax(rec.a, rec.b);
 				if (shadow_skip_pairs_.count(key)) {
-					newShadowSkips.insert(key); // Õ“Ë‚µ‘±‚¯‚Ä‚¢‚é‚à‚Ì‚Ì‚İˆÛ
+					newShadowSkips.insert(key); // è¡çªã—ç¶šã‘ã¦ã„ã‚‹ã‚‚ã®ã®ã¿ç¶­æŒ
 				}
 			}
 		}

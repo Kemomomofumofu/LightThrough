@@ -1,10 +1,10 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file MeshRegistry.h
- * @brief ƒƒbƒVƒ…‚Ì“o˜^EŠÇ—‚ğs‚¤ƒNƒ‰ƒX
+ * @brief ãƒ¡ãƒƒã‚·ãƒ¥ã®ç™»éŒ²ãƒ»ç®¡ç†ã‚’è¡Œã†ã‚¯ãƒ©ã‚¹
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <vector>
 #include <memory>
 #include <unordered_map>

@@ -1,15 +1,15 @@
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ï»¿ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Graphics/SwapChain.h>
 
 
 
-//! @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+//! @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 dx3d::SwapChain::SwapChain(const SwapChainDesc& _desc, const GraphicsResourceDesc& _gDesc)
 	: GraphicsResource(_gDesc),
 	size_(_desc.winSize)
 {
 	if (!_desc.winHandle) {
-		DX3DLogThrowInvalidArg("WindowHandle‚ª‚ ‚è‚Ü‚¹‚ñ");
+		DX3DLogThrowInvalidArg("WindowHandleãŒã‚ã‚Šã¾ã›ã‚“");
 	}
 
 	DXGI_SWAP_CHAIN_DESC dxgiDesc{};
@@ -25,7 +25,7 @@ dx3d::SwapChain::SwapChain(const SwapChainDesc& _desc, const GraphicsResourceDes
 	dxgiDesc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
 	dxgiDesc.Windowed = TRUE;
 
-	DX3DGraphicsLogThrowOnFail(factory_.CreateSwapChain(&device_, &dxgiDesc, &swap_chain_), "CreateSwapChain ‚É ¸”s");
+	DX3DGraphicsLogThrowOnFail(factory_.CreateSwapChain(&device_, &dxgiDesc, &swap_chain_), "CreateSwapChain ã« å¤±æ•—");
 
 	ReloadBuffers();
 }
@@ -37,35 +37,35 @@ dx3d::Rect dx3d::SwapChain::GetSize() const noexcept
 }
 
 
-//! @brief ƒoƒbƒtƒ@‚Ì•\¦
+//! @brief ãƒãƒƒãƒ•ã‚¡ã®è¡¨ç¤º
 void dx3d::SwapChain::Present(bool _vsync)
 {
-	DX3DGraphicsLogThrowOnFail(swap_chain_->Present(_vsync, 0), "Present ‚É ¸”s");
+	DX3DGraphicsLogThrowOnFail(swap_chain_->Present(_vsync, 0), "Present ã« å¤±æ•—");
 }
 
-//! @brief ƒoƒbƒNƒoƒbƒtƒ@‚ÌƒeƒNƒXƒ`ƒƒ‚ğæ“¾
+//! @brief ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’å–å¾—
 Microsoft::WRL::ComPtr<ID3D11Texture2D> dx3d::SwapChain::GetBackBufferTexture() const
 {
 	Microsoft::WRL::ComPtr<ID3D11Texture2D> buffer{};
 	DX3DGraphicsLogThrowOnFail(
 		swap_chain_->GetBuffer(0, IID_PPV_ARGS(&buffer)),
-		"GetBuffer ‚É¸”s"
+		"GetBuffer ã«å¤±æ•—"
 	);
 	return buffer;
 }
 
-//! @brief ƒoƒbƒtƒ@‚ÌÄ“Ç‚İ‚İ
+//! @brief ãƒãƒƒãƒ•ã‚¡ã®å†èª­ã¿è¾¼ã¿
 void dx3d::SwapChain::ReloadBuffers()
 {
 	Microsoft::WRL::ComPtr<ID3D11Texture2D> buffer{};
-	DX3DGraphicsLogThrowOnFail(swap_chain_->GetBuffer(0, IID_PPV_ARGS(&buffer)), "GetBuffer ‚É ¸”s");
-	DX3DGraphicsLogThrowOnFail(device_.CreateRenderTargetView(buffer.Get(), nullptr, &rtv_), "CreateRenderTargetView ‚É ¸”s");
+	DX3DGraphicsLogThrowOnFail(swap_chain_->GetBuffer(0, IID_PPV_ARGS(&buffer)), "GetBuffer ã« å¤±æ•—");
+	DX3DGraphicsLogThrowOnFail(device_.CreateRenderTargetView(buffer.Get(), nullptr, &rtv_), "CreateRenderTargetView ã« å¤±æ•—");
 
-	// todo: ‰¼
+	// todo: ä»®
 	depth_tex_.Reset();
 	dsv_.Reset();
 
-	// [“xƒeƒNƒXƒ`ƒƒì¬
+	// æ·±åº¦ãƒ†ã‚¯ã‚¹ãƒãƒ£ä½œæˆ
 	D3D11_TEXTURE2D_DESC depthDesc = {};
 	depthDesc.Width = (std::max)(1, size_.width);
 	depthDesc.Height = (std::max)(1, size_.height);
@@ -78,8 +78,8 @@ void dx3d::SwapChain::ReloadBuffers()
 	depthDesc.BindFlags = D3D11_BIND_DEPTH_STENCIL;
 
 	Microsoft::WRL::ComPtr<ID3D11Texture2D> depth{};
-	DX3DGraphicsLogThrowOnFail(device_.CreateTexture2D(&depthDesc, nullptr, &depth), "CreateTexture2D ‚É ¸”s");
-	DX3DGraphicsLogThrowOnFail(device_.CreateDepthStencilView(depth.Get(), nullptr, &dsv_), "CreateDepthStencilView ‚É ¸”s");
+	DX3DGraphicsLogThrowOnFail(device_.CreateTexture2D(&depthDesc, nullptr, &depth), "CreateTexture2D ã« å¤±æ•—");
+	DX3DGraphicsLogThrowOnFail(device_.CreateDepthStencilView(depth.Get(), nullptr, &dsv_), "CreateDepthStencilView ã« å¤±æ•—");
 
 	depth_tex_ = std::move(depth);
 

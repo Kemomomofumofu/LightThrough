@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file DebugUI.h
- * @brief ImGui‚ğg‚Á‚½ƒfƒoƒbƒOUI
+ * @brief ImGuiã‚’ä½¿ã£ãŸãƒ‡ãƒãƒƒã‚°UI
  * @author Arima Keita
  * @date 2025-09-15
  */
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <d3d11.h>
 #include <vector>
 #include <functional>
@@ -22,8 +22,8 @@ namespace debug {
 	public:
 		static void Init(ID3D11Device* _device, ID3D11DeviceContext* _context, void* _hwnd);
 
-		static void ResistDebugFunction(std::function<void(void)> _func);	// ƒfƒoƒbƒOŠÖ”‚Ì“o˜^
-		static void Render();		// ƒfƒoƒbƒOUI‚Ì•`‰æ
-		static void DisposeUI();	// ƒfƒoƒbƒOUI‚Ì”jŠü
+		static void ResistDebugFunction(std::function<void(void)> _func);	// ãƒ‡ãƒãƒƒã‚°é–¢æ•°ã®ç™»éŒ²
+		static void Render();		// ãƒ‡ãƒãƒƒã‚°UIã®æç”»
+		static void DisposeUI();	// ãƒ‡ãƒãƒƒã‚°UIã®ç ´æ£„
 	};
 }

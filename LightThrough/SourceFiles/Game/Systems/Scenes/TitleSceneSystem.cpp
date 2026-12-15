@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file TitleSceneSystem.cpp
- * @brief ƒ^ƒCƒgƒ‹ƒV[ƒ“‚Ì‚Ó‚é‚Ü‚¢
+ * @brief ã‚¿ã‚¤ãƒˆãƒ«ã‚·ãƒ¼ãƒ³ã®ãµã‚‹ã¾ã„
  * @author Arima Keita
  * @date 2025-09-22
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/Systems/Scenes/TitleSceneSystem.h>
 #include <Game/ECS/Coordinator.h>
 #include <Game/Scene/SceneManager.h>
@@ -17,7 +17,7 @@
 
 namespace ecs {
 	/**
-	 * @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	 * @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	 * @param _desc
 	 */
 	TitleSceneSystem::TitleSceneSystem(const SystemDesc& _desc)
@@ -35,11 +35,11 @@ namespace ecs {
 	}
 
 	/**
-	 * @brief XV
+	 * @brief æ›´æ–°
 	 *
-	 * ‚±‚±‚Éƒ^ƒCƒgƒ‹ƒV[ƒ“‚Ì‚Ó‚é‚Ü‚¢‚ğÀ‘•‚·‚é
+	 * ã“ã“ã«ã‚¿ã‚¤ãƒˆãƒ«ã‚·ãƒ¼ãƒ³ã®ãµã‚‹ã¾ã„ã‚’å®Ÿè£…ã™ã‚‹
 	 *
-	 * @param _dt ƒfƒ‹ƒ^ƒ^ƒCƒ€
+	 * @param _dt ãƒ‡ãƒ«ã‚¿ã‚¿ã‚¤ãƒ 
 	 */
 	void TitleSceneSystem::Update(float _dt)
 	{
@@ -49,45 +49,45 @@ namespace ecs {
 		if (scene_manager_.GetActiveScene() != "TitleScene") { return; }
 
 
-		// ŠÔ’~Ï
+		// æ™‚é–“è“„ç©
 		time_sec_ += _dt;
 
 		if (entities_.empty()) { return; }
 
-		// ‘S‘ÌƒfƒtƒHƒ‹ƒgi•K—v‚È‚ç’²®j
-		const float globalYawSpeed = 0.8f;   // Šî–{‰ñ“]‘¬“x(rad/s)
-		const float globalPitchFreq = 0.5f;  // Šî–{ƒsƒbƒ`ü”g”(Hz)
-		const float globalPitchAmpDeg = 15.f;// Šî–{ƒsƒbƒ`U•(deg)
-		const float globalBasePitchDeg = -20.f; // Šî–{‰ºŒü‚«ƒIƒtƒZƒbƒg(deg)
-		const float yawOffsetRangeDeg = 60.f; // ƒGƒ“ƒeƒBƒeƒB–ˆ‚ÌyawU‚ê•(deg)
-		const float basePitchJitterDeg = 10.f; // basePitch‚ÌŒÂ•Ê·(deg)
+		// å…¨ä½“ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆï¼ˆå¿…è¦ãªã‚‰èª¿æ•´ï¼‰
+		const float globalYawSpeed = 0.8f;   // åŸºæœ¬å›è»¢é€Ÿåº¦(rad/s)
+		const float globalPitchFreq = 0.5f;  // åŸºæœ¬ãƒ”ãƒƒãƒå‘¨æ³¢æ•°(Hz)
+		const float globalPitchAmpDeg = 15.f;// åŸºæœ¬ãƒ”ãƒƒãƒæŒ¯å¹…(deg)
+		const float globalBasePitchDeg = -20.f; // åŸºæœ¬ä¸‹å‘ãã‚ªãƒ•ã‚»ãƒƒãƒˆ(deg)
+		const float yawOffsetRangeDeg = 60.f; // ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£æ¯ã®yawæŒ¯ã‚Œå¹…(deg)
+		const float basePitchJitterDeg = 10.f; // basePitchã®å€‹åˆ¥å·®(deg)
 
 		for (auto& e : entities_) {
-			// •K{ƒRƒ“ƒ|[ƒlƒ“ƒg‚ğæ“¾
+			// å¿…é ˆã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’å–å¾—
 			if (!ecs_.HasComponent<ecs::Transform>(e)) { continue; }
 			if (!ecs_.HasComponent<ecs::LightCommon>(e)) { continue; }
 
 			auto tf = ecs_.GetComponent<ecs::Transform>(e);
 
 
-			// TitleMotion ‚ª–³‚¢ê‡: for •¶“à‚ÅƒGƒ“ƒeƒBƒeƒB‚²‚Æ‚Ì·‚ğ¶¬‚·‚éiŒˆ’è˜_“Ij
-			// Entity ‚Ì¯•Êq‚ğg‚Á‚ÄŠÈˆÕƒnƒbƒVƒ…‚ğì‚éi“¯‚¶ƒGƒ“ƒeƒBƒeƒB‚Åí‚É“¯‚¶·‚ªo‚éj
+			// TitleMotion ãŒç„¡ã„å ´åˆ: for æ–‡å†…ã§ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ã”ã¨ã®å·®ã‚’ç”Ÿæˆã™ã‚‹ï¼ˆæ±ºå®šè«–çš„ï¼‰
+			// Entity ã®è­˜åˆ¥å­ã‚’ä½¿ã£ã¦ç°¡æ˜“ãƒãƒƒã‚·ãƒ¥ã‚’ä½œã‚‹ï¼ˆåŒã˜ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ã§å¸¸ã«åŒã˜å·®ãŒå‡ºã‚‹ï¼‰
 			uint32_t seed = 0u;
-			// ‚±‚±‚Å‚Í Entity ‚ª public ‚È id_ ‚ğ‚Â‘O’ñ
+			// ã“ã“ã§ã¯ Entity ãŒ public ãª id_ ã‚’æŒã¤å‰æ
 			seed = static_cast<uint32_t>(e.id_);
 
-			// Knuth ‚ÌæZƒnƒbƒVƒ…‚ÅŠgU
+			// Knuth ã®ä¹—ç®—ãƒãƒƒã‚·ãƒ¥ã§æ‹¡æ•£
 			uint32_t h = seed * 2654435761u;
-			// 0..1 ‚É³‹K‰»
+			// 0..1 ã«æ­£è¦åŒ–
 			const float t = static_cast<float>(h) / static_cast<float>(0xFFFFFFFFu);
 
-			// ŒÂ•Êƒpƒ‰ƒ[ƒ^‚ğŒˆ’è
+			// å€‹åˆ¥ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã‚’æ±ºå®š
 			const float yawOffsetDeg = (t - 0.5f) * yawOffsetRangeDeg;           // -range/2 .. +range/2
-			const float basePitchDeg = globalBasePitchDeg + (t - 0.5f) * basePitchJitterDeg; // ”÷–­‚Éã‰º
-			const float yawSpeed = globalYawSpeed * (0.7f + 0.6f * t);          // 0.7..1.3”{‚®‚ç‚¢
-			const float pitchFreq = globalPitchFreq * (0.6f + 0.8f * t);        // 0.6..1.4”{
-			const float pitchAmpDeg = globalPitchAmpDeg * (0.6f + 0.8f * (1.0f - t)); // ­‚µ‹t‘Š‚É‚µ‚Äƒoƒ‰‚Â‚«
-			const float phase = t * 6.28318548f; // 0..2pi ‚ÌˆÊ‘Š·
+			const float basePitchDeg = globalBasePitchDeg + (t - 0.5f) * basePitchJitterDeg; // å¾®å¦™ã«ä¸Šä¸‹
+			const float yawSpeed = globalYawSpeed * (0.7f + 0.6f * t);          // 0.7..1.3å€ãã‚‰ã„
+			const float pitchFreq = globalPitchFreq * (0.6f + 0.8f * t);        // 0.6..1.4å€
+			const float pitchAmpDeg = globalPitchAmpDeg * (0.6f + 0.8f * (1.0f - t)); // å°‘ã—é€†ç›¸ã«ã—ã¦ãƒãƒ©ã¤ã
+			const float phase = t * 6.28318548f; // 0..2pi ã®ä½ç›¸å·®
 
 			const float pitchAmp = XMConvertToRadians(pitchAmpDeg);
 			const float basePitch = XMConvertToRadians(basePitchDeg);
@@ -99,14 +99,14 @@ namespace ecs {
 			const float cp = std::cosf(pitch);
 			const float sp = std::sinf(pitch);
 
-			// ‹…–ÊÀ•W‚©‚ç•ûŒüƒxƒNƒgƒ‹‚ğì‚éiY‚ªã‰ºj
+			// çƒé¢åº§æ¨™ã‹ã‚‰æ–¹å‘ãƒ™ã‚¯ãƒˆãƒ«ã‚’ä½œã‚‹ï¼ˆYãŒä¸Šä¸‹ï¼‰
 			DirectX::XMFLOAT3 dir{
 				sy * cp, // x
 				sp,      // y
 				cy * cp  // z
 			};
 
-			// Transform ‚ğƒ‰ƒCƒg•ûŒü‚ÉŒü‚¯‚é
+			// Transform ã‚’ãƒ©ã‚¤ãƒˆæ–¹å‘ã«å‘ã‘ã‚‹
 			tf->SetRotationFromDirection(dir);
 		}
 		*/

@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file Debug.cpp
- * @brief ƒfƒoƒbƒO
+ * @brief ãƒ‡ãƒãƒƒã‚°
  * @author Arima Keita
  * @date 2025-10-18
  */
 
- /*--------------- ƒCƒ“ƒNƒ‹[ƒh ---------------*/
+ /*--------------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------------*/
 #include <iostream>
 #include <chrono>
 #include <ctime>
@@ -20,7 +20,7 @@
 
 namespace debug {
 
-	// Ã“Iƒƒ“ƒo•Ï”‚Ì’è‹`
+	// é™çš„ãƒ¡ãƒ³ãƒå¤‰æ•°ã®å®šç¾©
 	std::ofstream Debug::out_file_;
 	bool Debug::console_allocated_ = false;
 	HANDLE Debug::console_handle_ = nullptr;
@@ -29,13 +29,13 @@ namespace debug {
 
 
 	/**
-	 * @brief ‰Šú‰»
-	 * @param _showConsole ƒRƒ“ƒ\[ƒ‹‚ğ•\¦‚·‚é‚©
+	 * @brief åˆæœŸåŒ–
+	 * @param _showConsole ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã‚’è¡¨ç¤ºã™ã‚‹ã‹
 	 */
 	void Debug::Init(bool _showConsole) {
 #if defined(DEBUG) || defined(_DEBUG)
 
-		// ƒfƒoƒbƒOƒRƒ“ƒ\[ƒ‹‚ğ•\¦
+		// ãƒ‡ãƒãƒƒã‚°ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã‚’è¡¨ç¤º
 		if (_showConsole && !console_allocated_)
 		{
 			AllocConsole();
@@ -46,8 +46,8 @@ namespace debug {
 			freopen_s(&fp, "CONOUT$", "w", stderr);
 			freopen_s(&fp, "CONIN$", "r", stdin);
 			std::cout << "Debug Console\n";
-			console_allocated_ = true;		// ƒRƒ“ƒ\[ƒ‹‚ğŠm•Û‚µ‚½
-			console_handle_ = GetStdHandle(STD_OUTPUT_HANDLE);	// ƒRƒ“ƒ\[ƒ‹ƒnƒ“ƒhƒ‹‚ğæ“¾
+			console_allocated_ = true;		// ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã‚’ç¢ºä¿ã—ãŸ
+			console_handle_ = GetStdHandle(STD_OUTPUT_HANDLE);	// ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ãƒãƒ³ãƒ‰ãƒ«ã‚’å–å¾—
 
 			CONSOLE_SCREEN_BUFFER_INFO info{};
 			if (console_handle_ && GetConsoleScreenBufferInfo(console_handle_, &info)) {
@@ -55,15 +55,15 @@ namespace debug {
 			}
 		}
 
-		// ƒƒOƒfƒBƒŒƒNƒgƒŠì¬
+		// ãƒ­ã‚°ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªä½œæˆ
 		try {
 			std::filesystem::create_directories("DebugLog");
 		}
 		catch (...) {
-			// ¸”s‚µ‚Ä‚à‘±siƒtƒ@ƒCƒ‹o—Í‚ÍˆÈ~‚ÌOpenŒ‹‰Ê‚Å”»’fj
+			// å¤±æ•—ã—ã¦ã‚‚ç¶šè¡Œï¼ˆãƒ•ã‚¡ã‚¤ãƒ«å‡ºåŠ›ã¯ä»¥é™ã®Opençµæœã§åˆ¤æ–­ï¼‰
 		}
 
-		// ƒƒO‚ğ‘‚«o‚·ƒtƒ@ƒCƒ‹‚Ì‰Šú‰»
+		// ãƒ­ã‚°ã‚’æ›¸ãå‡ºã™ãƒ•ã‚¡ã‚¤ãƒ«ã®åˆæœŸåŒ–
 		out_file_.open("DebugLog/DebugLog.txt", std::ios::out | std::ios::trunc);
 		if (!out_file_.is_open()) {
 			std::cout << "Failed to open DebugLog/DebugLog.txt\n";
@@ -75,8 +75,8 @@ namespace debug {
 
 
 	/**
-	 * @brief ƒVƒƒƒbƒgƒ_ƒEƒ“
-	 * @param waitKey I—¹‚É~‚ß‚é‚©
+	 * @brief ã‚·ãƒ£ãƒƒãƒˆãƒ€ã‚¦ãƒ³
+	 * @param waitKey çµ‚äº†æ™‚ã«æ­¢ã‚ã‚‹ã‹
 	 */
 	void Debug::Shutdown(bool waitKey) {
 #if defined(DEBUG) || defined(_DEBUG)
@@ -84,9 +84,9 @@ namespace debug {
 		if (console_allocated_) {
 			if (waitKey) {
 				std::cout << "Press Enter Key to Exit...";
-				std::cin.get();	// ƒL[“ü—Í‘Ò‚¿
+				std::cin.get();	// ã‚­ãƒ¼å…¥åŠ›å¾…ã¡
 			}
-			// •K—v‚É‰‚¶‚ÄƒRƒ“ƒ\[ƒ‹‚ğ•Â‚¶‚é
+			// å¿…è¦ã«å¿œã˜ã¦ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã‚’é–‰ã˜ã‚‹
 			FreeConsole();
 		}
 
@@ -100,23 +100,23 @@ namespace debug {
 
 
 	/**
-	 * @brief ƒ^ƒCƒ€ƒXƒ^ƒ“ƒvæ“¾
-	 * @return •¶š—ñ‰»‚µ‚½ƒ^ƒCƒ€ƒXƒ^ƒ“ƒv
+	 * @brief ã‚¿ã‚¤ãƒ ã‚¹ã‚¿ãƒ³ãƒ—å–å¾—
+	 * @return æ–‡å­—åˆ—åŒ–ã—ãŸã‚¿ã‚¤ãƒ ã‚¹ã‚¿ãƒ³ãƒ—
 	 */
 	std::string Debug::GetTimestamp() {
-		auto now = std::chrono::system_clock::now();	// Œ»İ‚ğæ“¾
-		auto in_time_t = std::chrono::system_clock::to_time_t(now);	// ‚ğTime_tŒ^‚É•ÏŠ·
+		auto now = std::chrono::system_clock::now();	// ç¾åœ¨æ™‚åˆ»ã‚’å–å¾—
+		auto in_time_t = std::chrono::system_clock::to_time_t(now);	// æ™‚åˆ»ã‚’Time_tå‹ã«å¤‰æ›
 		std::tm timeInfo{};
-		localtime_s(&timeInfo, &in_time_t);	// ƒXƒŒƒbƒhƒZ[ƒt‚É‚µ‚È‚«‚áƒGƒ‰[o‚é
+		localtime_s(&timeInfo, &in_time_t);	// ã‚¹ãƒ¬ãƒƒãƒ‰ã‚»ãƒ¼ãƒ•ã«ã—ãªãã‚ƒã‚¨ãƒ©ãƒ¼å‡ºã‚‹
 		std::stringstream ss;
-		ss << std::put_time(&timeInfo, "%Y-%m-%d %X");	// •¶š—ñ‚É•ÏŠ·
+		ss << std::put_time(&timeInfo, "%Y-%m-%d %X");	// æ–‡å­—åˆ—ã«å¤‰æ›
 		return ss.str();
 	}
 
 	/**
-	 * @brief ƒƒOƒŒƒxƒ‹‚ğ•¶š—ñ‚É•ÏŠ·
-	 * @param _level ƒƒOƒŒƒxƒ‹
-	 * @return •¶š—ñ‰»‚µ‚½ƒƒOƒŒƒxƒ‹
+	 * @brief ãƒ­ã‚°ãƒ¬ãƒ™ãƒ«ã‚’æ–‡å­—åˆ—ã«å¤‰æ›
+	 * @param _level ãƒ­ã‚°ãƒ¬ãƒ™ãƒ«
+	 * @return æ–‡å­—åˆ—åŒ–ã—ãŸãƒ­ã‚°ãƒ¬ãƒ™ãƒ«
 	 */
 	std::string_view Debug::LogLevelToString(LogLevel _level) {
 		switch (_level)
@@ -129,8 +129,8 @@ namespace debug {
 	}
 
 	/**
-	 * @brief ƒRƒ“ƒ\[ƒ‹‚Ì•¶šF‚ğİ’è
-	 * @param _level ƒƒOƒŒƒxƒ‹
+	 * @brief ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã®æ–‡å­—è‰²ã‚’è¨­å®š
+	 * @param _level ãƒ­ã‚°ãƒ¬ãƒ™ãƒ«
 	 */
 	void Debug::SetConsoleColor(LogLevel _level) {
 		if (!console_handle_) {
@@ -139,13 +139,13 @@ namespace debug {
 
 		switch (_level) {
 		case LogLevel::LOG_INFO:
-			SetConsoleTextAttribute(console_handle_, FOREGROUND_GREEN | FOREGROUND_INTENSITY);	// —Î
+			SetConsoleTextAttribute(console_handle_, FOREGROUND_GREEN | FOREGROUND_INTENSITY);	// ç·‘
 			break;
 		case LogLevel::LOG_WARNING:
-			SetConsoleTextAttribute(console_handle_, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY);	// ‰©
+			SetConsoleTextAttribute(console_handle_, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY);	// é»„
 			break;
 		case LogLevel::LOG_ERROR:
-			SetConsoleTextAttribute(console_handle_, FOREGROUND_RED | FOREGROUND_INTENSITY);	// Ô
+			SetConsoleTextAttribute(console_handle_, FOREGROUND_RED | FOREGROUND_INTENSITY);	// èµ¤
 			break;
 		default:
 			if (default_console_attr_) {
@@ -156,7 +156,7 @@ namespace debug {
 	}
 
 	/**
-	 * @brief Šù’è‚ÌF‚É–ß‚·
+	 * @brief æ—¢å®šã®è‰²ã«æˆ»ã™
 	 */
 	void Debug::ResetConsoleColor() {
 		if (console_handle_ && default_console_attr_) {
@@ -165,9 +165,9 @@ namespace debug {
 	}
 
 	/**
-	 * @brief ¶ƒƒbƒZ[ƒW
-	 * @param _level ƒƒOƒŒƒxƒ‹
-	 * @param message o—Í‚·‚é•¶š—ñ
+	 * @brief ç”Ÿãƒ¡ãƒƒã‚»ãƒ¼ã‚¸
+	 * @param _level ãƒ­ã‚°ãƒ¬ãƒ™ãƒ«
+	 * @param message å‡ºåŠ›ã™ã‚‹æ–‡å­—åˆ—
 	 */
 	void Debug::Log(LogLevel _level, std::string_view message) {
 #if defined(DEBUG) || defined(_DEBUG)
@@ -179,7 +179,7 @@ namespace debug {
 
 	void Debug::Write(LogLevel level, std::string_view message) {
 #if defined(DEBUG) || defined(_DEBUG)
-		// ƒtƒBƒ‹ƒ^
+		// ãƒ•ã‚£ãƒ«ã‚¿
 		if (level < level_threshold_.load(std::memory_order_relaxed)) {
 			return;
 		}
@@ -190,20 +190,20 @@ namespace debug {
 
 		std::scoped_lock lk(mutex_);
 
-		// ƒRƒ“ƒ\[ƒ‹‚Éo—Í
+		// ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã«å‡ºåŠ›
 		if (console_allocated_) {
 			SetConsoleColor(level);
 			std::cout << logMessage << std::endl;
 			ResetConsoleColor();
 		}
 
-		// Visual Studio ‚Ìo—ÍƒEƒBƒ“ƒhƒE‚É‚ào‚·
+		// Visual Studio ã®å‡ºåŠ›ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã«ã‚‚å‡ºã™
 		{
 			std::string dbg = logMessage + "\n";
 			OutputDebugStringA(dbg.c_str());
 		}
 
-		// ƒtƒ@ƒCƒ‹‚Éo—Í
+		// ãƒ•ã‚¡ã‚¤ãƒ«ã«å‡ºåŠ›
 		if (out_file_.is_open()) {
 			out_file_ << logMessage << std::endl;
 			out_file_.flush();

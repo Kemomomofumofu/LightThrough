@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file ComponentManager.h
- * @brief ƒRƒ“ƒ|[ƒlƒ“ƒgƒ}ƒl[ƒWƒƒ
+ * @brief ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãƒãƒãƒ¼ã‚¸ãƒ£
  * @author Arima Keita
  * @date 2025-08-06
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <unordered_map>
 #include <typeindex>
 #include <memory>
@@ -18,51 +18,51 @@
 #include <Game/ECS/ECSUtils.h>
 
 namespace ecs {
-	// ---------- ‘O•ûéŒ¾ ---------- //
-	class IComponentArray;	// ƒRƒ“ƒ|[ƒlƒ“ƒg”z—ñ‚ÌƒCƒ“ƒ^[ƒtƒF[ƒX
-	template<typename Com> class ComponentArray;	// ƒRƒ“ƒ|[ƒlƒ“ƒg”z—ñƒNƒ‰ƒX
+	// ---------- å‰æ–¹å®£è¨€ ---------- //
+	class IComponentArray;	// ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆé…åˆ—ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
+	template<typename Com> class ComponentArray;	// ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆé…åˆ—ã‚¯ãƒ©ã‚¹
 
 	/**
-	 * @brief ƒRƒ“ƒ|[ƒlƒ“ƒgƒ}ƒl[ƒWƒƒ
+	 * @brief ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãƒãƒãƒ¼ã‚¸ãƒ£
 	 *
-	 * ƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌŠÇ—‚ğ’S“–‚·‚éƒNƒ‰ƒX
-	 * ŠeƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌƒŠƒXƒg‚ğ•Û‚µAEntity‚É‘Î‚µ‚ÄƒRƒ“ƒ|[ƒlƒ“ƒg‚Ì’Ç‰ÁAíœAæ“¾‚ğs‚¤B
+	 * ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ç®¡ç†ã‚’æ‹…å½“ã™ã‚‹ã‚¯ãƒ©ã‚¹
+	 * å„ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ãƒªã‚¹ãƒˆã‚’ä¿æŒã—ã€Entityã«å¯¾ã—ã¦ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®è¿½åŠ ã€å‰Šé™¤ã€å–å¾—ã‚’è¡Œã†ã€‚
 	 */
 	class ComponentManager final{
 	public:
 		template<typename Com>
-		void RegisterComponent();	// ComponentƒŠƒXƒg‚Ì“o˜^
+		void RegisterComponent();	// Componentãƒªã‚¹ãƒˆã®ç™»éŒ²
 		template<typename Com>
-		Com* GetComponent(Entity _e);	// Component‚Ìæ“¾
+		Com* GetComponent(Entity _e);	// Componentã®å–å¾—
 		template<typename Com>
-		bool HasComponent(Entity _e);	// Component‚ğ‚Á‚Ä‚¢‚é‚©
+		bool HasComponent(Entity _e);	// Componentã‚’æŒã£ã¦ã„ã‚‹ã‹
 		template<typename Com>
-		ComponentType GetComponentType();	// Component‚ÌType‚ğæ“¾
+		ComponentType GetComponentType();	// Componentã®Typeã‚’å–å¾—
 
 		template<typename Com>
-		const std::vector<Entity>& GetEntitiesWithComponent();	// Component‚ğ‚ÂEntity‚Ìæ“¾
+		const std::vector<Entity>& GetEntitiesWithComponent();	// Componentã‚’æŒã¤Entityã®å–å¾—
 
 		/**
-		 * @brief w’è‚µ‚½Œ^‚ÌComponent‚ğ‘S‘–¸‚µ‚ÄƒR[ƒ‹ƒoƒbƒN‚ğŒÄ‚Ño‚·
-		 * @tparam Com ƒRƒ“ƒ|[ƒlƒ“ƒg‚Ìí—Ş
-		 * @param _func ƒR[ƒ‹ƒoƒbƒNŠÖ” (Entity, const Com&)
+		 * @brief æŒ‡å®šã—ãŸå‹ã®Componentã‚’å…¨èµ°æŸ»ã—ã¦ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯ã‚’å‘¼ã³å‡ºã™
+		 * @tparam Com ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ç¨®é¡
+		 * @param _func ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯é–¢æ•° (Entity, const Com&)
 		 */
 		template<typename Com>
 		void ForEachComponent(const std::function<void(Entity, const Com&)>& _func);
 
 		void AddComponent(Entity _e, ComponentType _type, const void* _data);
-		void RemoveComponent(Entity _e, ComponentType _type);	// Component‚Ìíœ
-		void EntityDestroyed(Entity _e);	// Entity‚ª”jŠü‚³‚ê‚½Û‚ÉŒÄ‚Ño‚·
+		void RemoveComponent(Entity _e, ComponentType _type);	// Componentã®å‰Šé™¤
+		void EntityDestroyed(Entity _e);	// EntityãŒç ´æ£„ã•ã‚ŒãŸéš›ã«å‘¼ã³å‡ºã™
 
 	private:
 		template<typename Com>
-		ComponentArray<Com>* GetComponentArray();	// ComponentƒŠƒXƒg‚Ìæ“¾
+		ComponentArray<Com>* GetComponentArray();	// Componentãƒªã‚¹ãƒˆã®å–å¾—
 
 	private:
-		std::unordered_map<std::type_index, std::unique_ptr<IComponentArray>> component_arrays_;	// ComponentƒŠƒXƒg‚ğ•Û‚·‚éMap
-		std::unordered_map<std::type_index, ComponentType> component_types_;	// ƒRƒ“ƒ|[ƒlƒ“ƒg‚É‘Î‰‚·‚é®”‚ğ•Û‚·‚éMap
-		std::array<IComponentArray*, MAX_COMPONENTS> component_arrays_by_type_{}; // ComponentType‚©‚çComponentArray‚ğæ“¾‚·‚é‚½‚ß‚Ì”z—ñ
-		ComponentType next_component_type_ = 0;	// Ÿ‚É“o˜^‚·‚éƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌType
+		std::unordered_map<std::type_index, std::unique_ptr<IComponentArray>> component_arrays_;	// Componentãƒªã‚¹ãƒˆã‚’ä¿æŒã™ã‚‹Map
+		std::unordered_map<std::type_index, ComponentType> component_types_;	// ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã«å¯¾å¿œã™ã‚‹æ•´æ•°ã‚’ä¿æŒã™ã‚‹Map
+		std::array<IComponentArray*, MAX_COMPONENTS> component_arrays_by_type_{}; // ComponentTypeã‹ã‚‰ComponentArrayã‚’å–å¾—ã™ã‚‹ãŸã‚ã®é…åˆ—
+		ComponentType next_component_type_ = 0;	// æ¬¡ã«ç™»éŒ²ã™ã‚‹ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®Type
 	};
 
 }

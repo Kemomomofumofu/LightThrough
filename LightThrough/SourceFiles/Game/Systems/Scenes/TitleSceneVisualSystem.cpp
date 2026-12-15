@@ -1,9 +1,9 @@
-/**
+ï»¿/**
  * @file TitleSceneVisualSystem.cpp
- * @brief ƒ^ƒCƒgƒ‹ƒV[ƒ“‚ÌƒrƒWƒ…ƒAƒ‹XVƒVƒXƒeƒ€
+ * @brief ã‚¿ã‚¤ãƒˆãƒ«ã‚·ãƒ¼ãƒ³ã®ãƒ“ã‚¸ãƒ¥ã‚¢ãƒ«æ›´æ–°ã‚·ã‚¹ãƒ†ãƒ 
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/Systems/Scenes/TitleSceneVisualSystem.h>
 #include <Game/ECS/Coordinator.h>
 #include <Game/Scene/SceneManager.h>
@@ -31,12 +31,12 @@ namespace ecs {
 
 	void TitleSceneVisualSystem::Update(float _dt)
 	{
-		// ƒ^ƒCƒgƒ‹ƒV[ƒ“‚Å‚È‚¯‚ê‚ÎƒXƒLƒbƒv
+		// ã‚¿ã‚¤ãƒˆãƒ«ã‚·ãƒ¼ãƒ³ã§ãªã‘ã‚Œã°ã‚¹ã‚­ãƒƒãƒ—
 		if (scene_manager_.GetActiveScene() != "TitleScene") { return; }
 
 		pulse_time_ += _dt;
 
-		// TitleSceneState‚©‚çŒ»İ‚Ì‘I‘ğƒCƒ“ƒfƒbƒNƒX‚ğæ“¾
+		// TitleSceneStateã‹ã‚‰ç¾åœ¨ã®é¸æŠã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‚’å–å¾—
 		int selectedIndex = 0;
 		ecs_.ForEachComponent<TitleSceneState>(
 			[&selectedIndex](Entity, const TitleSceneState& _state) {
@@ -44,8 +44,8 @@ namespace ecs {
 			}
 		);
 
-		// ‘I‘ğ’†ƒAƒCƒeƒ€‚ÌF/ƒXƒP[ƒ‹‰‰o
-		const float pulse = 0.5f + 0.5f * std::sinf(pulse_time_ * 4.0f); // 0..1 ‚Ì–¬“®
+		// é¸æŠä¸­ã‚¢ã‚¤ãƒ†ãƒ ã®è‰²/ã‚¹ã‚±ãƒ¼ãƒ«æ¼”å‡º
+		const float pulse = 0.5f + 0.5f * std::sinf(pulse_time_ * 4.0f); // 0..1 ã®è„ˆå‹•
 
 		for (auto& e : entities_) {
 			auto* item = ecs_.GetComponent<TitleSceneItem>(e);
@@ -53,12 +53,12 @@ namespace ecs {
 			if (!item || !sprite) { continue; }
 
 			if (item->index == selectedIndex) {
-				// ‘I‘ğ’†: –¾‚é‚¢F‚Å“_–Å
+				// é¸æŠä¸­: æ˜ã‚‹ã„è‰²ã§ç‚¹æ»…
 				const float brightness = 0.8f + 0.2f * pulse;
 				sprite->color = { brightness, brightness, brightness, 1.0f };
 			}
 			else {
-				// ”ñ‘I‘ğ: ˆÃ‚ß‚ÌF
+				// éé¸æŠ: æš—ã‚ã®è‰²
 				sprite->color = { 0.4f, 0.4f, 0.4f, 1.0f };
 			}
 		}

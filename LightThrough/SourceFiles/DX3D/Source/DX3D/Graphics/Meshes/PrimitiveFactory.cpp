@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file PrimitiveFactory.cpp
- * @brief }Œ`¶¬
+ * @brief å›³å½¢ç”Ÿæˆ
  * @author Arima Keita
  * @date 2025-09-12
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <DirectXMath.h>
 #include <DX3D/Graphics/Meshes/PrimitiveFactory.h>
 #include <DX3D/Graphics/GraphicsDevice.h>
@@ -17,14 +17,14 @@
 
 namespace dx3d {
 	/**
-	 * @brief ƒLƒ…[ƒu¶¬
-	 * @param _device ƒOƒ‰ƒtƒBƒbƒNƒXƒfƒoƒCƒX
-	 * @param _registry ƒƒbƒVƒ…ƒŒƒWƒXƒgƒŠ
-	 * @return ¶¬‚µ‚½ƒƒbƒVƒ…‚Ìƒnƒ“ƒhƒ‹
+	 * @brief ã‚­ãƒ¥ãƒ¼ãƒ–ç”Ÿæˆ
+	 * @param _device ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¹ãƒ‡ãƒã‚¤ã‚¹
+	 * @param _registry ãƒ¡ãƒƒã‚·ãƒ¥ãƒ¬ã‚¸ã‚¹ãƒˆãƒª
+	 * @return ç”Ÿæˆã—ãŸãƒ¡ãƒƒã‚·ãƒ¥ã®ãƒãƒ³ãƒ‰ãƒ«
 	 */
 	MeshHandle PrimitiveFactory::CreateCube(GraphicsDevice& _device, MeshRegistry& _registry)
 	{
-		// 24’¸“_i6–Ê~4j: Še–Ê‚Å’¸“_‚ğ•ª—£‚µA–Ê–@ü‚ğİ’è
+		// 24é ‚ç‚¹ï¼ˆ6é¢Ã—4ï¼‰: å„é¢ã§é ‚ç‚¹ã‚’åˆ†é›¢ã—ã€é¢æ³•ç·šã‚’è¨­å®š
 		const Vertex cubeVertices[] = {
 			// Front (-Z)
 			{{-0.5f,-0.5f,-0.5f}, {1,1,1,1}, { 0, 0,-1}, {0,1}}, // 0
@@ -63,19 +63,19 @@ namespace dx3d {
 			{{-0.5f,-0.5f,-0.5f}, {1,1,1,1}, { 0,-1, 0}, {0,0}}, // 23
 		};
 
-		// 36ƒCƒ“ƒfƒbƒNƒXiŠe–Ê2OŠpŒ`j - ”½Œv‰ñ‚è(CCW)‚ÉC³
+		// 36ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ï¼ˆå„é¢2ä¸‰è§’å½¢ï¼‰ - åæ™‚è¨ˆå›ã‚Š(CCW)ã«ä¿®æ­£
 		const uint32_t cubeIndices[] = {
-			// ‘O
+			// å‰
 			0, 1, 2,  0, 2, 3,
-			// Œã
+			// å¾Œ
 			5, 4, 7,  5, 7, 6,
-			// ¶
+			// å·¦
 			8, 9,10,  8,10,11,
-			// ‰E
+			// å³
 			12,13,14, 12,14,15,
-			// ã
+			// ä¸Š
 			16,17,18, 16,18,19,
-			// ‰º
+			// ä¸‹
 			22,23,20, 22,20,21,
 		};
 
@@ -91,10 +91,10 @@ namespace dx3d {
 		return _registry.Register(mesh, "Cube");
 	}
 	/**
-	 * @brief ƒNƒAƒbƒh¶¬
-	 * @param _device ƒOƒ‰ƒtƒBƒbƒNƒXƒfƒoƒCƒX
-	 * @param _registry ƒƒbƒVƒ…ƒŒƒWƒXƒgƒŠ
-	 * @return ¶¬‚µ‚½ƒƒbƒVƒ…‚Ìƒnƒ“ƒhƒ‹
+	 * @brief ã‚¯ã‚¢ãƒƒãƒ‰ç”Ÿæˆ
+	 * @param _device ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¹ãƒ‡ãƒã‚¤ã‚¹
+	 * @param _registry ãƒ¡ãƒƒã‚·ãƒ¥ãƒ¬ã‚¸ã‚¹ãƒˆãƒª
+	 * @return ç”Ÿæˆã—ãŸãƒ¡ãƒƒã‚·ãƒ¥ã®ãƒãƒ³ãƒ‰ãƒ«
 	 */
 	MeshHandle PrimitiveFactory::CreateQuad(GraphicsDevice& _device, MeshRegistry& _registry)
 	{
@@ -109,7 +109,7 @@ namespace dx3d {
 			0, 2, 3,
 		};
 
-		// ƒƒbƒVƒ…‚Ìì¬
+		// ãƒ¡ãƒƒã‚·ãƒ¥ã®ä½œæˆ
 		auto mesh = std::make_shared<Mesh>();
 		mesh->vb = _device.CreateVertexBuffer({
 			quadVertices,
@@ -124,13 +124,13 @@ namespace dx3d {
 	}
 
 	/**
-	 * @brief ƒXƒtƒBƒA¶¬
-	 * @param _device ƒOƒ‰ƒtƒBƒbƒNƒXƒfƒoƒCƒX
-	 * @param _registry ƒƒbƒVƒ…ƒŒƒWƒXƒgƒŠ
-	 * @param _slices Œo“x•ûŒü‚Ì•ªŠ„”
-	 * @param _stacks ˆÜ“x•ûŒü‚Ì•ªŠ„”
-	 * @param _radius ”¼Œa
-	 * @return ¶¬‚µ‚½ƒƒbƒVƒ…‚Ìƒnƒ“ƒhƒ‹
+	 * @brief ã‚¹ãƒ•ã‚£ã‚¢ç”Ÿæˆ
+	 * @param _device ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¹ãƒ‡ãƒã‚¤ã‚¹
+	 * @param _registry ãƒ¡ãƒƒã‚·ãƒ¥ãƒ¬ã‚¸ã‚¹ãƒˆãƒª
+	 * @param _slices çµŒåº¦æ–¹å‘ã®åˆ†å‰²æ•°
+	 * @param _stacks ç·¯åº¦æ–¹å‘ã®åˆ†å‰²æ•°
+	 * @param _radius åŠå¾„
+	 * @return ç”Ÿæˆã—ãŸãƒ¡ãƒƒã‚·ãƒ¥ã®ãƒãƒ³ãƒ‰ãƒ«
 	 */
 	MeshHandle PrimitiveFactory::CreateSphere(GraphicsDevice& _device, MeshRegistry& _registry, uint32_t _slices, uint32_t _stacks)
 	{
@@ -140,21 +140,21 @@ namespace dx3d {
 		if (_stacks < 2) { _stacks = 2; }
 
 
-		// ”¼Œa
+		// åŠå¾„
 		const float radius = 0.5f;
 
 
 		std::vector<Vertex> sphereVertices{};
-		// ’¸“_¶¬
-		// –k‹É
+		// é ‚ç‚¹ç”Ÿæˆ
+		// åŒ—æ¥µ
 		sphereVertices.push_back({ {0.0f, radius, 0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 1.0f, 0.0f}, {0.5f, 0.0f} });
 
-		// ’†ŠÔ
+		// ä¸­é–“
 		for (uint32_t i = 1; i < _stacks; ++i) {
-			float phi = XM_PI * i / _stacks; // ˆÜ“xŠp
+			float phi = XM_PI * i / _stacks; // ç·¯åº¦è§’
 
 			for (uint32_t j = 0; j <= _slices; ++j) {
-				float theta = 2.0f * XM_PI * j / _slices; // Œo“xŠp
+				float theta = 2.0f * XM_PI * j / _slices; // çµŒåº¦è§’
 
 				XMFLOAT3 pos{
 					radius * sinf(phi) * cosf(theta),
@@ -174,18 +174,18 @@ namespace dx3d {
 			}
 		}
 
-		// “ì‹É
+		// å—æ¥µ
 		sphereVertices.push_back({ {0.0f, -radius, 0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, -1.0f, 0.0f}, {0.5f, 1.0f } });
 
 		std::vector<uint32_t> sphereIndices{};
-		// –k‹É
+		// åŒ—æ¥µ
 		for (uint32_t i = 0; i < _slices; ++i) {
 			sphereIndices.push_back(0);
 			sphereIndices.push_back(i + 1);
 			sphereIndices.push_back(i + 2);
 		}
 
-		// ’†ŠÔ
+		// ä¸­é–“
 		uint32_t baseIndex = 1;
 		uint32_t ringVertexCount = _slices + 1;
 		for (uint32_t i = 0; i < _stacks - 2; ++i) {
@@ -201,7 +201,7 @@ namespace dx3d {
 			}
 		}
 
-		// “ì‹É
+		// å—æ¥µ
 		uint32_t southPoleIndex = (uint32_t)sphereVertices.size() - 1;
 		baseIndex = southPoleIndex - ringVertexCount;
 

@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file EntityManager.h
- * @brief ƒGƒ“ƒeƒBƒeƒBƒ}ƒl[ƒWƒƒ
+ * @brief ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ãƒãƒãƒ¼ã‚¸ãƒ£
  * @author Arima Keita
  * @date 2025-08-08
  */
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <cstdint>
 #include <vector>
 #include <queue>
@@ -16,32 +16,32 @@
 
 namespace ecs {
 	/**
-	 * @brief ƒGƒ“ƒeƒBƒeƒBƒ}ƒl[ƒWƒƒ
+	 * @brief ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ãƒãƒãƒ¼ã‚¸ãƒ£
 	 *
-	 * Entity‚Ì¶¬A”jŠüA—LŒø‚©–³Œø‚©‚ÌŠm”FAŠÇ—‚ğ‚·‚é
+	 * Entityã®ç”Ÿæˆã€ç ´æ£„ã€æœ‰åŠ¹ã‹ç„¡åŠ¹ã‹ã®ç¢ºèªã€ç®¡ç†ã‚’ã™ã‚‹
 	 */
 	class EntityManager {
 	public:
 		EntityManager();
 
-		Entity Create();				// Entity‚Ì¶¬
-		void Destroy(Entity _entity);	// Entity‚Ì”jŠü
-		bool IsValid(Entity _entity) const;	// Entity‚ª—LŒø‚©‚Ç‚¤‚©‚ğŠm”F
+		Entity Create();				// Entityã®ç”Ÿæˆ
+		void Destroy(Entity _entity);	// Entityã®ç ´æ£„
+		bool IsValid(Entity _entity) const;	// EntityãŒæœ‰åŠ¹ã‹ã©ã†ã‹ã‚’ç¢ºèª
 
-		void SetSignature(Entity _entity, const Signature& _signature);	// Entity‚ÌSignature‚ğİ’è
-		Signature GetSignature(Entity _entity) const;				// Entity‚ÌSignature‚ğæ“¾
+		void SetSignature(Entity _entity, const Signature& _signature);	// Entityã®Signatureã‚’è¨­å®š
+		Signature GetSignature(Entity _entity) const;				// Entityã®Signatureã‚’å–å¾—
 
-		std::vector<Entity> GetAllEntities();	// “o˜^‚³‚ê‚Ä‚¢‚é‘S‚Ä‚ÌEntity‚ğæ“¾
-		std::size_t RegisterEntityCount() const { return versions_.size(); }	// “o˜^‚³‚ê‚Ä‚¢‚éEntity‚Ì”‚ğæ“¾
+		std::vector<Entity> GetAllEntities();	// ç™»éŒ²ã•ã‚Œã¦ã„ã‚‹å…¨ã¦ã®Entityã‚’å–å¾—
+		std::size_t RegisterEntityCount() const { return versions_.size(); }	// ç™»éŒ²ã•ã‚Œã¦ã„ã‚‹Entityã®æ•°ã‚’å–å¾—
 
 	private:
-		void EnsureCapacityForIndex(uint32_t _index);	// w’è‚µ‚½Index‚Ì‚½‚ß‚É•K—v‚È—e—Ê‚ğŠm•Û‚·‚é
+		void EnsureCapacityForIndex(uint32_t _index);	// æŒ‡å®šã—ãŸIndexã®ãŸã‚ã«å¿…è¦ãªå®¹é‡ã‚’ç¢ºä¿ã™ã‚‹
 	private:
 		std::vector<uint32_t> versions_{};	// versions_[index] => version
-		std::queue<uint32_t> free_index_{};		// Ä—˜—p‰Â”\‚ÈID
-		std::vector<uint8_t> alive_{};			 // ¶‘¶ŠÇ—
-		uint32_t next_index_ = 0;	// Ÿ‚ÌIndex (0‚ÍNullˆµ‚¢)
-		std::vector<Signature> signatures_{};	// Entity‚ÌSignature
+		std::queue<uint32_t> free_index_{};		// å†åˆ©ç”¨å¯èƒ½ãªID
+		std::vector<uint8_t> alive_{};			 // ç”Ÿå­˜ç®¡ç†
+		uint32_t next_index_ = 0;	// æ¬¡ã®Index (0ã¯Nullæ‰±ã„)
+		std::vector<Signature> signatures_{};	// Entityã®Signature
 	};
 }
 

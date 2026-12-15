@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file GraphicsUtils.h
- * @brief ƒOƒ‰ƒtƒBƒbƒN•â•‹@”\
+ * @brief ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯è£œåŠ©æ©Ÿèƒ½
  * @author Arima Keita
  * @date 2025-06-25
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Core/Common.h>
 #include <d3d11.h>
 #include <bit>
@@ -16,7 +16,7 @@
 /**
  * @brief GraphicsUtils
  *
- * ƒŒƒ“ƒ_ƒ‰[‚É‘Î‚µ‚ÄŠy‚É‚È‚é•â•“I‚Èˆ—‚ğ‹l‚ß‚Ş‹óŠÔ
+ * ãƒ¬ãƒ³ãƒ€ãƒ©ãƒ¼ã«å¯¾ã—ã¦æ¥½ã«ãªã‚‹è£œåŠ©çš„ãªå‡¦ç†ã‚’è©°ã‚è¾¼ã‚€ç©ºé–“
  */
 namespace dx3d {
 	namespace GraphicsUtils {

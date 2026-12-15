@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file ShaderCache.cpp
- * @brief ƒVƒF[ƒ_[‚ğƒLƒƒƒbƒVƒ…‚·‚éƒNƒ‰ƒX
+ * @brief ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚’ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã™ã‚‹ã‚¯ãƒ©ã‚¹
  * @author Arima Keita
  * @date 2025-12-11
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <wrl/client.h>
 #include <fstream>
 #include <DX3D/Graphics/ShaderCache.h>
@@ -24,7 +24,7 @@ namespace dx3d {
 		case VertexShaderKind::Instanced: file = paths_.vsInstanced; break;
 		case VertexShaderKind::ShadowMap: file = paths_.vsShadow; break;
 		case VertexShaderKind::Fullscreen: file = paths_.vsFullscreen; break;
-		default: DX3DLogThrowError("[ShaderCache] –¢‘Î‰‚Ì’¸“_ƒVƒF[ƒ_[");
+		default: DX3DLogThrowError("[ShaderCache] æœªå¯¾å¿œã®é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼");
 		}
 
 		auto vsBin = CompileFile(file, "VSMain", ShaderBinary::Type::Vertex);
@@ -56,7 +56,7 @@ namespace dx3d {
 		case PixelShaderKind::ShadowDebug: file = paths_.psShadowDebug; break;
 		case PixelShaderKind::PostOutline: file = paths_.psPostOutline; break;
 		case PixelShaderKind::PostVhs: file = paths_.psPostVhs; break;
-		default: DX3DLogThrowError("[ShaderCache] –¢‘Î‰‚ÌƒsƒNƒZƒ‹ƒVƒF[ƒ_[");
+		default: DX3DLogThrowError("[ShaderCache] æœªå¯¾å¿œã®ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼");
 		}
 
 		auto psBin = CompileFile(file, "PSMain", ShaderBinary::Type::Pixel);
@@ -72,7 +72,7 @@ namespace dx3d {
 		switch (_kind) {
 		case ComputeShaderKind::None:       file = nullptr; break;
 		case ComputeShaderKind::ShadowTest: file = paths_.csShadowTest; break;
-		default: DX3DLogThrowError("[ShaderCache] –¢‘Î‰‚ÌƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_[");
+		default: DX3DLogThrowError("[ShaderCache] æœªå¯¾å¿œã®ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ãƒ¼");
 		}
 
 		auto csBin = CompileFile(file, "CSMain", ShaderBinary::Type::Compute);
@@ -82,7 +82,7 @@ namespace dx3d {
 			auto data = csBin->GetData();
 			DX3DGraphicsLogThrowOnFail(
 				device_.CreateComputeShader(data.data, data.dataSize, nullptr, &cs),
-				"[ShaderCache] ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_[‚Ì¶¬‚É¸”s"
+				"[ShaderCache] ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ç”Ÿæˆã«å¤±æ•—"
 			);
 		}
 
@@ -103,7 +103,7 @@ namespace dx3d {
 	{
 		std::ifstream ifs(_path);
 		if (!ifs) {
-          std::string message = "[ShaderCache] ƒVƒF[ƒ_ƒtƒ@ƒCƒ‹‚ğŠJ‚¯‚Ü‚¹‚ñ: ";
+          std::string message = "[ShaderCache] ã‚·ã‚§ãƒ¼ãƒ€ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã‘ã¾ã›ã‚“: ";
 			message += _path ? _path : "(null)";
 			DX3DLogThrow(GetLogger(), std::runtime_error, Logger::LogLevel::Error, message.c_str());
 		}

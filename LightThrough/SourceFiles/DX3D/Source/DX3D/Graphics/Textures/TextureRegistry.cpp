@@ -1,8 +1,8 @@
-/**
+ï»¿/**
  * @file TextureRegistry.cpp
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <DirectXTex.h>
 #include <DX3D/Graphics/Textures/TextureRegistry.h>
 #include <DX3D/Graphics/Textures/Texture.h>
@@ -13,7 +13,7 @@
 namespace dx3d {
 
 	namespace {
-		// UTF-8•¶š—ñ‚ğƒƒCƒh•¶š—ñ‚É•ÏŠ·
+		// UTF-8æ–‡å­—åˆ—ã‚’ãƒ¯ã‚¤ãƒ‰æ–‡å­—åˆ—ã«å¤‰æ›
 		std::wstring ToWide(const std::string& _s)
 		{
 			if (_s.empty()) return{};
@@ -30,12 +30,12 @@ namespace dx3d {
 			return w;
 		}
 
-		// _str‚ª_prefix‚Ån‚Ü‚é‚©‚Ç‚¤‚©
+		// _strãŒ_prefixã§å§‹ã¾ã‚‹ã‹ã©ã†ã‹
 		bool StartsWith(const std::string& _s, const std::string& _prefix)
 		{
 			return _s.size() >= _prefix.size() && std::equal(_prefix.begin(), _prefix.end(), _s.begin());
 		}
-		// •¶š—ñ‚ÉƒXƒ‰ƒbƒVƒ…‚ªŠÜ‚Ü‚ê‚Ä‚¢‚é‚©‚Ç‚¤‚©
+		// æ–‡å­—åˆ—ã«ã‚¹ãƒ©ãƒƒã‚·ãƒ¥ãŒå«ã¾ã‚Œã¦ã„ã‚‹ã‹ã©ã†ã‹
 		bool HasAnySlash(const std::string& _s)
 		{
 			return _s.find('/') != std::string::npos || _s.find('\\') != std::string::npos;
@@ -44,14 +44,14 @@ namespace dx3d {
 		TexturePtr LoadTextureSRGB(ID3D11Device* _device, const std::string& _path)
 		{
 			if (!_device) { return nullptr; }
-			// •¶š•ÏŠ·
+			// æ–‡å­—å¤‰æ›
 			const std::wstring widePath = ToWide(_path);
 			if (widePath.empty()) {
-				DebugLogError("[TextureRegistry] ƒƒCƒh•¶š•ÏŠ·‚É¸”s\n");
+				DebugLogError("[TextureRegistry] ãƒ¯ã‚¤ãƒ‰æ–‡å­—å¤‰æ›ã«å¤±æ•—\n");
 				return nullptr;
 			}
 
-			// ƒeƒNƒXƒ`ƒƒ“Ç‚İ‚İ
+			// ãƒ†ã‚¯ã‚¹ãƒãƒ£èª­ã¿è¾¼ã¿
 			DirectX::ScratchImage image;
 			HRESULT hr = DirectX::LoadFromWICFile(
 				widePath.c_str(),
@@ -60,11 +60,11 @@ namespace dx3d {
 				image);
 
 			if (FAILED(hr)) {
-				DebugLogError("[TextureRegistry] ƒeƒNƒXƒ`ƒƒ“Ç‚İ‚İ‚É¸”s: {}(hr=0x{:08X})\n ", _path, static_cast<uint32_t>(hr));
+				DebugLogError("[TextureRegistry] ãƒ†ã‚¯ã‚¹ãƒãƒ£èª­ã¿è¾¼ã¿ã«å¤±æ•—: {}(hr=0x{:08X})\n ", _path, static_cast<uint32_t>(hr));
 				return nullptr;
 			}
 
-			// sRGB•ÏŠ·
+			// sRGBå¤‰æ›
 			DirectX::ScratchImage converted;
 			const DXGI_FORMAT targetFormat = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
 
@@ -78,12 +78,12 @@ namespace dx3d {
 				converted);
 
 			if (FAILED(hr)) {
-				DebugLogError("[TextureRegistry] ƒeƒNƒXƒ`ƒƒ•ÏŠ·‚É¸”s: {}\n", _path);
+				DebugLogError("[TextureRegistry] ãƒ†ã‚¯ã‚¹ãƒãƒ£å¤‰æ›ã«å¤±æ•—: {}\n", _path);
 				return nullptr;
 			}
 
 
-			// ƒŠƒ\[ƒXì¬
+			// ãƒªã‚½ãƒ¼ã‚¹ä½œæˆ
 			const auto& meta = converted.GetMetadata();
 			Microsoft::WRL::ComPtr<ID3D11Resource> resource;
 			hr = DirectX::CreateTexture(
@@ -95,19 +95,19 @@ namespace dx3d {
 			);
 
 			if (FAILED(hr)) {
-				DebugLogError("[TextureRegistry] ƒŠƒ\[ƒX‚Ìì¬‚É¸”s {}\n", _path);
+				DebugLogError("[TextureRegistry] ãƒªã‚½ãƒ¼ã‚¹ã®ä½œæˆã«å¤±æ•— {}\n", _path);
 			}
 
 			D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc{};
 			srvDesc.Format = meta.format;
 			srvDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
 			srvDesc.Texture2D.MostDetailedMip = 0;
-			srvDesc.Texture2D.MipLevels = 1;	// memo: Œ»óUI‚Å‚µ‚©g‚í‚È‚¢‚Ì‚Åƒ~ƒbƒvƒ}ƒbƒv‚Í1‚ÅŒÅ’è
+			srvDesc.Texture2D.MipLevels = 1;	// memo: ç¾çŠ¶UIã§ã—ã‹ä½¿ã‚ãªã„ã®ã§ãƒŸãƒƒãƒ—ãƒãƒƒãƒ—ã¯1ã§å›ºå®š
 
 			Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> srv;
 			hr = _device->CreateShaderResourceView(resource.Get(), &srvDesc, srv.GetAddressOf());
 			if (FAILED(hr)) {
-				DebugLogError("[TextureRegistry] ƒVƒF[ƒ_[ƒŠƒ\[ƒXƒrƒ…[‚Ìì¬‚É¸”s {}\n", _path);
+				DebugLogError("[TextureRegistry] ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼ã®ä½œæˆã«å¤±æ•— {}\n", _path);
 				return nullptr;
 			}
 
@@ -126,20 +126,20 @@ namespace dx3d {
 	{
 	}
 
-	//! @brief ƒeƒNƒXƒ`ƒƒ[‚ğƒ[ƒh‚µ‚Äƒnƒ“ƒhƒ‹‚ğæ“¾
+	//! @brief ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ã‚’ãƒ­ãƒ¼ãƒ‰ã—ã¦ãƒãƒ³ãƒ‰ãƒ«ã‚’å–å¾—
 	TextureHandle TextureRegistry::Load(const std::string& _path)
 	{
 		const std::string full = NormalizePath(_path);
 
 		if (full.empty()) {
-			DebugLogError("[TextureRegistry] ‹ó‚ÌƒpƒX‚ªw’è‚³‚ê‚Ü‚µ‚½B\n");
+			DebugLogError("[TextureRegistry] ç©ºã®ãƒ‘ã‚¹ãŒæŒ‡å®šã•ã‚Œã¾ã—ãŸã€‚\n");
 			return TextureHandle{};
 		}
 
 		if(auto it = path_to_handle_.find(full); it != path_to_handle_.end()) {return it->second;}
 
 
-		DebugLogInfo("[TextureRegistry] ƒeƒNƒXƒ`ƒƒ‚ğƒ[ƒh: {}\n", full);
+		DebugLogInfo("[TextureRegistry] ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ãƒ­ãƒ¼ãƒ‰: {}\n", full);
 
 
 		auto texture = LoadTextureSRGB(device_, full);
@@ -153,19 +153,19 @@ namespace dx3d {
 		return handle;
 	}
 
-	//! @brief ƒeƒNƒXƒ`ƒƒ[‚ğæ“¾
+	//! @brief ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ã‚’å–å¾—
 	const TexturePtr TextureRegistry::Get(const std::string& _path)
 	{
 		const std::string full = NormalizePath(_path);
 		if(full.empty()){
-			DebugLogError("[TextureRegistry] ‹ó‚ÌƒpƒX‚ªw’è‚³‚ê‚Ü‚µ‚½B\n");
+			DebugLogError("[TextureRegistry] ç©ºã®ãƒ‘ã‚¹ãŒæŒ‡å®šã•ã‚Œã¾ã—ãŸã€‚\n");
 			return nullptr;
 		}
 
-		// ƒLƒƒƒbƒVƒ…ƒqƒbƒg
+		// ã‚­ãƒ£ãƒƒã‚·ãƒ¥ãƒ’ãƒƒãƒˆ
 		if (auto it = path_to_handle_.find(full); it != path_to_handle_.end()) { return Get(it->second); }
 
-		// ‘¶İ‚µ‚È‚¢ê‡‚Íƒ[ƒh‚µ‚ÄƒLƒƒƒbƒVƒ…‚É•Û‘¶
+		// å­˜åœ¨ã—ãªã„å ´åˆã¯ãƒ­ãƒ¼ãƒ‰ã—ã¦ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã«ä¿å­˜
 		auto texture = LoadTextureSRGB(device_, full);
 		if (!texture) { return nullptr; }
 
@@ -180,16 +180,16 @@ namespace dx3d {
 	{
 		if (auto it = id_to_texture_.find(_handle.id); it != id_to_texture_.end()) { return it->second; }
 
-		DebugLogError("[TextureRegistry] ‘¶İ‚µ‚È‚¢ƒnƒ“ƒhƒ‹‚ªw’è‚³‚ê‚Ü‚µ‚½Bid: {}\n", _handle.id);
+		DebugLogError("[TextureRegistry] å­˜åœ¨ã—ãªã„ãƒãƒ³ãƒ‰ãƒ«ãŒæŒ‡å®šã•ã‚Œã¾ã—ãŸã€‚id: {}\n", _handle.id);
 		return nullptr;
 	}
 
-	// ƒtƒ@ƒCƒ‹ƒpƒX‚Ì³‹K‰»
+	// ãƒ•ã‚¡ã‚¤ãƒ«ãƒ‘ã‚¹ã®æ­£è¦åŒ–
 	std::string TextureRegistry::NormalizePath(const std::string& _path) const
 	{
 		if (_path.empty()) { return _path; }
 
-		// ‚·‚Å‚Éƒx[ƒXƒpƒX‚ªŠÜ‚Ü‚ê‚Ä‚¢‚éê‡‚Í‚»‚Ì‚Ü‚Ü•Ô‚·
+		// ã™ã§ã«ãƒ™ãƒ¼ã‚¹ãƒ‘ã‚¹ãŒå«ã¾ã‚Œã¦ã„ã‚‹å ´åˆã¯ãã®ã¾ã¾è¿”ã™
 		if (!base_path_.empty() && StartsWith(_path, base_path_)) { return _path; }
 
 		return base_path_ + _path;

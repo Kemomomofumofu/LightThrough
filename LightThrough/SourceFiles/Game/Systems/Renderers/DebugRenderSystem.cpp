@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file DebugDrawSystem.cpp
- * @brief ƒfƒoƒbƒO•`‰æƒVƒXƒeƒ€
+ * @brief ãƒ‡ãƒãƒƒã‚°æç”»ã‚·ã‚¹ãƒ†ãƒ 
  * @author Arima Keita
  * @date 2025-09-12
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/Systems/Renderers/DebugRenderSystem.h>
 #include <DX3D/Graphics/GraphicsEngine.h>
 #include <DX3D/Graphics/GraphicsDevice.h>
@@ -24,29 +24,29 @@
 
 namespace {
 	struct CBPerFrame {
-		DirectX::XMFLOAT4X4 view;	// ƒrƒ…[s—ñ
-		DirectX::XMFLOAT4X4 proj;	// ƒvƒƒWƒFƒNƒVƒ‡ƒ“s—ñ
+		DirectX::XMFLOAT4X4 view;	// ãƒ“ãƒ¥ãƒ¼è¡Œåˆ—
+		DirectX::XMFLOAT4X4 proj;	// ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ã‚·ãƒ§ãƒ³è¡Œåˆ—
 	};
 
 	struct CBPerObject {
-		DirectX::XMFLOAT4X4 world;	// ƒ[ƒ‹ƒhs—ñ
-		DirectX::XMFLOAT4 color;	// F
+		DirectX::XMFLOAT4X4 world;	// ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—
+		DirectX::XMFLOAT4 color;	// è‰²
 	};
 }
 
 
 namespace ecs {
-	// ---------- –¼‘O‹óŠÔ ---------- // 
+	// ---------- åå‰ç©ºé–“ ---------- // 
 	using namespace DirectX;
 
-	//! @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	//! @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	DebugRenderSystem::DebugRenderSystem(const SystemDesc& _desc)
 		: ISystem(_desc)
 	{
 
 	}
 
-	//! @brief ‰Šú‰»
+	//! @brief åˆæœŸåŒ–
 	void DebugRenderSystem::Init()
 	{
 #if defined(DEBUG) || defined(_DEBUG)
@@ -62,7 +62,7 @@ namespace ecs {
 			nullptr
 			});
 
-		// ƒnƒ“ƒhƒ‹‚Ìæ“¾
+		// ãƒãƒ³ãƒ‰ãƒ«ã®å–å¾—
 		cube_mesh_.handle = engine_.GetMeshRegistry().GetHandleByName("Cube");
 		sphere_mesh_.handle = engine_.GetMeshRegistry().GetHandleByName("Sphere");
 		quad_mesh_.handle = engine_.GetMeshRegistry().GetHandleByName("Quad");
@@ -92,13 +92,13 @@ namespace ecs {
 	}
 
 
-	//! @brief ü•ª•`‰æ
+	//! @brief ç·šåˆ†æç”»
 	void DebugRenderSystem::DrawLine(XMFLOAT3 _start, XMFLOAT3 _end, DirectX::XMFLOAT4 _color)
 	{
 
 	}
 
-	//! @brief —§•û‘Ì•`‰æ
+	//! @brief ç«‹æ–¹ä½“æç”»
 	void DebugRenderSystem::DrawCube(const Transform* _transform, DirectX::XMFLOAT4 _color)
 	{
 #if defined(DEBUG) || defined(_DEBUG)
@@ -111,8 +111,8 @@ namespace ecs {
 	}
 
 
-	// -------------------- ‹…•`‰æ -------------------- // 
-	//! @brief Transform”Å
+	// -------------------- çƒæç”» -------------------- // 
+	//! @brief Transformç‰ˆ
 	void DebugRenderSystem::DrawSphere(const Transform* _transform, DirectX::XMFLOAT4 _color)
 	{
 #if defined(DEBUG) || defined(_DEBUG)
@@ -123,7 +123,7 @@ namespace ecs {
 		commands_.emplace_back(std::move(cmd));
 #endif
 	}
-	//! @brief ’†SÀ•W{”¼Œa”Å
+	//! @brief ä¸­å¿ƒåº§æ¨™ï¼‹åŠå¾„ç‰ˆ
 	void DebugRenderSystem::DrawSphere(const DirectX::XMFLOAT3& _center, float _radius, DirectX::XMFLOAT4 _color)
 	{
 #if defined(DEBUG) || defined(_DEBUG)
@@ -137,7 +137,7 @@ namespace ecs {
 		commands_.emplace_back(std::move(cmd));
 #endif
 	}
-	//! @brief WorldSphere”Å
+	//! @brief WorldSphereç‰ˆ
 	void DebugRenderSystem::DrawSphere(const collision::WorldSphere& _sphere, DirectX::XMFLOAT4 _color)
 	{
 #if defined(DEBUG) || defined(_DEBUG)
@@ -151,7 +151,7 @@ namespace ecs {
 		commands_.emplace_back(std::move(cmd));
 #endif
 	}
-	// ! @brief WorldSphereƒƒCƒ„[ƒtƒŒ[ƒ€”Å
+	// ! @brief WorldSphereãƒ¯ã‚¤ãƒ¤ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ç‰ˆ
 	void DebugRenderSystem::DrawSphereWireframe(const collision::WorldSphere& _sphere, DirectX::XMFLOAT4 _color)
 	{
 #if defined(DEBUG) || defined(_DEBUG)
@@ -167,7 +167,7 @@ namespace ecs {
 #endif
 	}
 
-	//! @brief ƒ|ƒCƒ“ƒg•`‰æ
+	//! @brief ãƒã‚¤ãƒ³ãƒˆæç”»
 	void DebugRenderSystem::DrawPoint(const DirectX::XMFLOAT3& _position, DirectX::XMFLOAT4 _color, float _size)
 	{
 #if defined(DEBUG) || defined(_DEBUG)
@@ -183,23 +183,23 @@ namespace ecs {
 	}
 
 
-	//! @brief OBB•`‰æ
+	//! @brief OBBæç”»
 	void DebugRenderSystem::DrawOBB(const collision::WorldOBB& _obb, DirectX::XMFLOAT4 _color)
 	{
 #if defined(DEBUG) || defined(_DEBUG)
 		DebugCommand cmd;
 		cmd.mesh = cube_mesh_;
 
-		// OBB‚Ì²‚©‚ç‰ñ“]s—ñ‚ğ\’z
+		// OBBã®è»¸ã‹ã‚‰å›è»¢è¡Œåˆ—ã‚’æ§‹ç¯‰
 		XMMATRIX rotationMatrix = XMMATRIX(
-			XMLoadFloat3(&_obb.axis[0]),  // s0: X²
-			XMLoadFloat3(&_obb.axis[1]),  // s1: Y²
-			XMLoadFloat3(&_obb.axis[2]),  // s2: Z²
-			XMVectorSet(0, 0, 0, 1)       // s3: •½sˆÚ“®‚È‚µ
+			XMLoadFloat3(&_obb.axis[0]),  // è¡Œ0: Xè»¸
+			XMLoadFloat3(&_obb.axis[1]),  // è¡Œ1: Yè»¸
+			XMLoadFloat3(&_obb.axis[2]),  // è¡Œ2: Zè»¸
+			XMVectorSet(0, 0, 0, 1)       // è¡Œ3: å¹³è¡Œç§»å‹•ãªã—
 		);
 		rotationMatrix = XMMatrixTranspose(rotationMatrix);
 
-		// CubeƒƒbƒVƒ…‚Í1x1x1‚È‚Ì‚ÅAhalf‚Ì2”{‚ÅƒXƒP[ƒŠƒ“ƒO
+		// Cubeãƒ¡ãƒƒã‚·ãƒ¥ã¯1x1x1ãªã®ã§ã€halfã®2å€ã§ã‚¹ã‚±ãƒ¼ãƒªãƒ³ã‚°
 		const auto S = XMMatrixScaling(_obb.half.x * 2.0f, _obb.half.y * 2.0f, _obb.half.z * 2.0f);
 		const auto T = XMMatrixTranslation(_obb.center.x, _obb.center.y, _obb.center.z);
 
@@ -209,14 +209,14 @@ namespace ecs {
 		commands_.emplace_back(std::move(cmd));
 #endif
 	}
-	//! @brief OBBƒƒCƒ„[ƒtƒŒ[ƒ€•`‰æ
+	//! @brief OBBãƒ¯ã‚¤ãƒ¤ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ æç”»
 	void DebugRenderSystem::DrawOBBWireframe(const collision::WorldOBB& _obb, DirectX::XMFLOAT4 _color)
 	{
 #if defined(DEBUG) || defined(_DEBUG)
 		DebugCommand cmd;
 		cmd.mesh = cube_mesh_;
 
-		// OBB‚Ì²‚©‚ç‰ñ“]s—ñ‚ğ\’z
+		// OBBã®è»¸ã‹ã‚‰å›è»¢è¡Œåˆ—ã‚’æ§‹ç¯‰
 		XMMATRIX rot = XMMatrixIdentity();
 		rot.r[0] = XMVectorSetW(XMLoadFloat3(&_obb.axis[0]), 0.0f);
 		rot.r[1] = XMVectorSetW(XMLoadFloat3(&_obb.axis[1]), 0.0f);
@@ -233,16 +233,16 @@ namespace ecs {
 #endif
 	}
 
-	//! @brief ‚·‚×‚Ä‚ÌƒRƒ‰ƒCƒ_[•`‰æ
+	//! @brief ã™ã¹ã¦ã®ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼æç”»
 	void DebugRenderSystem::DrawAllColliders(float _alpha)
 	{
 #if defined(DEBUG) || defined(_DEBUG)
-		// Collider ‚ğ‚Â‘S Entity ‚ğæ“¾
+		// Collider ã‚’æŒã¤å…¨ Entity ã‚’å–å¾—
 		auto entities = ecs_.GetEntitiesWithComponent<Collider>();
 
 		for (auto& e : entities) {
 			auto col = ecs_.GetComponent<Collider>(e);
-			DirectX::XMFLOAT4 color = { 0.0f, 1.0f, 1.0f, _alpha };  // ƒVƒAƒ“
+			DirectX::XMFLOAT4 color = { 0.0f, 1.0f, 1.0f, _alpha };  // ã‚·ã‚¢ãƒ³
 
 			switch (col->type) {
 			case collision::ShapeType::Box:
@@ -259,21 +259,21 @@ namespace ecs {
 	}
 
 
-	//! @brief ƒVƒƒƒhƒEƒ}ƒbƒv•`‰æ
+	//! @brief ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—æç”»
 	void DebugRenderSystem::DrawShadowMap(ID3D11ShaderResourceView* _shadowSRV)
 	{
 #if defined(DEBUG) || defined(_DEBUG)
 		DebugCommand cmd;
 		cmd.mesh = quad_mesh_;
-		cmd.world = {}; // ’PˆÊs—ñ‚ÅƒXƒNƒŠ[ƒ“ã‚É•`‰æ
-		XMStoreFloat4x4(&cmd.world, DirectX::XMMatrixScaling(2.0f, 2.0f, 1.0f)); // ƒtƒ‹ƒXƒNƒŠ[ƒ“ Quad
+		cmd.world = {}; // å˜ä½è¡Œåˆ—ã§ã‚¹ã‚¯ãƒªãƒ¼ãƒ³ä¸Šã«æç”»
+		XMStoreFloat4x4(&cmd.world, DirectX::XMMatrixScaling(2.0f, 2.0f, 1.0f)); // ãƒ•ãƒ«ã‚¹ã‚¯ãƒªãƒ¼ãƒ³ Quad
 		cmd.textureSRV = _shadowSRV;
 		commands_.emplace_back(std::move(cmd));
 #endif
 	}
 
 
-	//! @brief XV
+	//! @brief æ›´æ–°
 	void DebugRenderSystem::Update(float _dt)
 	{
 #if defined(DEBUG) || defined(_DEBUG)
@@ -282,21 +282,21 @@ namespace ecs {
 		}
 
 
-		// ƒRƒ}ƒ“ƒh‚ª‚È‚¯‚ê‚ÎƒXƒLƒbƒv
+		// ã‚³ãƒãƒ³ãƒ‰ãŒãªã‘ã‚Œã°ã‚¹ã‚­ãƒƒãƒ—
 		if (commands_.empty()) { return; }
 
 		auto& dc = engine_.GetDeferredContext();
 		ID3D11PixelShader* prevPS = nullptr;
 
 
-		// ƒJƒƒ‰æ“¾
+		// ã‚«ãƒ¡ãƒ©å–å¾—
 		Entity cameraEnt;
 		auto camEntities = ecs_.GetEntitiesWithComponent<Camera>();
 		if (camEntities.empty()) {
-			GameLogWarning("CameraComponent‚ğ‚ÂEntity‚ª‘¶İ‚µ‚È‚¢‚½‚ßA•`‰æ‚ğƒXƒLƒbƒv");
+			GameLogWarning("CameraComponentã‚’æŒã¤EntityãŒå­˜åœ¨ã—ãªã„ãŸã‚ã€æç”»ã‚’ã‚¹ã‚­ãƒƒãƒ—");
 			return;
 		}
-		// ƒƒCƒ“ƒJƒƒ‰‚ğ’T‚·
+		// ãƒ¡ã‚¤ãƒ³ã‚«ãƒ¡ãƒ©ã‚’æ¢ã™
 		for (auto& e : camEntities) {
 			auto cameraComp = ecs_.GetComponent<Camera>(e);
 			if (cameraComp->isActive && cameraComp->isMain) {
@@ -305,13 +305,13 @@ namespace ecs {
 			}
 		}
 		if (!cameraEnt.IsInitialized()) {
-			GameLogWarning("[DebugRenderSystem] ƒAƒNƒeƒBƒu‚ÈƒƒCƒ“ƒJƒƒ‰‚ª‘¶İ‚µ‚È‚¢");
+			GameLogWarning("[DebugRenderSystem] ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªãƒ¡ã‚¤ãƒ³ã‚«ãƒ¡ãƒ©ãŒå­˜åœ¨ã—ãªã„");
 			return;
 		}
 		auto cam = ecs_.GetComponent<Camera>(cameraEnt);
 
-		// ’è”ƒoƒbƒtƒ@XV
-		// ƒtƒŒ[ƒ€’PˆÊ‚Ì’è”ƒoƒbƒtƒ@XV
+		// å®šæ•°ãƒãƒƒãƒ•ã‚¡æ›´æ–°
+		// ãƒ•ãƒ¬ãƒ¼ãƒ å˜ä½ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡æ›´æ–°
 		CBPerFrame cbPerFrameData{};
 		cbPerFrameData.proj = cam->proj;
 		cbPerFrameData.view = cam->view;
@@ -319,11 +319,11 @@ namespace ecs {
 		cb_per_frame_->Update(dc, &cbPerFrameData, sizeof(cbPerFrameData));
 		dc.VSSetConstantBuffer(0, *cb_per_frame_);
 
-		// •`‰æ
+		// æç”»
 		for (auto& cmd : commands_) {
-			// ƒƒbƒVƒ…‚Ìæ“¾
+			// ãƒ¡ãƒƒã‚·ãƒ¥ã®å–å¾—
 			auto mesh = engine_.GetMeshRegistry().Get(cmd.mesh.handle);
-			// ƒIƒuƒWƒFƒNƒg’PˆÊ‚ÌCBXV
+			// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆå˜ä½ã®CBæ›´æ–°
 			CBPerObject cbPerObjectData{};
 			cbPerObjectData.world = cmd.world;
 			cbPerObjectData.color = cmd.color;

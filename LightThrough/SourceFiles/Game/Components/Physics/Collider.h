@@ -1,18 +1,18 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file Collider.h
- * @brief ƒRƒ‰ƒCƒ_[ƒRƒ“ƒ|[ƒlƒ“ƒg
+ * @brief ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
  * @author Arima Keita
  * @date 2025-10-03
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/Collisions/CollisionUtils.h>
 #include <Game/Serialization/ComponentReflection.h>
 
 namespace ecs {
 	/**
-	 * @brief ƒRƒ‰ƒCƒ_[ƒRƒ“ƒ|[ƒlƒ“ƒg
+	 * @brief ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	*/
 	struct Collider {
 		collision::ShapeType type{ collision::ShapeType::Box };
@@ -22,13 +22,13 @@ namespace ecs {
 		DirectX::XMFLOAT3 offset{};
 		bool isTrigger = false;
 		bool isStatic = false;
-		bool shapeDirty = true;	// Œ`ó‚ª•ÏX‚³‚ê‚½‚©
+		bool shapeDirty = true;	// å½¢çŠ¶ãŒå¤‰æ›´ã•ã‚ŒãŸã‹
 
-		// ƒLƒƒƒbƒVƒ…
+		// ã‚­ãƒ£ãƒƒã‚·ãƒ¥
 		collision::ShapeVariant shape{};
 		collision::WorldSphere worldSphere{};
 		collision::WorldOBB worldOBB{};
-		float broadPhaseRadius = 0.0f; // ƒuƒ[ƒhƒtƒF[ƒY—p‚Ì”¼Œa
+		float broadPhaseRadius = 0.0f; // ãƒ–ãƒ­ãƒ¼ãƒ‰ãƒ•ã‚§ãƒ¼ã‚ºç”¨ã®åŠå¾„
 	};
 }
 

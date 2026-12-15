@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file SystemManager.h
- * @brief ƒVƒXƒeƒ€’B‚ğŠÇ—‚·‚éƒNƒ‰ƒX
+ * @brief ã‚·ã‚¹ãƒ†ãƒ é”ã‚’ç®¡ç†ã™ã‚‹ã‚¯ãƒ©ã‚¹
  * @author Arima Keita
  * @date 2025-08-08
  */
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <memory>
 #include <unordered_map>
 #include <typeindex>
@@ -14,40 +14,40 @@
 #include <DX3D/Core/Common.h>
 #include <Game/ECS/ECSUtils.h>
 namespace ecs {
-	// ---------- ‘O•ûéŒ¾ ---------- //
+	// ---------- å‰æ–¹å®£è¨€ ---------- //
 	class Coordinator;
 	class ISystem;
 	struct Entity;
 
 	/**
-	 * @brief ƒVƒXƒeƒ€ƒ}ƒl[ƒWƒƒ
+	 * @brief ã‚·ã‚¹ãƒ†ãƒ ãƒãƒãƒ¼ã‚¸ãƒ£
 	 *
-	 * ƒVƒXƒeƒ€‚Ì“o˜^AŠÇ—‚âƒVƒXƒeƒ€‚É•K—v‚ÈƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌŠÇ—‚ğ‚·‚éB
+	 * ã‚·ã‚¹ãƒ†ãƒ ã®ç™»éŒ²ã€ç®¡ç†ã‚„ã‚·ã‚¹ãƒ†ãƒ ã«å¿…è¦ãªã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ç®¡ç†ã‚’ã™ã‚‹ã€‚
 	 */
 	class SystemManager final{
 	public:
 		template<typename T>
 		std::shared_ptr<T> RegisterSystem(const SystemDesc& _desc);
 		template<typename T> 
-		void SetSignature(Signature _signature);	// ƒVƒXƒeƒ€‚ÌSignature‚ğİ’è
+		void SetSignature(Signature _signature);	// ã‚·ã‚¹ãƒ†ãƒ ã®Signatureã‚’è¨­å®š
 		template<typename T>
-		std::shared_ptr<T> GetSystem();		// ƒVƒXƒeƒ€‚ğæ“¾
+		std::shared_ptr<T> GetSystem();		// ã‚·ã‚¹ãƒ†ãƒ ã‚’å–å¾—
 		const std::unordered_map<std::type_index, std::shared_ptr<ISystem>>& GetAllSystems() const;
 		const std::vector<std::shared_ptr<ISystem>>& GetAllSystemsInOrder() const;
 
-		void UpdateAllSystems(float _dt);	// ‘S‚Ä‚ÌƒVƒXƒeƒ€‚ğXV
+		void UpdateAllSystems(float _dt);	// å…¨ã¦ã®ã‚·ã‚¹ãƒ†ãƒ ã‚’æ›´æ–°
 
-		void ReactivateAllSystems(); // “o˜^‚³‚ê‚½System‚ğ‚·‚×‚ÄÄƒAƒNƒeƒBƒu‰»
+		void ReactivateAllSystems(); // ç™»éŒ²ã•ã‚ŒãŸSystemã‚’ã™ã¹ã¦å†ã‚¢ã‚¯ãƒ†ã‚£ãƒ–åŒ–
 
 
-		void EntitySignatureChanged(Entity _e, Signature _eSignature);	// Entity‚ÌSignature‚ª•Ï‚í‚Á‚½‚ÉŒÄ‚Ño‚·
-		void EntityDestroyed(Entity _e);	// Entity‚ª”jŠü‚³‚ê‚½‚ÉŒÄ‚Ño‚·
+		void EntitySignatureChanged(Entity _e, Signature _eSignature);	// Entityã®SignatureãŒå¤‰ã‚ã£ãŸæ™‚ã«å‘¼ã³å‡ºã™
+		void EntityDestroyed(Entity _e);	// EntityãŒç ´æ£„ã•ã‚ŒãŸæ™‚ã«å‘¼ã³å‡ºã™
 
 
 	private:
 		std::unordered_map<std::type_index, Signature> signature_;
 		std::unordered_map<std::type_index, std::shared_ptr<ISystem>> systems_;
-		std::vector<std::shared_ptr<ISystem>> systems_in_order_; // XV‡˜
+		std::vector<std::shared_ptr<ISystem>> systems_in_order_; // æ›´æ–°é †åº
 	};
 }
 

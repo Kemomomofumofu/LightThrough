@@ -1,24 +1,24 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file LightReferenceResolveSystem.h
  */
 
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/ECS/ISystem.h>
 namespace ecs {
 	/**
-	 * @brief ƒ‰ƒCƒg‚ÌŠÖ˜A•t‚¯‚ğ‰ğŒˆ‚·‚éƒVƒXƒeƒ€
+	 * @brief ãƒ©ã‚¤ãƒˆã®é–¢é€£ä»˜ã‘ã‚’è§£æ±ºã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ 
 	 */
 	class LightReferenceResolveSystem : public ISystem {
 	public:
-		//! @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		//! @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		explicit LightReferenceResolveSystem(const SystemDesc& _desc)
 			: ISystem(_desc) {
 		}
-		//! @brief ‰Šú‰»
+		//! @brief åˆæœŸåŒ–
 		void Init() override;
-		//! @brief XV
+		//! @brief æ›´æ–°
 		void Update(float _dt) override;
 	private:
 	};

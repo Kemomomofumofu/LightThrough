@@ -1,22 +1,22 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file LightPlaceRequest.h
- * @brief ƒ‰ƒCƒgİ’uƒŠƒNƒGƒXƒgƒRƒ“ƒ|[ƒlƒ“ƒg
+ * @brief ãƒ©ã‚¤ãƒˆè¨­ç½®ãƒªã‚¯ã‚¨ã‚¹ãƒˆã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <DirectXMath.h>
 #include <Game/Serialization/ComponentReflection.h>
 
 namespace ecs
 {
 	/**
-	 * @brief ƒ‰ƒCƒgİ’uƒŠƒNƒGƒXƒgƒRƒ“ƒ|[ƒlƒ“ƒg
+	 * @brief ãƒ©ã‚¤ãƒˆè¨­ç½®ãƒªã‚¯ã‚¨ã‚¹ãƒˆã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	 */
 	struct LightPlaceRequest {
-		// int lightType{ 0 };			// ƒ‰ƒCƒgƒ^ƒCƒv memo: ¡Œãƒ|ƒCƒ“ƒgƒ‰ƒCƒg‚È‚Ç‚ª’Ç‰Á‚µ‚½—p
-		DirectX::XMFLOAT3 spawnPos{};		// ¶¬ˆÊ’u
-		DirectX::XMFLOAT3 spawnDir{};		// ¶¬•ûŒü
+		// int lightType{ 0 };			// ãƒ©ã‚¤ãƒˆã‚¿ã‚¤ãƒ— memo: ä»Šå¾Œãƒã‚¤ãƒ³ãƒˆãƒ©ã‚¤ãƒˆãªã©ãŒè¿½åŠ ã—ãŸæ™‚ç”¨
+		DirectX::XMFLOAT3 spawnPos{};		// ç”Ÿæˆä½ç½®
+		DirectX::XMFLOAT3 spawnDir{};		// ç”Ÿæˆæ–¹å‘
 	};
 } // namespace ecs
 

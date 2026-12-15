@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file PipelineCache.cpp
- * @brief ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ğƒLƒƒƒbƒVƒ…‚·‚éƒNƒ‰ƒX
+ * @brief ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã‚’ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã™ã‚‹ã‚¯ãƒ©ã‚¹
  * @author Arima Keita
  * @date 2025-09-27
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <DX3D/Graphics/PipelineCache.h>
 #include <DX3D/Graphics/ShaderCache.h>
 #include <DX3D/Graphics/GraphicsDevice.h>
@@ -14,10 +14,10 @@ namespace dx3d {
 
 	GraphicsPipelineStatePtr PipelineCache::GetOrCreate(const PipelineKey& _key)
 	{
-		// Šù‚É‘¶İ‚·‚é‚È‚ç‚»‚ê‚ğ•Ô‚·
+		// æ—¢ã«å­˜åœ¨ã™ã‚‹ãªã‚‰ãã‚Œã‚’è¿”ã™
 		if (auto it = pso_cache_.find(_key); it != pso_cache_.end()) { return it->second; }
 
-		// ShaderCache‚©‚çƒVƒF[ƒ_[‚ğæ“¾
+		// ShaderCacheã‹ã‚‰ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚’å–å¾—
 		auto& vsEntry = shader_cache_.GetVS(_key.GetVS());
 
 		ShaderBinaryPtr psBin = nullptr;
@@ -25,7 +25,7 @@ namespace dx3d {
 			psBin = shader_cache_.GetPS(_key.GetPS());
 		}
 
-		// ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚Ì’è‹`
+		// ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã®å®šç¾©
 		GraphicsPipelineStateDesc psoDesc{
 			.vs = *vsEntry.signature,
 			.ps = psBin.get(),
@@ -34,7 +34,7 @@ namespace dx3d {
 			.depthMode = _key.GetDepth(),
 		};
 
-		// ƒ‰ƒXƒ^ƒ‰ƒCƒU[ƒXƒe[ƒg‚Ìİ’è
+		// ãƒ©ã‚¹ã‚¿ãƒ©ã‚¤ã‚¶ãƒ¼ã‚¹ãƒ†ãƒ¼ãƒˆã®è¨­å®š
 		switch (_key.GetRaster()) {
 		case RasterMode::Wireframe:
 			psoDesc.rasterizerState.fillMode = FillMode::Wireframe;
@@ -48,7 +48,7 @@ namespace dx3d {
 			break;
 		}
 
-		// ƒVƒƒƒhƒEƒpƒX‚Ìê‡DepthBias‚ğ“K—pA’ÊíƒpƒX‚Å‚ÍBias‚ğ–³‚µ
+		// ã‚·ãƒ£ãƒ‰ã‚¦ãƒ‘ã‚¹ã®å ´åˆDepthBiasã‚’é©ç”¨ã€é€šå¸¸ãƒ‘ã‚¹ã§ã¯Biasã‚’ç„¡ã—
 		const bool isShadowPass = (_key.GetFlags() & PipelineFlags::ShadowPass) != 0 || _key.GetPS() == PixelShaderKind::None;
 		if (isShadowPass) {
 			psoDesc.rasterizerState.depthBias = 50;
@@ -62,7 +62,7 @@ namespace dx3d {
 		}
 
 
-		// ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒgƒIƒuƒWƒFƒNƒg‚Ì¶¬
+		// ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç”Ÿæˆ
 		auto pso = graphics_device_->CreateGraphicsPipelineState(psoDesc);
 		pso_cache_.emplace(_key, pso);
 

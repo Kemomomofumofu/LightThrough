@@ -1,12 +1,12 @@
-/**
+ï»¿/**
  * @file ColliderSyncSystem.cpp
- * @brief ƒRƒ‰ƒCƒ_[“¯ŠúƒVƒXƒeƒ€
+ * @brief ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼åŒæœŸã‚·ã‚¹ãƒ†ãƒ 
   * @author Arima Keita
  * @date 2025-10-03
  */
 
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <DirectXMath.h>
 #include <Game/Systems/Collisions/ColliderSyncSystem.h>
 #include <Game/ECS/Coordinator.h>
@@ -23,7 +23,7 @@ namespace ecs {
 		DirectX::XMFLOAT3 ApplyLocalOffset(const Transform* _tf, const DirectX::XMFLOAT3& _offset)
 		{
 			using namespace DirectX;
-			// ƒIƒtƒZƒbƒg‚ªƒ[ƒ‚È‚çŒvZ‚¹‚¸‚Éƒ[ƒ‹ƒhˆÊ’u‚ğ•Ô‚·
+			// ã‚ªãƒ•ã‚»ãƒƒãƒˆãŒã‚¼ãƒ­ãªã‚‰è¨ˆç®—ã›ãšã«ãƒ¯ãƒ¼ãƒ«ãƒ‰ä½ç½®ã‚’è¿”ã™
 			if (math::IsZeroVec(_offset)) { return _tf->GetWorldPosition(); }
 
 			XMFLOAT3 r = _tf->GetWorldRightCached();
@@ -49,7 +49,7 @@ namespace ecs {
 
 	void ColliderSyncSystem::Init()
 	{
-		// •K{ƒRƒ“ƒ|[ƒlƒ“ƒg
+		// å¿…é ˆã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 		Signature signature;
 		signature.set(ecs_.GetComponentType<Transform>());
 		signature.set(ecs_.GetComponentType<Collider>());
@@ -58,7 +58,7 @@ namespace ecs {
 
 
 	/**
-	 * @brief Œ`ó‚Ì\’z
+	 * @brief å½¢çŠ¶ã®æ§‹ç¯‰
 	 * @param _dt
 	 */
 	void ColliderSyncSystem::FixedUpdate(float _fixedDt)
@@ -67,10 +67,10 @@ namespace ecs {
 			auto tf = ecs_.GetComponent<Transform>(e);
 			auto col = ecs_.GetComponent<Collider>(e);
 
-			// Transform‚É•ÏX‚ª‚È‚©‚Á‚½ê‡‚Ì‚İXV
+			// Transformã«å¤‰æ›´ãŒãªã‹ã£ãŸå ´åˆã®ã¿æ›´æ–°
 			//if (!col->shapeDirty && !tf->dirty) { continue; }
 
-			// Œ`ó‚ÌXV
+			// å½¢çŠ¶ã®æ›´æ–°
 			switch (col->type) {
 			case collision::ShapeType::Sphere:
 			{
@@ -86,7 +86,7 @@ namespace ecs {
 				break;
 			}
 
-			// •ÏXƒtƒ‰ƒO‚ğƒŠƒZƒbƒg
+			// å¤‰æ›´ãƒ•ãƒ©ã‚°ã‚’ãƒªã‚»ãƒƒãƒˆ
 			col->shapeDirty = false;
 		}
 	}
@@ -108,7 +108,7 @@ namespace ecs {
 
 		const auto& b = _col->box;
 
-		// ²‚Ìæ“¾
+		// è»¸ã®å–å¾—
 		XMFLOAT3 r = _tf->GetWorldRightCached();
 		XMFLOAT3 u = _tf->GetWorldUpCached();
 		XMFLOAT3 f = _tf->GetWorldForwardCached();
@@ -118,7 +118,7 @@ namespace ecs {
 		_col->worldOBB.axis[1] = math::Normalize(u);
 		_col->worldOBB.axis[2] = math::Normalize(f);
 
-		// ’†S‚Æ”¼Œa
+		// ä¸­å¿ƒã¨åŠå¾„
 		_col->worldOBB.center = ApplyLocalOffset(_tf, _col->offset);
 
 		const auto ws = _tf->GetWorldScaleCached();

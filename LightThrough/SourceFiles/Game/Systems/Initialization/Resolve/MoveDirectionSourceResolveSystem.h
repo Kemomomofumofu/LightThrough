@@ -1,24 +1,24 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file MoveDirectionSourceResolveSystem.h
- * @brief MoveDirectionSourceƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌŠÖ˜A•t‚¯‚ğ‰ğŒˆ‚·‚éƒVƒXƒeƒ€
+ * @brief MoveDirectionSourceã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®é–¢é€£ä»˜ã‘ã‚’è§£æ±ºã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ 
  */
 
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/ECS/ISystem.h>
 namespace ecs {
 	/**
-	 * @brief MoveDirectionSourceƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌŠÖ˜A•t‚¯‚ğ‰ğŒˆ‚·‚éƒVƒXƒeƒ€
+	 * @brief MoveDirectionSourceã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®é–¢é€£ä»˜ã‘ã‚’è§£æ±ºã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ 
 	 */
 	class MoveDirectionSourceResolveSystem : public ISystem {
 	public:
-		//! @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		//! @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		explicit MoveDirectionSourceResolveSystem(const SystemDesc& _desc)
 			: ISystem(_desc) {}
-		//! @brief ‰Šú‰»
+		//! @brief åˆæœŸåŒ–
 		void Init() override;
-		//! @brief XV
+		//! @brief æ›´æ–°
 		void Update(float _dt) override;
 	private:
 	};

@@ -1,30 +1,30 @@
-#pragma once
+ï»¿#pragma once
 
 /**
  * @file ShaderBinary.h
- * @brief ƒVƒF[ƒ_‚Ìƒ^ƒCƒv‚âƒoƒCƒiƒŠƒf[ƒ^‚ğ•Û‚·‚é
+ * @brief ã‚·ã‚§ãƒ¼ãƒ€ã®ã‚¿ã‚¤ãƒ—ã‚„ãƒã‚¤ãƒŠãƒªãƒ‡ãƒ¼ã‚¿ã‚’ä¿æŒã™ã‚‹
  * @author Arima Keita
  * @date 2025-06-25
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Graphics/GraphicsResource.h>
 
 namespace dx3d {
-	//! ƒVƒF[ƒ_ƒ^ƒCƒv
+	//! ã‚·ã‚§ãƒ¼ãƒ€ã‚¿ã‚¤ãƒ—
 	class ShaderBinary final : public GraphicsResource {
 	public:
 	enum Type {
-		Unknown,     //!< •s–¾
-		Vertex,      //!< ’¸“_ƒVƒF[ƒ_[
-		Pixel,       //!< ƒsƒNƒZƒ‹ƒVƒF[ƒ_[
-		Compute,     //!< ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_[
-		//Geometry,    //!< ƒWƒIƒƒgƒŠƒVƒF[ƒ_[
-		//Hull,        //!< ƒnƒ‹ƒVƒF[ƒ_[
-		//Domain,      //!< ƒhƒƒCƒ“ƒVƒF[ƒ_[
+		Unknown,     //!< ä¸æ˜
+		Vertex,      //!< é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼
+		Pixel,       //!< ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼
+		Compute,     //!< ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ãƒ¼
+		//Geometry,    //!< ã‚¸ã‚ªãƒ¡ãƒˆãƒªã‚·ã‚§ãƒ¼ãƒ€ãƒ¼
+		//Hull,        //!< ãƒãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼
+		//Domain,      //!< ãƒ‰ãƒ¡ã‚¤ãƒ³ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼
 	};
 
-	//! ƒVƒF[ƒ_ƒRƒ“ƒpƒCƒ‹İ’è\‘¢‘Ì
+	//! ã‚·ã‚§ãƒ¼ãƒ€ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«è¨­å®šæ§‹é€ ä½“
 	struct ShaderCompileDesc {
 		const char* shaderSourceName{};
 		const  void* shaderSourceCode{};

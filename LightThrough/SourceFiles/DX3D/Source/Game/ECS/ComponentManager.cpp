@@ -1,19 +1,19 @@
-/**
+ï»¿/**
  * @file ComponentManager.cpp
- * @brief ƒRƒ“ƒ|[ƒlƒ“ƒgƒ}ƒl[ƒWƒƒ
+ * @brief ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãƒãƒãƒ¼ã‚¸ãƒ£
  * @author Arima Keita
  * @date 2025-08-17
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/ECS/ComponentManager.h>
 
 namespace ecs {
 	/**
-	 * @brief Component‚Ì’Ç‰Áivoidƒ|ƒCƒ“ƒ^”Åj
-	 * @param _e ’Ç‰Áæ‚ÌEntity
-	 * @param _type ’Ç‰Á‚·‚éComponent‚Ìí—Ş
-	 * @param _data ’Ç‰Á‚·‚éComponent‚Ìƒf[ƒ^‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	 * @brief Componentã®è¿½åŠ ï¼ˆvoidãƒã‚¤ãƒ³ã‚¿ç‰ˆï¼‰
+	 * @param _e è¿½åŠ å…ˆã®Entity
+	 * @param _type è¿½åŠ ã™ã‚‹Componentã®ç¨®é¡
+	 * @param _data è¿½åŠ ã™ã‚‹Componentã®ãƒ‡ãƒ¼ã‚¿ã¸ã®ãƒã‚¤ãƒ³ã‚¿
 	 */
 	void ComponentManager::AddComponent(Entity _e, ComponentType _type, const void* _data)
 	{
@@ -21,16 +21,16 @@ namespace ecs {
 	}
 
 	/**
-	 * @brief Component‚Ìíœ
-	 * @param _e íœæ‚ÌEntity
-	 * @param _type íœ‚·‚éComponent‚Ìí—Ş
+	 * @brief Componentã®å‰Šé™¤
+	 * @param _e å‰Šé™¤å…ˆã®Entity
+	 * @param _type å‰Šé™¤ã™ã‚‹Componentã®ç¨®é¡
 	 */
 	void ComponentManager::RemoveComponent(Entity _e, ComponentType _type)
 	{
 		component_arrays_by_type_[_type]->Remove(_e);
 	}
 	/**
-	 * @brief Entity‚ª”jŠü‚³‚ê‚½Û‚ÉŒÄ‚Ño‚·
+	 * @brief EntityãŒç ´æ£„ã•ã‚ŒãŸéš›ã«å‘¼ã³å‡ºã™
 	 */
 	void ComponentManager::EntityDestroyed(Entity _e)
 	{

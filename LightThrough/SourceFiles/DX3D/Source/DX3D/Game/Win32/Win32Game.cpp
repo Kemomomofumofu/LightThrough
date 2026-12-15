@@ -1,17 +1,17 @@
-/**
+ï»¿/**
  * @file Win32Game.cpp
- * @brief ƒQ[ƒ€ƒ‹[ƒv‚ª‚ ‚é
+ * @brief ã‚²ãƒ¼ãƒ ãƒ«ãƒ¼ãƒ—ãŒã‚ã‚‹
  * @author Arima Keita
  * @date 2025-06-25
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Game/Game.h>
 #include <Windows.h>
 
 
 /**
- * @brief ƒQ[ƒ€‚ÌÀs
+ * @brief ã‚²ãƒ¼ãƒ ã®å®Ÿè¡Œ
  */
 void dx3d::Game::Run() {
 	MSG msg{};
@@ -25,7 +25,7 @@ void dx3d::Game::Run() {
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
 		}
-		// ƒQ[ƒ€‚ÌXV
+		// ã‚²ãƒ¼ãƒ ã®æ›´æ–°
 		OnInternalUpdate();
 	}
 }

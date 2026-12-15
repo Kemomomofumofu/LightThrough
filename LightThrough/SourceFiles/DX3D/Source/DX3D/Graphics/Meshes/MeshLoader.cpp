@@ -1,12 +1,12 @@
-/**
+ï»¿/**
  * @file MeshLoader.cpp
- * @brief ƒƒbƒVƒ…‚Ì“Ç‚İ‚İ‚ğs‚¤ƒNƒ‰ƒX
+ * @brief ãƒ¡ãƒƒã‚·ãƒ¥ã®èª­ã¿è¾¼ã¿ã‚’è¡Œã†ã‚¯ãƒ©ã‚¹
  * @author Arima Keita
  * @date 2025-10-16
  */
 
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <DX3D/Graphics/Meshes/MeshLoader.h>
 #include <assimp/Importer.hpp>
 #include <assimp/postprocess.h>
@@ -31,13 +31,13 @@ namespace dx3d {
 		);
 
 		if (!scene || !scene->HasMeshes()) {
-			throw std::runtime_error("ƒƒbƒVƒ…‚Ì“Ç‚İ‚İ‚É¸”s: " + _path);
+			throw std::runtime_error("ãƒ¡ãƒƒã‚·ãƒ¥ã®èª­ã¿è¾¼ã¿ã«å¤±æ•—: " + _path);
 		}
 
-		// Å‰‚ÌƒƒbƒVƒ…‚¾‚¯“Ç‚İ‚Ş
+		// æœ€åˆã®ãƒ¡ãƒƒã‚·ãƒ¥ã ã‘èª­ã¿è¾¼ã‚€
 		aiMesh* aimesh = scene->mMeshes[0];
 
-		// ’¸“_ƒf[ƒ^‚Ìæ“¾
+		// é ‚ç‚¹ãƒ‡ãƒ¼ã‚¿ã®å–å¾—
 		std::vector<Vertex> vertices;
 		vertices.reserve(aimesh->mNumVertices);
 		for (unsigned int i = 0; i < aimesh->mNumVertices; ++i) {
@@ -51,7 +51,7 @@ namespace dx3d {
 			}
 			vertices.push_back(v);
 		}
-		// ƒCƒ“ƒfƒbƒNƒXƒf[ƒ^‚Ìæ“¾
+		// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒ‡ãƒ¼ã‚¿ã®å–å¾—
 		std::vector<uint32_t> indices;
 		for (unsigned int i = 0; i < aimesh->mNumFaces; ++i) {
 			aiFace face = aimesh->mFaces[i];
@@ -62,7 +62,7 @@ namespace dx3d {
 
 
 
-		// Buffer‚Ìì¬, Mesh‚ÖŠi”[
+		// Bufferã®ä½œæˆ, Meshã¸æ ¼ç´
 		auto mesh = std::make_shared<Mesh>();
 		mesh->vb = _device.CreateVertexBuffer({
 			vertices.data(),
@@ -72,7 +72,7 @@ namespace dx3d {
 		mesh->ib = _device.CreateIndexBuffer({ indices.data(), static_cast<uint32_t>(indices.size()) });
 		mesh->indexCount = static_cast<uint32_t>(indices.size());
 
-		// ƒƒbƒVƒ…‚Ì“o˜^
+		// ãƒ¡ãƒƒã‚·ãƒ¥ã®ç™»éŒ²
 		_registry.Register(mesh, _key);
 	}
 }	// namespace dx3d

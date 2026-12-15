@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file SceneSerializer.h
- * @brief ƒV[ƒ“‚Ìƒ[ƒh/ƒZ[ƒu
+ * @brief ã‚·ãƒ¼ãƒ³ã®ãƒ­ãƒ¼ãƒ‰/ã‚»ãƒ¼ãƒ–
  * @author Arima Keita
  * @date 2025-09-19
  */
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <nlohmann/json.hpp>
 #include <Game/Scene/SceneData.h>
 
@@ -18,7 +18,7 @@ namespace ecs {
 namespace ecs_serial {
 	class SceneManager;
 	/**
-	 * @brief ƒV[ƒ“‚Ìƒ[ƒh/ƒZ[ƒu‚ğs‚¤ƒNƒ‰ƒX
+	 * @brief ã‚·ãƒ¼ãƒ³ã®ãƒ­ãƒ¼ãƒ‰/ã‚»ãƒ¼ãƒ–ã‚’è¡Œã†ã‚¯ãƒ©ã‚¹
 	 */
 	class SceneSerializer{
 	public:

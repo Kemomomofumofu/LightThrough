@@ -1,21 +1,21 @@
-
+ï»¿
 /**
  * @file StructuredBuffers.cpp
  * @brief 
  */
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <DX3D/Graphics/Buffers/StructuredBuffers.h>
 #include <DX3D/Graphics/GraphicsDevice.h>
 
 namespace dx3d {
 
-    //! @brief StructuredBufferƒRƒ“ƒXƒgƒ‰ƒNƒ^
+    //! @brief StructuredBufferã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	StructuredBuffer::StructuredBuffer(const StructuredBufferDesc& _desc, const GraphicsResourceDesc& _gDesc)
         : GraphicsResource(_gDesc)
 		, immediate_(_gDesc.immediateContext)
     {
-		// ƒoƒbƒtƒ@ì¬
+		// ãƒãƒƒãƒ•ã‚¡ä½œæˆ
         D3D11_BUFFER_DESC bd{};
         bd.Usage = D3D11_USAGE_DYNAMIC;
         bd.ByteWidth = _desc.elementSize * _desc.elementCount;
@@ -33,10 +33,10 @@ namespace dx3d {
 
         DX3DGraphicsLogThrowOnFail(
             device_.CreateBuffer(&bd, pInit, &buffer_),
-            "[StructuredBuffer] CreateBuffer¸”s"
+            "[StructuredBuffer] CreateBufferå¤±æ•—"
         );
 
-		// SRVì¬
+		// SRVä½œæˆ
         D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc{};
         srvDesc.Format = DXGI_FORMAT_UNKNOWN;
         srvDesc.ViewDimension = D3D11_SRV_DIMENSION_BUFFEREX;
@@ -45,11 +45,11 @@ namespace dx3d {
 
         DX3DGraphicsLogThrowOnFail(
             device_.CreateShaderResourceView(buffer_.Get(), &srvDesc, &srv_),
-            "[StructuredBuffer] SRVì¬¸”s"
+            "[StructuredBuffer] SRVä½œæˆå¤±æ•—"
         );
     }
 
-	//! @brief ƒoƒbƒtƒ@XV
+	//! @brief ãƒãƒƒãƒ•ã‚¡æ›´æ–°
     void StructuredBuffer::Update(const void* _data, size_t _size)
     {
         if (!_data || _size == 0) { return; }
@@ -57,7 +57,7 @@ namespace dx3d {
         D3D11_MAPPED_SUBRESOURCE mapped{};
         DX3DGraphicsLogThrowOnFail(
             immediate_->Map(buffer_.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped),
-            "[StructuredBuffer] Map‚É¸”s"
+            "[StructuredBuffer] Mapã«å¤±æ•—"
         );
 
         memcpy(mapped.pData, _data, _size);
@@ -66,11 +66,11 @@ namespace dx3d {
 
 
     
-    //! @brief RWStructuredBufferƒRƒ“ƒXƒgƒ‰ƒNƒ^
+    //! @brief RWStructuredBufferã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
     RWStructuredBuffer::RWStructuredBuffer(const RWStructuredBufferDesc& _desc, const GraphicsResourceDesc& _gDesc)
         : GraphicsResource(_gDesc)
     {
-		// ƒoƒbƒtƒ@ì¬
+		// ãƒãƒƒãƒ•ã‚¡ä½œæˆ
         D3D11_BUFFER_DESC bd{};
         bd.Usage = D3D11_USAGE_DEFAULT;
         bd.ByteWidth = _desc.elementSize * _desc.elementCount;
@@ -81,10 +81,10 @@ namespace dx3d {
 
         DX3DGraphicsLogThrowOnFail(
             device_.CreateBuffer(&bd, nullptr, &buffer_),
-            "[RWStructuredBuffer] CreateBuffer¸”s"
+            "[RWStructuredBuffer] CreateBufferå¤±æ•—"
         );
 
-		// UAVì¬
+		// UAVä½œæˆ
         D3D11_UNORDERED_ACCESS_VIEW_DESC uavDesc{};
         uavDesc.Format = DXGI_FORMAT_UNKNOWN;
         uavDesc.ViewDimension = D3D11_UAV_DIMENSION_BUFFER;
@@ -92,11 +92,11 @@ namespace dx3d {
 
         DX3DGraphicsLogThrowOnFail(
             device_.CreateUnorderedAccessView(buffer_.Get(), &uavDesc, &uav_),
-            "[RWStructuredBuffer] UAVì¬¸”s"
+            "[RWStructuredBuffer] UAVä½œæˆå¤±æ•—"
         );
     }
 
-    //! @brief StagingBufferƒRƒ“ƒXƒgƒ‰ƒNƒ^
+    //! @brief StagingBufferã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
     StagingBuffer::StagingBuffer(const StagingBufferDesc& _desc, const GraphicsResourceDesc& _gDesc)
         : GraphicsResource(_gDesc)
         , immediate_(_gDesc.immediateContext)
@@ -111,23 +111,23 @@ namespace dx3d {
 
         DX3DGraphicsLogThrowOnFail(
             device_.CreateBuffer(&bd, nullptr, &buffer_),
-            "[StagingBuffer] CreateBuffer¸”s"
+            "[StagingBuffer] CreateBufferå¤±æ•—"
         );
     }
 
-	// @brief ƒoƒbƒtƒ@ƒ}ƒbƒv
+	// @brief ãƒãƒƒãƒ•ã‚¡ãƒãƒƒãƒ—
     void* StagingBuffer::Map()
     {
         D3D11_MAPPED_SUBRESOURCE mapped{};
         DX3DGraphicsLogThrowOnFail(
             immediate_->Map(buffer_.Get(), 0, D3D11_MAP_READ, 0, &mapped),
-            "[StagingBuffer] Map¸”s"
+            "[StagingBuffer] Mapå¤±æ•—"
         );
 
         return mapped.pData;
     }
 
-	// @brief ƒoƒbƒtƒ@ƒAƒ“ƒ}ƒbƒv
+	// @brief ãƒãƒƒãƒ•ã‚¡ã‚¢ãƒ³ãƒãƒƒãƒ—
     void StagingBuffer::Unmap()
     {
         immediate_->Unmap(buffer_.Get(), 0);

@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file Logger.h
- * @brief ƒƒO‚ğo—Í
+ * @brief ãƒ­ã‚°ã‚’å‡ºåŠ›
  * @author Arima Keita
  * @date 2025-06-25
  */
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <format>
 #include <iostream>
 #include <string_view>
@@ -14,12 +14,12 @@
  /**
   * @brief Logger Class
   *
-  * ƒƒOo—Í‚·‚é‚½‚ß‚ÌƒNƒ‰ƒX
+  * ãƒ­ã‚°å‡ºåŠ›ã™ã‚‹ãŸã‚ã®ã‚¯ãƒ©ã‚¹
   */
 namespace dx3d {
 	class Logger final {
 	public:
-		// ƒƒO‚Ì‹Ù‹}“x
+		// ãƒ­ã‚°ã®ç·Šæ€¥åº¦
 		enum class LogLevel {
 			Error = 0,
 			Warning,

@@ -1,9 +1,9 @@
-/**
+ï»¿/**
  * @file MoveDirectionResolveSystem.cpp
  */
 
 
- // // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/Systems/Initialization/Resolve/MoveDirectionSourceResolveSystem.h>
 #include <Game/ECS/Coordinator.h>
 #include <Game/Components/Input/MoveDirectionSource.h>
@@ -11,7 +11,7 @@
 
 
 namespace ecs {
-	// ! @brief ‰Šú‰»
+	// ! @brief åˆæœŸåŒ–
 	void MoveDirectionSourceResolveSystem::Init()
 	{
 		Signature signature;
@@ -19,14 +19,14 @@ namespace ecs {
 		ecs_.SetSystemSignature<MoveDirectionSourceResolveSystem>(signature);
 	}
 
-	// ! @brief XV
+	// ! @brief æ›´æ–°
 	void MoveDirectionSourceResolveSystem::Update(float _dt)
 	{
 		//if (!active_) { return; }
 
 		for (auto const& e : entities_) {
 			auto moveDirSource = ecs_.GetComponent<MoveDirectionSource>(e);
-			// targetName‚©‚çtarget‚ğ‰ğŒˆ
+			// targetNameã‹ã‚‰targetã‚’è§£æ±º
 			auto entitiesWithName = ecs_.GetEntitiesWithComponent<Name>();
 			for (auto const& targetEntity : entitiesWithName) {
 				auto nameComp = ecs_.GetComponent<ecs::Name>(targetEntity);
@@ -37,7 +37,7 @@ namespace ecs {
 			}
 		}
 
-		// memo: ˆê“x‚¾‚¯Às‚È‚Ì‚Å”ñƒAƒNƒeƒBƒu‰»A¡Œã©“®‰»‚·‚é
+		// memo: ä¸€åº¦ã ã‘å®Ÿè¡Œãªã®ã§éã‚¢ã‚¯ãƒ†ã‚£ãƒ–åŒ–ã€ä»Šå¾Œè‡ªå‹•åŒ–ã™ã‚‹
 		active_ = false;
 	}
 }

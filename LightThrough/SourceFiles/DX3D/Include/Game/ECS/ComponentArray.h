@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file ComponentArray.h
- * @brief ƒRƒ“ƒ|[ƒlƒ“ƒgƒŠƒXƒg
+ * @brief ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãƒªã‚¹ãƒˆ
  * @author Arima Keita
  * @date 2025-08-15
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <unordered_map>
 #include <memory>
 #include <typeindex>
@@ -18,24 +18,24 @@
 namespace ecs
 {
 	/**
-	 * @brief ƒRƒ“ƒ|[ƒlƒ“ƒgƒŠƒXƒg‚ÌƒCƒ“ƒ^[ƒtƒF[ƒX
+	 * @brief ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãƒªã‚¹ãƒˆã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
 	 *
-	 * ƒRƒ“ƒ|[ƒlƒ“ƒgƒŠƒXƒg‚ª‚ÂŠî–{‹@”\‚ğ’è‚ß‚Ä‚¢‚é
+	 * ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãƒªã‚¹ãƒˆãŒæŒã¤åŸºæœ¬æ©Ÿèƒ½ã‚’å®šã‚ã¦ã„ã‚‹
 	 */
 	class IComponentArray {
 	public:
 		virtual ~IComponentArray() = default;
-		virtual void EntityDestroyed(Entity _e) = 0;			// Entity‚ª”jŠü‚³‚ê‚½Û‚ÉŒÄ‚Ño‚·
-		virtual void Remove(Entity _e) = 0;						// Component‚Ìíœ
-		virtual bool Has(Entity _e) const = 0;					// Component‚ğ‚Á‚Ä‚¢‚é‚©
-		virtual void AddRaw(Entity _e, const void* _data) = 0;	// Component‚Ì’Ç‰Áivoidƒ|ƒCƒ“ƒ^”Åj
+		virtual void EntityDestroyed(Entity _e) = 0;			// EntityãŒç ´æ£„ã•ã‚ŒãŸéš›ã«å‘¼ã³å‡ºã™
+		virtual void Remove(Entity _e) = 0;						// Componentã®å‰Šé™¤
+		virtual bool Has(Entity _e) const = 0;					// Componentã‚’æŒã£ã¦ã„ã‚‹ã‹
+		virtual void AddRaw(Entity _e, const void* _data) = 0;	// Componentã®è¿½åŠ ï¼ˆvoidãƒã‚¤ãƒ³ã‚¿ç‰ˆï¼‰
 	};
 
 	/**
-	 * @brief ƒRƒ“ƒ|[ƒlƒ“ƒgƒŠƒXƒg
+	 * @brief ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãƒªã‚¹ãƒˆ
 	 *
-	 * ˆêí—Ş‚ÌComponent‚É‘Î‚µ‚ÄAˆê‚Â‚ÌComponentArray()‚ª‘¶İ‚·‚éB
-	 * ‚Ç‚ÌEntity‚ªComponent‚ğ‚Á‚Ä‚¢‚é‚©H‚Ç‚ñ‚È’l‚È‚Ì‚©H‚ğ•Û‚µ‚Ä‚¢‚éB
+	 * ä¸€ç¨®é¡ã®Componentã«å¯¾ã—ã¦ã€ä¸€ã¤ã®ComponentArray()ãŒå­˜åœ¨ã™ã‚‹ã€‚
+	 * ã©ã®EntityãŒComponentã‚’æŒã£ã¦ã„ã‚‹ã‹ï¼Ÿã©ã‚“ãªå€¤ãªã®ã‹ï¼Ÿã‚’ä¿æŒã—ã¦ã„ã‚‹ã€‚
 	 */
 	template<typename Com>
 	class ComponentArray : public IComponentArray {
@@ -44,14 +44,14 @@ namespace ecs
 		Com* Get(Entity _e);
 
 		/**
-		 * @brief ‚±‚ÌComponent‚ğ‚Â‘SEntity‚ÌIDƒŠƒXƒg‚ğæ“¾
-		 * @return Entity‚ÌQÆiƒRƒs[‚È‚µj
+		 * @brief ã“ã®Componentã‚’æŒã¤å…¨Entityã®IDãƒªã‚¹ãƒˆã‚’å–å¾—
+		 * @return Entityã®å‚ç…§ï¼ˆã‚³ãƒ”ãƒ¼ãªã—ï¼‰
 		 */
 		const std::vector<Entity>& GetAllEntityIDs() const { return entity_IDs_; }
 
 		/**
-		 * @brief ‚±‚ÌComponent‚Ì‘Sƒf[ƒ^‚ğæ“¾
-		 * @return Component‚ÌQÆiƒRƒs[‚È‚µj
+		 * @brief ã“ã®Componentã®å…¨ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—
+		 * @return Componentã®å‚ç…§ï¼ˆã‚³ãƒ”ãƒ¼ãªã—ï¼‰
 		 */
 		const std::vector<Com>& GetAllComponents() const { return components_; }
 

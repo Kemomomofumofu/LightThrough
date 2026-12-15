@@ -1,19 +1,19 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file RenderSystem.h
- * @brief •`‰æƒVƒXƒeƒ€
+ * @brief æç”»ã‚·ã‚¹ãƒ†ãƒ 
  * @author Arima Keita
  * @date 2025-09-01
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <wrl/client.h>
 #include <DX3D/Core/Core.h>
 #include <DX3D/Graphics/Buffers/InstanceData.h>
 #include <DX3D/Graphics/PipelineCache.h>
 #include <Game/ECS/ISystem.h>
 
-// ---------- ‘O•ûéŒ¾ ---------- //
+// ---------- å‰æ–¹å®£è¨€ ---------- //
 namespace dx3d {
 	class GraphicsEngine;
 }
@@ -22,32 +22,32 @@ namespace ecs {
 	struct CBLight;
 
 	/**
-	 * @brief •`‰æƒVƒXƒeƒ€
+	 * @brief æç”»ã‚·ã‚¹ãƒ†ãƒ 
 	 *
-	 * @detail •K{G<Transform>, <Mesh>
+	 * @detail å¿…é ˆï¼›<Transform>, <Mesh>
 	 */
 	class RenderSystem : public ISystem {
 	public:
-		//! @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		//! @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		explicit RenderSystem(const SystemDesc& _desc);
-		//! @brief ‰Šú‰»
+		//! @brief åˆæœŸåŒ–
 		void Init() override;
-		//! @brief XV
+		//! @brief æ›´æ–°
 		void Update(float _dt) override;
 
 		ID3D11ShaderResourceView* GetDepthSRV() const { return depth_srv_.Get(); }
 		ID3D11ShaderResourceView* GetSceneColorSRV() const { return scene_color_srv_.Get(); }
 	private:
-		//! @brief ƒoƒbƒ`ûW
+		//! @brief ãƒãƒƒãƒåé›†
 		void CollectBatches(const DirectX::XMFLOAT3& _camPos);
-		//! @brief ƒoƒbƒ`XV
+		//! @brief ãƒãƒƒãƒæ›´æ–°
 		void UpdateBatches();
-		//! @brief •`‰æ
+		//! @brief æç”»
 		void RenderMainPass(struct CBLight& _lightData);
-		//! @brief ƒCƒ“ƒXƒ^ƒ“ƒXƒoƒbƒtƒ@‚Ìì¬‚Ü‚½‚ÍƒŠƒTƒCƒY
+		//! @brief ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ä½œæˆã¾ãŸã¯ãƒªã‚µã‚¤ã‚º
 		void CreateOrResizeInstanceBufferMain(size_t _requiredInstanceCapacity);
 
-		//! @brief ƒCƒ“ƒXƒ^ƒ“ƒX•`‰æ—pƒoƒbƒ`\‘¢‘Ì
+		//! @brief ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹æç”»ç”¨ãƒãƒƒãƒæ§‹é€ ä½“
 		struct InstanceBatchMain {
 			dx3d::VertexBufferPtr vb{};
 			dx3d::IndexBufferPtr ib{};
@@ -55,21 +55,21 @@ namespace ecs {
 			std::vector<dx3d::InstanceDataMain> instances{};
 			size_t instanceOffset = 0;
 			dx3d::PipelineKey key{};
-			float sortKey = 0.0f; // ƒ\[ƒg—pƒL[
+			float sortKey = 0.0f; // ã‚½ãƒ¼ãƒˆç”¨ã‚­ãƒ¼
 		};
 	private:
-		// ƒoƒbƒ`
+		// ãƒãƒƒãƒ
 		std::vector<InstanceBatchMain> opaque_batches_{};
 		std::vector<InstanceBatchMain> transparent_batches_{};
-		// ƒCƒ“ƒXƒ^ƒ“ƒXƒoƒbƒtƒ@
+		// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒƒãƒ•ã‚¡
 		std::shared_ptr<dx3d::VertexBuffer> instance_buffer_main_{};
 		size_t instance_buffer_capacity_{};
-		// ’è”ƒoƒbƒtƒ@
+		// å®šæ•°ãƒãƒƒãƒ•ã‚¡
 		dx3d::ConstantBufferPtr cb_per_frame_{};
-		dx3d::ConstantBufferPtr cb_per_object_{};	// [ToDo] ’P‘Ì•`‰æ—p/ƒ}ƒeƒŠƒAƒ‹–ˆ‚Æ‚©HHH
+		dx3d::ConstantBufferPtr cb_per_object_{};	// [ToDo] å˜ä½“æç”»ç”¨/ãƒãƒ†ãƒªã‚¢ãƒ«æ¯ã¨ã‹ï¼Ÿï¼Ÿï¼Ÿ
 		dx3d::ConstantBufferPtr cb_light_matrix_{};
 		dx3d::ConstantBufferPtr cb_lighting_{};
-		// [“xƒoƒbƒtƒ@—pSRV
+		// æ·±åº¦ãƒãƒƒãƒ•ã‚¡ç”¨SRV
 		Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> depth_srv_;
 		Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> scene_color_srv_;
 	};

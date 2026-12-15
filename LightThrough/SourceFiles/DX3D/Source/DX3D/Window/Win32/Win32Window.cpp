@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file Win32Window.cpp
- * @brief ƒEƒBƒ“ƒhƒE‚Ì‰Šú‰»ˆ—
+ * @brief ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®åˆæœŸåŒ–å‡¦ç†
  * @author Arima Keita
  * @date 2025-06-25
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Window/Window.h>
 #include <Windows.h>
 #include <stdexcept>
@@ -15,20 +15,20 @@
 #include <imgui_impl_dx11.h>
 
 
-// ImGui‚ÌWin32—pƒCƒxƒ“ƒgƒnƒ“ƒhƒ‰
+// ImGuiã®Win32ç”¨ã‚¤ãƒ™ãƒ³ãƒˆãƒãƒ³ãƒ‰ãƒ©
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
 namespace {
-	// ImGui‚ª‰Šú‰»‚³‚ê‚Ä‚¢‚é‚©
+	// ImGuiãŒåˆæœŸåŒ–ã•ã‚Œã¦ã„ã‚‹ã‹
 	inline bool ImGuiReady() noexcept {
 		return ImGui::GetCurrentContext() != nullptr;
 	}
 }
 
 /**
- * @brief ƒJ[ƒ\ƒ‹‚ªƒNƒ‰ƒCƒAƒ“ƒg—Ìˆæ“à‚©
- * @param _hwnd		ƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹
- * @return —Ìˆæ“à: true, —ÌˆæŠO: false
+ * @brief ã‚«ãƒ¼ã‚½ãƒ«ãŒã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆé ˜åŸŸå†…ã‹
+ * @param _hwnd		ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«
+ * @return é ˜åŸŸå†…: true, é ˜åŸŸå¤–: false
  */
 static bool IsCursorInClient(HWND _hwnd)
 {
@@ -43,25 +43,25 @@ static bool IsCursorInClient(HWND _hwnd)
 }
 
 /**
- * @brief ImGui‚Ì“ü—ÍƒLƒƒƒvƒ`ƒƒ‚ğ“K—p
+ * @brief ImGuiã®å…¥åŠ›ã‚­ãƒ£ãƒ—ãƒãƒ£ã‚’é©ç”¨
  *
- * ImGui‚Ì‘€ì’†‚ÍƒQ[ƒ€‚É‘Î‚·‚é“ü—Í‚ğ–³Œø‰»‚·‚é
+ * ImGuiã®æ“ä½œä¸­ã¯ã‚²ãƒ¼ãƒ ã«å¯¾ã™ã‚‹å…¥åŠ›ã‚’ç„¡åŠ¹åŒ–ã™ã‚‹
  *
- * @param _inputSys	ƒCƒ“ƒvƒbƒgƒVƒXƒeƒ€
+ * @param _inputSys	ã‚¤ãƒ³ãƒ—ãƒƒãƒˆã‚·ã‚¹ãƒ†ãƒ 
  */
 static void ApplyImGuiInputCapture(input::InputSystem& _inputSystem)
 {
-	// ImGui‚ª‰Šú‰»‚³‚ê‚Ä‚¢‚È‚¯‚ê‚Î
+	// ImGuiãŒåˆæœŸåŒ–ã•ã‚Œã¦ã„ãªã‘ã‚Œã°
 	if (!ImGuiReady()) {
 		return;
 	}
 
 	ImGuiIO& io = ImGui::GetIO();
-	// UI ‘€ì’†
+	// UI æ“ä½œä¸­
 	if (io.WantCaptureMouse) {
 		_inputSystem.SetInputEnabled(false);
 	}
-	// UI ‘€ìŠO
+	// UI æ“ä½œå¤–
 	else {
 		_inputSystem.SetInputEnabled(true);
 	}
@@ -70,7 +70,7 @@ static void ApplyImGuiInputCapture(input::InputSystem& _inputSystem)
 
 static LRESULT CALLBACK WindowProcedure(HWND _hwnd, UINT _msg, WPARAM _wparam, LPARAM _lparam)
 {
-	// ImGui‚ªƒCƒxƒ“ƒg‚ğÁ”ï‚µ‚½‚çƒXƒLƒbƒv
+	// ImGuiãŒã‚¤ãƒ™ãƒ³ãƒˆã‚’æ¶ˆè²»ã—ãŸã‚‰ã‚¹ã‚­ãƒƒãƒ—
 	if (ImGuiReady()) {
 		if (ImGui_ImplWin32_WndProcHandler(_hwnd, _msg, _wparam, _lparam)) { return 0; }
 	}
@@ -79,13 +79,13 @@ static LRESULT CALLBACK WindowProcedure(HWND _hwnd, UINT _msg, WPARAM _wparam, L
 
 	switch (_msg)
 	{
-	// ƒtƒH[ƒJƒX‚ª“–‚½‚Á‚½
+	// ãƒ•ã‚©ãƒ¼ã‚«ã‚¹ãŒå½“ãŸã£ãŸ
 	case WM_SETFOCUS:
 	{
 		inputSystem.SetFocus(true);
 		return 0;
 	}
-	// ƒtƒH[ƒJƒX‚ªŠO‚ê‚½
+	// ãƒ•ã‚©ãƒ¼ã‚«ã‚¹ãŒå¤–ã‚ŒãŸ
 	case WM_KILLFOCUS:
 	{
 		inputSystem.SetMouseMode(input::MouseMode::Disabled);
@@ -99,33 +99,33 @@ static LRESULT CALLBACK WindowProcedure(HWND _hwnd, UINT _msg, WPARAM _wparam, L
 
 		return 0;
 	}
-	// ƒ}ƒEƒXƒzƒC[ƒ‹
+	// ãƒã‚¦ã‚¹ãƒ›ã‚¤ãƒ¼ãƒ«
 	case WM_MOUSEWHEEL:
 	{
-		// [ToDo] RawInput–³Œø‚Ìê‡‚Å‚à“ü—Íæ‚è‚½‚¢‚È‚ç‚±‚±‚É‘‚­
+		// [ToDo] RawInputç„¡åŠ¹æ™‚ã®å ´åˆã§ã‚‚å…¥åŠ›å–ã‚ŠãŸã„ãªã‚‰ã“ã“ã«æ›¸ã
 		return 0;
 	}
-	// ¶ƒNƒŠƒbƒN
+	// å·¦ã‚¯ãƒªãƒƒã‚¯
 	case WM_LBUTTONDOWN:
 	{
 		ApplyImGuiInputCapture(inputSystem);
 
 		if (inputSystem.GetMouseMode() == input::MouseMode::Disabled) {
 			if (IsCursorInClient(_hwnd)) {
-				// [ToDo] ‘O‰ñ‚Ìƒ‚[ƒh‚ğŠo‚¦‚Ä‚¨‚¢‚Ä•œ‹A‚³‚¹‚é‚æ‚¤‚É‚·‚é
+				// [ToDo] å‰å›ã®ãƒ¢ãƒ¼ãƒ‰ã‚’è¦šãˆã¦ãŠã„ã¦å¾©å¸°ã•ã›ã‚‹ã‚ˆã†ã«ã™ã‚‹
 				inputSystem.SetMouseMode(input::MouseMode::Camera);
 			}
 		}
 
 		return 0;
 	}
-	// ‰EƒNƒŠƒbƒN
+	// å³ã‚¯ãƒªãƒƒã‚¯
 	case WM_RBUTTONDOWN:
 	{
 
 		return 0;
 	}
-	// ƒL[
+	// ã‚­ãƒ¼
 	case WM_KEYDOWN:
 	case WM_SYSKEYDOWN:
 	{
@@ -141,7 +141,7 @@ static LRESULT CALLBACK WindowProcedure(HWND _hwnd, UINT _msg, WPARAM _wparam, L
 			return 0;
 		}
 
-		// ƒtƒH[ƒJƒX‰ğœ
+		// ãƒ•ã‚©ãƒ¼ã‚«ã‚¹è§£é™¤
 		if (_wparam == VK_ESCAPE) {
 
 			if (inputSystem.GetMouseMode() != input::MouseMode::Disabled)
@@ -154,7 +154,7 @@ static LRESULT CALLBACK WindowProcedure(HWND _hwnd, UINT _msg, WPARAM _wparam, L
 
 		return 0;
 	}
-	// ƒEƒBƒ“ƒhƒE‚ª•Â‚¶‚ç‚ê‚½
+	// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãŒé–‰ã˜ã‚‰ã‚ŒãŸ
 	case WM_CLOSE:
 	{
 		PostQuitMessage(0);
@@ -187,7 +187,7 @@ dx3d::Window::Window(const WindowDesc& _desc) : Base(_desc.base), size_(_desc.si
 	static const auto windowClassId = std::invoke(registerWindowClassFunction);
 
 	if (!windowClassId) {
-		DX3DLogThrowError("RegisterClassEx ‚ğ ¸”s‚µ‚Ü‚µ‚½");
+		DX3DLogThrowError("RegisterClassEx ã‚’ å¤±æ•—ã—ã¾ã—ãŸ");
 	}
 
 	DWORD style = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU;
@@ -209,7 +209,7 @@ dx3d::Window::Window(const WindowDesc& _desc) : Base(_desc.base), size_(_desc.si
 	);
 
 	if (!handle_) {
-		DX3DLogThrowError("CreateWindowEx ‚ğ ¸”s‚µ‚Ü‚µ‚½")
+		DX3DLogThrowError("CreateWindowEx ã‚’ å¤±æ•—ã—ã¾ã—ãŸ")
 	}
 
 	::ShowWindow(static_cast<HWND>(handle_), SW_SHOW);

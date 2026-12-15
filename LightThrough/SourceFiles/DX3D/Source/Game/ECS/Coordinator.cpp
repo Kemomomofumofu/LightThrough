@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file ecs/Coordinator.cpp
- * @brief ECS‚ğˆêŒ³ŠÇ—‚·‚éƒNƒ‰ƒX
+ * @brief ECSã‚’ä¸€å…ƒç®¡ç†ã™ã‚‹ã‚¯ãƒ©ã‚¹
  * @author Arima Keita
  * @date 2025-08-15
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/ECS/Coordinator.h>
 #include <Game/ECS/Entity.h>
 #include <Game/ECS/EntityManager.h>
@@ -16,7 +16,7 @@
 
 namespace ecs {
 	/**
-	 * @brief ‰Šú‰»
+	 * @brief åˆæœŸåŒ–
 	 */
 	void Coordinator::Init()
 	{
@@ -26,25 +26,25 @@ namespace ecs {
 	}
 
 	/**
-	 * @brief Entity‚ğ¶¬
-	 * @return ¶¬‚³‚ê‚½Entity
+	 * @brief Entityã‚’ç”Ÿæˆ
+	 * @return ç”Ÿæˆã•ã‚ŒãŸEntity
 	 */
 	Entity Coordinator::CreateEntity() {
 		return entity_manager_->Create();
 	}
 
 	/**
-	 * @brief Entity‚Ì”jŠü
-	 * @param _e ‘ÎÛ‚ÌEntity
+	 * @brief Entityã®ç ´æ£„
+	 * @param _e å¯¾è±¡ã®Entity
 	 */
 	void Coordinator::DestroyEntity(Entity _e)
 	{
 		if (!_e.IsInitialized() || !entity_manager_ || !entity_manager_->IsValid(_e)) {
-			GameLogError("[ECS:Coordinator] Entity‚ª–¢‰Šú‰» or ‚·‚Å‚É–³Œø. Skip.");
+			GameLogError("[ECS:Coordinator] EntityãŒæœªåˆæœŸåŒ– or ã™ã§ã«ç„¡åŠ¹. Skip.");
 			return;
 		}
-		// Entity‚ª”jŠü‚³‚ê‚½‚±‚Æ‚ğComponentManager‚ÆSystemManager‚É’Ê’m
-		// [ToDo] ƒƒ\ƒbƒh–¼‚ªˆ«‚¢
+		// EntityãŒç ´æ£„ã•ã‚ŒãŸã“ã¨ã‚’ComponentManagerã¨SystemManagerã«é€šçŸ¥
+		// [ToDo] ãƒ¡ã‚½ãƒƒãƒ‰åãŒæ‚ªã„
 
 		component_manager_->EntityDestroyed(_e);
 		system_manager_->EntityDestroyed(_e);
@@ -57,15 +57,15 @@ namespace ecs {
 	}
 
 	/**
-	 * @brief “o˜^‚³‚ê‚Ä‚¢‚é‘S‚Ä‚ÌEntity‚ğæ“¾
-	 * @return “o˜^‚³‚ê‚Ä‚¢‚é‘S‚Ä‚ÌEntity‚ÌƒRƒ“ƒeƒi
+	 * @brief ç™»éŒ²ã•ã‚Œã¦ã„ã‚‹å…¨ã¦ã®Entityã‚’å–å¾—
+	 * @return ç™»éŒ²ã•ã‚Œã¦ã„ã‚‹å…¨ã¦ã®Entityã®ã‚³ãƒ³ãƒ†ãƒŠ
 	 */
 	std::vector<Entity> Coordinator::GetAllEntities()
 	{
 		return entity_manager_->GetAllEntities();
 	}
 
-	//! @brief Component‚Ì’Ç‰ÁƒŠƒNƒGƒXƒg
+	//! @brief Componentã®è¿½åŠ ãƒªã‚¯ã‚¨ã‚¹ãƒˆ
 	void Coordinator::RequestAddComponentRaw(Entity _e, ComponentType _type, std::function<void()> _apply)
 	{
 		pending_adds_.push_back(
@@ -77,7 +77,7 @@ namespace ecs {
 	}
 
 	/**
-	 * @brief Entity‚Ì”jŠüƒŠƒNƒGƒXƒg
+	 * @brief Entityã®ç ´æ£„ãƒªã‚¯ã‚¨ã‚¹ãƒˆ
 	 * @param _e
 	 */
 	void Coordinator::RequestDestroyEntity(Entity _e)
@@ -85,24 +85,24 @@ namespace ecs {
 		pending_destroys_.push_back(_e);
 	}
 
-	//! @brief Entity‚ª—LŒø‚©‚Ç‚¤‚©‚ğŠm”F
+	//! @brief EntityãŒæœ‰åŠ¹ã‹ã©ã†ã‹ã‚’ç¢ºèª
 	bool Coordinator::IsValidEntity(Entity _e)
 	{
 		return entity_manager_->IsValid(_e);
 	}
 
 	/**
-	 * @brief Entity‚ÉComponent‚ğ’Ç‰Á
-	 * @param _e ’Ç‰Áæ‚ÌEntity
-	 * @param _type ’Ç‰Á‚·‚éComponent‚Ìí—Ş
-	 * @param _data ’Ç‰Á‚·‚éComponent‚Ìƒf[ƒ^‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	 * @brief Entityã«Componentã‚’è¿½åŠ 
+	 * @param _e è¿½åŠ å…ˆã®Entity
+	 * @param _type è¿½åŠ ã™ã‚‹Componentã®ç¨®é¡
+	 * @param _data è¿½åŠ ã™ã‚‹Componentã®ãƒ‡ãƒ¼ã‚¿ã¸ã®ãƒã‚¤ãƒ³ã‚¿
 	 */
 	void Coordinator::AddComponentRaw(Entity _e, ComponentType _type, const void* _data)
 	{
-		// ’Ç‰Á
+		// è¿½åŠ 
 		component_manager_->AddComponent(_e, _type, _data);
 
-		// Signature‚ÌXV
+		// Signatureã®æ›´æ–°
 		auto sig = entity_manager_->GetSignature(_e);
 		sig.set(_type, true);
 		entity_manager_->SetSignature(_e, sig);
@@ -110,16 +110,16 @@ namespace ecs {
 	}
 
 	/**
-	 * @brief Entity‚©‚çComponent‚ğíœ
-	 * @param _e íœæ‚ÌEntity
-	 * @param _type íœ‚·‚éComponent‚Ìí—Ş
+	 * @brief Entityã‹ã‚‰Componentã‚’å‰Šé™¤
+	 * @param _e å‰Šé™¤å…ˆã®Entity
+	 * @param _type å‰Šé™¤ã™ã‚‹Componentã®ç¨®é¡
 	 */
 	void Coordinator::RemoveComponent(Entity _e, ComponentType _type)
 	{
-		// íœ
+		// å‰Šé™¤
 		component_manager_->RemoveComponent(_e, _type);
 
-		// Signature‚ÌXV
+		// Signatureã®æ›´æ–°
 		auto sig = entity_manager_->GetSignature(_e);
 		sig.set(_type, false);
 		entity_manager_->SetSignature(_e, sig);
@@ -137,7 +137,7 @@ namespace ecs {
 	}
 
 	/**
-	* @brief ‚·‚×‚Ä‚ÌSystem‚ğ‰Šú‰»
+	* @brief ã™ã¹ã¦ã®Systemã‚’åˆæœŸåŒ–
 	*/
 	void Coordinator::InitAllSystems()
 	{
@@ -147,8 +147,8 @@ namespace ecs {
 	}
 
 	/**
-	* @brief ‚·‚×‚Ä‚ÌSystem‚ğXV
-	* @param _dt ƒfƒ‹ƒ^ƒ^ƒCƒ€
+	* @brief ã™ã¹ã¦ã®Systemã‚’æ›´æ–°
+	* @param _dt ãƒ‡ãƒ«ã‚¿ã‚¿ã‚¤ãƒ 
 	*/
 	void Coordinator::FixedUpdateAllSystems(float _fixedDt)
 	{
@@ -158,28 +158,28 @@ namespace ecs {
 	}
 
 	/**
-	 * @brief ‚·‚×‚Ä‚ÌSystem‚ğXV
-	 * @param _dt ƒfƒ‹ƒ^ƒ^ƒCƒ€
+	 * @brief ã™ã¹ã¦ã®Systemã‚’æ›´æ–°
+	 * @param _dt ãƒ‡ãƒ«ã‚¿ã‚¿ã‚¤ãƒ 
 	 */
 	void Coordinator::UpdateAllSystems(float _dt)
 	{
 		system_manager_->UpdateAllSystems(_dt);
 	}
 
-	//! @brief •Û—¯’†‚Ì•ÏX‚ğ”½‰f
+	//! @brief ä¿ç•™ä¸­ã®å¤‰æ›´ã‚’åæ˜ 
 	void Coordinator::FlushPending()
 	{
-		// Component’Ç‰ÁƒŠƒNƒGƒXƒg‚Ì”½‰f
+		// Componentè¿½åŠ ãƒªã‚¯ã‚¨ã‚¹ãƒˆã®åæ˜ 
 		for (auto& add : pending_adds_) {
 			add.apply();
 		}
 		pending_adds_.clear();
-		// ComponentíœƒŠƒNƒGƒXƒg‚Ì”½‰f
+		// Componentå‰Šé™¤ãƒªã‚¯ã‚¨ã‚¹ãƒˆã®åæ˜ 
 		for (auto& remove : pending_removes_) {
 			RemoveComponent(remove.e, remove.type);
 		}
 		pending_removes_.clear();
-		// Entity”jŠüƒŠƒNƒGƒXƒg‚Ì”½‰f
+		// Entityç ´æ£„ãƒªã‚¯ã‚¨ã‚¹ãƒˆã®åæ˜ 
 		for (auto& e : pending_destroys_) {
 			DestroyEntity(e);
 		}
@@ -187,17 +187,17 @@ namespace ecs {
 	}
 
 	/**
-	 * @brief w’è‚µ‚½Signature‚ğ‚Á‚Ä‚¢‚éEntity‚Ìˆê——‚ğæ“¾
-	 *	GetEntitiesWithComponents‚©‚çŒÄ‚Ño‚³‚ê‚éŒ`‚ª‘½‚¢‚Æv‚í‚ê‚é
-	 * @param _signature w’è‚·‚éSignature
-	 * @return Entity‚ÌVectorŒ^ƒŠƒXƒg
+	 * @brief æŒ‡å®šã—ãŸSignatureã‚’æŒã£ã¦ã„ã‚‹Entityã®ä¸€è¦§ã‚’å–å¾—
+	 *	GetEntitiesWithComponentsã‹ã‚‰å‘¼ã³å‡ºã•ã‚Œã‚‹å½¢ãŒå¤šã„ã¨æ€ã‚ã‚Œã‚‹
+	 * @param _signature æŒ‡å®šã™ã‚‹Signature
+	 * @return Entityã®Vectorå‹ãƒªã‚¹ãƒˆ
 	 */
 	std::vector<Entity> Coordinator::GetEntitiesWithSignature(Signature _signature)
 	{
 		std::vector<Entity> result;
 		for (auto& e : entity_manager_->GetAllEntities()) {
 			if ((entity_manager_->GetSignature(e) & _signature) == _signature) {
-				result.push_back(e);	// ‚Á‚Ä‚¢‚é‚È‚ç’Ç‰Á
+				result.push_back(e);	// æŒã£ã¦ã„ã‚‹ãªã‚‰è¿½åŠ 
 			}
 		}
 		return result;

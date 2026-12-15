@@ -1,6 +1,6 @@
-/**
+ï»¿/**
  * @file InputLayout.cpp
- * @brief InputLayout ©“®¶¬À‘•
+ * @brief InputLayout è‡ªå‹•ç”Ÿæˆå®Ÿè£…
  */
 
 #include <DX3D/Graphics/InputLayout.h>
@@ -12,9 +12,9 @@
 namespace dx3d {
 
 	/**
-	 * @brief DXGI_FORMAT‚ÌƒoƒCƒg”‚ğæ“¾
+	 * @brief DXGI_FORMATã®ãƒã‚¤ãƒˆæ•°ã‚’å–å¾—
 	 * @param f DXGI_FORMAT
-	 * @return ƒoƒCƒg”
+	 * @return ãƒã‚¤ãƒˆæ•°
 	 */
 	static uint32_t GetFormatSize(DXGI_FORMAT f)
 	{
@@ -38,9 +38,9 @@ namespace dx3d {
 	}
 
 	/**
-	 * @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	 * @param _desc InputLayout‚Ì’è‹`
-	 * @param _gDesc ƒOƒ‰ƒtƒBƒbƒNƒŠƒ\[ƒX‚Ì’è‹`
+	 * @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	 * @param _desc InputLayoutã®å®šç¾©
+	 * @param _gDesc ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ãƒªã‚½ãƒ¼ã‚¹ã®å®šç¾©
 	 */
 	InputLayout::InputLayout(const InputLayoutDesc& _desc, const GraphicsResourceDesc& _gDesc)
 		: GraphicsResource(_gDesc)
@@ -50,29 +50,29 @@ namespace dx3d {
 
 
 	/**
-	 * @brief InputLayout‚Ìƒrƒ‹ƒh
-	 * @param _desc InputLayout‚Ì’è‹`
+	 * @brief InputLayoutã®ãƒ“ãƒ«ãƒ‰
+	 * @param _desc InputLayoutã®å®šç¾©
 	 */
 	void InputLayout::Build(const InputLayoutDesc& _desc)
 	{
 		if (!_desc.signature) {
-			DX3DLogThrowInvalidArg("InputLayoutDesc.signature ‚ª nullptr ‚Å‚·");
+			DX3DLogThrowInvalidArg("InputLayoutDesc.signature ãŒ nullptr ã§ã™");
 		}
 
-		// ’¸“_ƒVƒF[ƒ_‚ÌƒoƒCƒiƒŠƒf[ƒ^‚ğæ“¾
+		// é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ã®ãƒã‚¤ãƒŠãƒªãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—
 		auto vsData = _desc.signature->GetShaderBinaryData();
 
-		// vsSignature‚Ìreflection‚ğ—˜—p
+		// vsSignatureã®reflectionã‚’åˆ©ç”¨
 		ID3D11ShaderReflection* refl = _desc.signature->GetReflection();
 		if (!refl) {
-			DX3DLogThrowInvalidArg("VertexShaderSignature ‚ÌƒŠƒtƒŒƒNƒVƒ‡ƒ“‚ª–³Œø‚Å‚·");
+			DX3DLogThrowInvalidArg("VertexShaderSignature ã®ãƒªãƒ•ãƒ¬ã‚¯ã‚·ãƒ§ãƒ³ãŒç„¡åŠ¹ã§ã™");
 		}
 
 		const char* instPrefix = _desc.instancePrefix;
 		size_t instPrefixLen = (instPrefix && instPrefix[0] != '\0') ? std::strlen(instPrefix) : 0;
 
 		D3D11_SHADER_DESC shaderDesc{};
-		DX3DGraphicsLogThrowOnFail(refl->GetDesc(&shaderDesc), "ShaderReflection::GetDesc ¸”s");
+		DX3DGraphicsLogThrowOnFail(refl->GetDesc(&shaderDesc), "ShaderReflection::GetDesc å¤±æ•—");
 
 		elements_.reserve(shaderDesc.InputParameters);
 
@@ -80,9 +80,9 @@ namespace dx3d {
 
 		for (UINT i = 0; i < shaderDesc.InputParameters; ++i) {
 			D3D11_SIGNATURE_PARAMETER_DESC p{};
-			DX3DGraphicsLogThrowOnFail(refl->GetInputParameterDesc(i, &p), "GetInputParameterDesc ¸”s");
+			DX3DGraphicsLogThrowOnFail(refl->GetInputParameterDesc(i, &p), "GetInputParameterDesc å¤±æ•—");
 
-			// System semantic ‚ÍƒXƒLƒbƒv (SV_*)
+			// System semantic ã¯ã‚¹ã‚­ãƒƒãƒ— (SV_*)
 			if (p.SystemValueType != D3D_NAME_UNDEFINED) {
 				continue;
 			}
@@ -94,7 +94,7 @@ namespace dx3d {
 
 			bool isInstance = false;
 			if (instPrefixLen > 0) {
-				// ƒCƒ“ƒXƒ^ƒ“ƒXƒf[ƒ^‚©‚Ç‚¤‚©‚ğƒZƒ}ƒ“ƒeƒBƒNƒX–¼‚Å”»’è
+				// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒ‡ãƒ¼ã‚¿ã‹ã©ã†ã‹ã‚’ã‚»ãƒãƒ³ãƒ†ã‚£ã‚¯ã‚¹åã§åˆ¤å®š
 				isInstance = (std::strncmp(p.SemanticName, instPrefix,instPrefixLen) == 0);
 			}
 			e.InputSlot = isInstance ? 1 : 0;
@@ -110,7 +110,7 @@ namespace dx3d {
 		instance_stride_ = slotOffset[1];
 		num_elements_ = static_cast<uint32_t>(elements_.size());
 
-		// InputLayout‚Ì¶¬
+		// InputLayoutã®ç”Ÿæˆ
 		DX3DGraphicsLogThrowOnFail(
 			device_.CreateInputLayout(
 				elements_.data(),
@@ -118,7 +118,7 @@ namespace dx3d {
 				vsData.data,
 				vsData.dataSize,
 				&layout_),
-			"CreateInputLayout ¸”s"
+			"CreateInputLayout å¤±æ•—"
 		);
 	}
 

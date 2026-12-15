@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file Debug.h
- * @brief ƒRƒ“ƒ\[ƒ‹‚ÉLog‚ğo—Í‚·‚é‚½‚ß‚ÌƒNƒ‰ƒX
+ * @brief ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã«Logã‚’å‡ºåŠ›ã™ã‚‹ãŸã‚ã®ã‚¯ãƒ©ã‚¹
  * @author Arima Keita
  * @date 2025-10-18
  */
 
- /*--------------- ƒCƒ“ƒNƒ‹[ƒh ---------------*/
+ /*--------------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------------*/
 #include <fstream>
 #include <string>
 #include <string_view>
@@ -28,29 +28,29 @@ namespace debug {
 		static void Init(bool _showConsole);
 		static void Shutdown(bool waitKey = false);
 
-		// Šù‘¶ƒVƒOƒlƒ`ƒƒ‚ğ•Û
+		// æ—¢å­˜ã‚·ã‚°ãƒãƒãƒ£ã‚’ä¿æŒ
 		template<typename... Args>
 		static void Log(LogLevel _level, const std::string& _format, Args&&... _args);
 
-		// ¶ƒƒbƒZ[ƒW‚ğ‚»‚Ì‚Ü‚Üo‚·ê‡
+		// ç”Ÿãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’ãã®ã¾ã¾å‡ºã™å ´åˆ
 		static void Log(LogLevel _level, std::string_view message);
 
-		// ƒƒOƒŒƒxƒ‹‚Ì‚µ‚«‚¢’lİ’è
+		// ãƒ­ã‚°ãƒ¬ãƒ™ãƒ«ã®ã—ãã„å€¤è¨­å®š
 		static void SetLevel(LogLevel level) noexcept { level_threshold_ = level; }
 
 	private:
-		static std::string GetTimestamp();							// ƒ^ƒCƒ€ƒXƒ^ƒ“ƒv‚ğæ“¾
-		static std::string_view LogLevelToString(LogLevel _level);	// ƒƒOƒŒƒxƒ‹‚ğ•¶š—ñ‚É•ÏŠ·
-		static void SetConsoleColor(LogLevel _level);				// ƒRƒ“ƒ\[ƒ‹‚Ì•¶šF‚ğİ’è
-		static void ResetConsoleColor();							// Šù’è‚ÌF‚É–ß‚·
-		static void Write(LogLevel level, std::string_view message);// Ào—ÍiƒXƒŒƒbƒhˆÀ‘Sj
+		static std::string GetTimestamp();							// ã‚¿ã‚¤ãƒ ã‚¹ã‚¿ãƒ³ãƒ—ã‚’å–å¾—
+		static std::string_view LogLevelToString(LogLevel _level);	// ãƒ­ã‚°ãƒ¬ãƒ™ãƒ«ã‚’æ–‡å­—åˆ—ã«å¤‰æ›
+		static void SetConsoleColor(LogLevel _level);				// ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã®æ–‡å­—è‰²ã‚’è¨­å®š
+		static void ResetConsoleColor();							// æ—¢å®šã®è‰²ã«æˆ»ã™
+		static void Write(LogLevel level, std::string_view message);// å®Ÿå‡ºåŠ›ï¼ˆã‚¹ãƒ¬ãƒƒãƒ‰å®‰å…¨ï¼‰
 
-		static std::ofstream out_file_;			// o—Íæƒtƒ@ƒCƒ‹
-		static bool console_allocated_;			// ƒRƒ“ƒ\[ƒ‹‚ğŠm•Û‚µ‚½‚©‚Ç‚¤‚©
-		static HANDLE console_handle_;			// ƒRƒ“ƒ\[ƒ‹ƒnƒ“ƒhƒ‹
-		static WORD default_console_attr_;		// ‹N“®‚ÌƒRƒ“ƒ\[ƒ‹Šù’è‘®«
-		static std::mutex mutex_;				// o—Í•ÛŒì
-		static inline std::atomic<LogLevel> level_threshold_ = LogLevel::LOG_INFO; // ‚µ‚«‚¢’l
+		static std::ofstream out_file_;			// å‡ºåŠ›å…ˆãƒ•ã‚¡ã‚¤ãƒ«
+		static bool console_allocated_;			// ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã‚’ç¢ºä¿ã—ãŸã‹ã©ã†ã‹
+		static HANDLE console_handle_;			// ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ãƒãƒ³ãƒ‰ãƒ«
+		static WORD default_console_attr_;		// èµ·å‹•æ™‚ã®ã‚³ãƒ³ã‚½ãƒ¼ãƒ«æ—¢å®šå±æ€§
+		static std::mutex mutex_;				// å‡ºåŠ›ä¿è­·
+		static inline std::atomic<LogLevel> level_threshold_ = LogLevel::LOG_INFO; // ã—ãã„å€¤
 	};
 
 	template<typename... Args>

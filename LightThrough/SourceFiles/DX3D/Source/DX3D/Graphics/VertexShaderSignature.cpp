@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file VertexShaderSignature.h
  * @brief 
  * @author Arima Keita
  * @date 2025-08-05
  */
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <d3dcompiler.h>
 #include <ranges>
 #include <DX3D/Graphics/VertexShaderSignature.h>
@@ -13,37 +13,37 @@
 #include <DX3D/Graphics/GraphicsUtils.h>
 
 /**
- * @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
- * @param _desc ’¸“_ƒVƒF[ƒ_ƒVƒOƒlƒ`ƒƒ‚Ì’è‹`
- * @param _gDesc ƒŠƒ\[ƒX‚Ì’è‹`
+ * @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+ * @param _desc é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ã‚·ã‚°ãƒãƒãƒ£ã®å®šç¾©
+ * @param _gDesc ãƒªã‚½ãƒ¼ã‚¹ã®å®šç¾©
  */
 dx3d::VertexShaderSignature::VertexShaderSignature(const VertexShaderSignatureDesc& _desc, const GraphicsResourceDesc& _gDesc)
 	: GraphicsResource(_gDesc)
 	, vs_binary_(_desc.vsBinary)
 {
 	if (!vs_binary_) {
-		DX3DLogThrowInvalidArg("[VertexShaderSignature] ƒVƒF[ƒ_ƒoƒCƒiƒŠ‚ª‘¶İ‚µ‚Ü‚¹‚ñ");
+		DX3DLogThrowInvalidArg("[VertexShaderSignature] ã‚·ã‚§ãƒ¼ãƒ€ãƒã‚¤ãƒŠãƒªãŒå­˜åœ¨ã—ã¾ã›ã‚“");
 	}
 	if (vs_binary_->GetType() != ShaderBinary::Type::Vertex) {
-		DX3DLogThrowInvalidArg("[VertexShaderSignature] vsBinary‚Ìƒ^ƒCƒv‚ªVertexShader‚Å‚Í‚ ‚è‚Ü‚¹‚ñ");
+		DX3DLogThrowInvalidArg("[VertexShaderSignature] vsBinaryã®ã‚¿ã‚¤ãƒ—ãŒVertexShaderã§ã¯ã‚ã‚Šã¾ã›ã‚“");
 	}
 
 	auto vsData = vs_binary_->GetData();
 
-	// ƒŠƒtƒŒƒNƒVƒ‡ƒ“‚Ì¶¬
+	// ãƒªãƒ•ãƒ¬ã‚¯ã‚·ãƒ§ãƒ³ã®ç”Ÿæˆ
 	DX3DGraphicsLogThrowOnFail(
 		D3DReflect(
 			vsData.data,
 			vsData.dataSize,
 			IID_PPV_ARGS(&shader_reflection_)
 		),
-		"[VertexShaderSignature] D3DReflect‚ğ¸”s"
+		"[VertexShaderSignature] D3DReflectã‚’å¤±æ•—"
 	);
 }
 
 /**
- * @brief ƒVƒF[ƒ_ƒoƒCƒiƒŠ‚ğæ“¾‚·‚é
- * @return ƒVƒF[ƒ_ƒoƒCƒiƒŠ
+ * @brief ã‚·ã‚§ãƒ¼ãƒ€ãƒã‚¤ãƒŠãƒªã‚’å–å¾—ã™ã‚‹
+ * @return ã‚·ã‚§ãƒ¼ãƒ€ãƒã‚¤ãƒŠãƒª
  */
 dx3d::BinaryData dx3d::VertexShaderSignature::GetShaderBinaryData() const noexcept
 {
@@ -51,8 +51,8 @@ dx3d::BinaryData dx3d::VertexShaderSignature::GetShaderBinaryData() const noexce
 }
 
 /**
- * @brief ƒŠƒtƒŒƒNƒVƒ‡ƒ“‚ğæ“¾‚·‚é
- * @return ƒŠƒtƒŒƒNƒVƒ‡ƒ“‚Ìƒ|ƒCƒ“ƒ^
+ * @brief ãƒªãƒ•ãƒ¬ã‚¯ã‚·ãƒ§ãƒ³ã‚’å–å¾—ã™ã‚‹
+ * @return ãƒªãƒ•ãƒ¬ã‚¯ã‚·ãƒ§ãƒ³ã®ãƒã‚¤ãƒ³ã‚¿
  */
 ID3D11ShaderReflection* dx3d::VertexShaderSignature::GetReflection() const noexcept
 {

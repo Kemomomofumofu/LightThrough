@@ -1,25 +1,25 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file TitleSceneState.h
- * @brief ƒ^ƒCƒgƒ‹ƒV[ƒ“‚Ìó‘ÔŠÇ—ƒRƒ“ƒ|[ƒlƒ“ƒg
+ * @brief ã‚¿ã‚¤ãƒˆãƒ«ã‚·ãƒ¼ãƒ³ã®çŠ¶æ…‹ç®¡ç†ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/Serialization/ComponentReflection.h>
 
 namespace ecs {
 	/**
-	 * @brief ƒ^ƒCƒgƒ‹ƒƒjƒ…[‚Ìó‘Ô‚ğ•Û‚·‚éƒRƒ“ƒ|[ƒlƒ“ƒg
-	 * @details ƒV[ƒ““à‚É1‚Â‚¾‚¯‘¶İ‚·‚éManagerEntity‚É•t—^‚·‚éB
+	 * @brief ã‚¿ã‚¤ãƒˆãƒ«ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã®çŠ¶æ…‹ã‚’ä¿æŒã™ã‚‹ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
+	 * @details ã‚·ãƒ¼ãƒ³å†…ã«1ã¤ã ã‘å­˜åœ¨ã™ã‚‹ManagerEntityã«ä»˜ä¸ã™ã‚‹ã€‚
 	 */
 	struct TitleSceneState {
-		int selectedIndex = 0;	// Œ»İ‘I‘ğ’†‚ÌƒCƒ“ƒfƒbƒNƒX
-		int itemCount = 0;		// ƒ{ƒ^ƒ“‚Ì‘”iSystem‚ª©“®Œvãj
-		bool confirmed = false;	// Œˆ’è‚ª‰Ÿ‚³‚ê‚½‚©
+		int selectedIndex = 0;	// ç¾åœ¨é¸æŠä¸­ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+		int itemCount = 0;		// ãƒœã‚¿ãƒ³ã®ç·æ•°ï¼ˆSystemãŒè‡ªå‹•è¨ˆä¸Šï¼‰
+		bool confirmed = false;	// æ±ºå®šãŒæŠ¼ã•ã‚ŒãŸã‹
 	};
 }
 
-// selectedIndex, itemCount: •\¦‚Ì‚İiƒ‰ƒ“ƒ^ƒCƒ€ŠÇ—’lj
+// selectedIndex, itemCount: è¡¨ç¤ºã®ã¿ï¼ˆãƒ©ãƒ³ã‚¿ã‚¤ãƒ ç®¡ç†å€¤ï¼‰
 ECS_REFLECT_BEGIN(ecs::TitleSceneState)
 ECS_REFLECT_FIELD_INSPECT_ONLY(selectedIndex),
 ECS_REFLECT_FIELD_INSPECT_ONLY(itemCount)

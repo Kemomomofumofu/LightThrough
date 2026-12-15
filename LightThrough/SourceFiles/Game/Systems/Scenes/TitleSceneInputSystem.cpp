@@ -1,9 +1,9 @@
-/**
+ï»¿/**
  * @file TitleSceneInputSystem.cpp
- * @brief ƒ^ƒCƒgƒ‹ƒV[ƒ“‚Ì“ü—Íˆ—ƒVƒXƒeƒ€
+ * @brief ã‚¿ã‚¤ãƒˆãƒ«ã‚·ãƒ¼ãƒ³ã®å…¥åŠ›å‡¦ç†ã‚·ã‚¹ãƒ†ãƒ 
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/Systems/Scenes/TitleSceneInputSystem.h>
 #include <Game/ECS/Coordinator.h>
 #include <Game/Scene/SceneManager.h>
@@ -30,7 +30,7 @@ namespace ecs {
 
 	void TitleSceneInputSystem::Update(float _dt)
 	{
-		// ƒ^ƒCƒgƒ‹ƒV[ƒ“‚Å‚È‚¯‚ê‚ÎƒXƒLƒbƒv
+		// ã‚¿ã‚¤ãƒˆãƒ«ã‚·ãƒ¼ãƒ³ã§ãªã‘ã‚Œã°ã‚¹ã‚­ãƒƒãƒ—
 		if (scene_manager_.GetActiveScene() != "TitleScene") { return; }
 
 		auto& input = input::InputSystem::Get();
@@ -39,10 +39,10 @@ namespace ecs {
 			auto* state = ecs_.GetComponent<TitleSceneState>(e);
 			if (!state) { continue; }
 
-			// ƒ{ƒ^ƒ“‘”‚ğ–ˆƒtƒŒ[ƒ€Œvã‚·‚éi“®“I‚ÉItem‚ª‘Œ¸‚µ‚Ä‚à‘Î‰j
+			// ãƒœã‚¿ãƒ³ç·æ•°ã‚’æ¯ãƒ•ãƒ¬ãƒ¼ãƒ è¨ˆä¸Šã™ã‚‹ï¼ˆå‹•çš„ã«ItemãŒå¢—æ¸›ã—ã¦ã‚‚å¯¾å¿œï¼‰
 			int count = 0;
-			// ‘STitleSceneItem‚ğ‘–¸‚µ‚ÄitemCount‚ğXV
-			// SetSystemSignature‚ÍState‚É•R‚Ã‚¢‚Ä‚¢‚é‚Ì‚ÅItem‚ÌEntity‚Í•Ê“r‘–¸
+			// å…¨TitleSceneItemã‚’èµ°æŸ»ã—ã¦itemCountã‚’æ›´æ–°
+			// SetSystemSignatureã¯Stateã«ç´ã¥ã„ã¦ã„ã‚‹ã®ã§Itemã®Entityã¯åˆ¥é€”èµ°æŸ»
 			ecs_.ForEachComponent<TitleSceneItem>(
 				[&count](Entity, const TitleSceneItem&) {
 					++count;
@@ -52,7 +52,7 @@ namespace ecs {
 
 			if (state->itemCount <= 0) { continue; }
 
-			// ã‰ºƒL[‚Å‘I‘ğ•ÏX
+			// ä¸Šä¸‹ã‚­ãƒ¼ã§é¸æŠå¤‰æ›´
 			if (input.IsKeyTrigger(VK_UP) || input.IsKeyTrigger('W')) {
 				state->selectedIndex = (state->selectedIndex - 1 + state->itemCount) % state->itemCount;
 				state->confirmed = false;
@@ -62,11 +62,11 @@ namespace ecs {
 				state->confirmed = false;
 			}
 
-			// Œˆ’èƒL[
+			// æ±ºå®šã‚­ãƒ¼
 			if (input.IsKeyTrigger(VK_RETURN) || input.IsKeyTrigger(VK_SPACE)) {
 				state->confirmed = true;
 
-				// ‘I‘ğ’†‚ÌItem‚ğ’T‚µ‚ÄƒAƒNƒVƒ‡ƒ“‚ğÀs
+				// é¸æŠä¸­ã®Itemã‚’æ¢ã—ã¦ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã‚’å®Ÿè¡Œ
 				ecs_.ForEachComponent<TitleSceneItem>(
 					[this, &state](Entity, const TitleSceneItem& _item) {
 						if (_item.index == state->selectedIndex) {
@@ -83,15 +83,15 @@ namespace ecs {
 		const auto action = static_cast<TitleAction>(_action);
 		switch (action) {
 		case TitleAction::StartGame:
-			DebugLogInfo("[TitleScene] StartGame ƒAƒNƒVƒ‡ƒ“Às");
+			DebugLogInfo("[TitleScene] StartGame ã‚¢ã‚¯ã‚·ãƒ§ãƒ³å®Ÿè¡Œ");
 			scene_manager_.ChangeScene("Stage_1");
 			break;
 		case TitleAction::ExitGame:
-			DebugLogInfo("[TitleScene] ExitGame ƒAƒNƒVƒ‡ƒ“Às");
+			DebugLogInfo("[TitleScene] ExitGame ã‚¢ã‚¯ã‚·ãƒ§ãƒ³å®Ÿè¡Œ");
 			PostQuitMessage(0);
 			break;
 		default:
-			DebugLogWarning("[TitleScene] •s–¾‚ÈƒAƒNƒVƒ‡ƒ“: {}", _action);
+			DebugLogWarning("[TitleScene] ä¸æ˜ãªã‚¢ã‚¯ã‚·ãƒ§ãƒ³: {}", _action);
 			break;
 		}
 	}

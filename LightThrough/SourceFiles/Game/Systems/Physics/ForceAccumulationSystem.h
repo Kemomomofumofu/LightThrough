@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file ForceAccumulationSystem.h
- * @brief AddForce‚âAddTorque‚ğ”½‰f‚·‚éƒVƒXƒeƒ€
+ * @brief AddForceã‚„AddTorqueã‚’åæ˜ ã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ 
  */
 
 
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/ECS/ISystem.h>
 
 namespace ecs {

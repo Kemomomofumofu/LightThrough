@@ -1,10 +1,10 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file PrefabFactory.h
- * @brief ƒIƒuƒWƒFƒNƒg‚ğ¶¬‚·‚é’S“–
+ * @brief ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ç”Ÿæˆã™ã‚‹æ‹…å½“
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/ECS/ISystem.h>
 
 #include <Game/ECS/Coordinator.h>

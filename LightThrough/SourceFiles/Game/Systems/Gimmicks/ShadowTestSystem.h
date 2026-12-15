@@ -1,16 +1,16 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file ShadowTestSystem.h
- * @brief •`‰æƒVƒXƒeƒ€
+ * @brief æç”»ã‚·ã‚¹ãƒ†ãƒ 
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <unordered_map>
 #include <wrl/client.h>
 
 #include <Game/ECS/ISystem.h>
 
-// ---------- ‘O•ûéŒ¾ ---------- //
+// ---------- å‰æ–¹å®£è¨€ ---------- //
 namespace dx3d {
 	class GraphicsEngine;
 }
@@ -18,11 +18,11 @@ namespace dx3d {
 namespace ecs {
 	class LightDepthRenderSystem;
 	class DebugRenderSystem;
-	//! @brief ‰e”»’èŒ‹‰Ê
+	//! @brief å½±åˆ¤å®šçµæœ
 	struct ShadowTestResult {
-		bool aInShadow = false; // Entity A‚ª‰e‚Ì’†‚É‚¢‚é‚©
-		bool bInShadow = false; // Entity B‚ª‰e‚Ì’†‚É‚¢‚é‚©
-		bool allContactPointsInShadow = false;  // ‚·‚×‚Ä‚ÌÚG“_‚ª‰e‚Ì’†‚©
+		bool aInShadow = false; // Entity AãŒå½±ã®ä¸­ã«ã„ã‚‹ã‹
+		bool bInShadow = false; // Entity BãŒå½±ã®ä¸­ã«ã„ã‚‹ã‹
+		bool allContactPointsInShadow = false;  // ã™ã¹ã¦ã®æ¥è§¦ç‚¹ãŒå½±ã®ä¸­ã‹
 	};
 
 
@@ -30,44 +30,44 @@ namespace ecs {
 	public:
 
 		explicit ShadowTestSystem(const SystemDesc& _desc);
-		//! @brief ‰Šú‰»
+		//! @brief åˆæœŸåŒ–
 		void Init() override;
-		//! @brief XV
+		//! @brief æ›´æ–°
 		void Update(float _dt) override;
 
 		/**
-		 * @brief ‰e”»’è‚ÌŒ‹‰Ê‚ğæ“¾
-		 * @param[in] _a: ƒGƒ“ƒeƒBƒeƒBA
-		 * @param[in] _b: ƒGƒ“ƒeƒBƒeƒBB
-		 * @param[out] _outResult: ‰e”»’èŒ‹‰Ê‚Ìo—Íæ
+		 * @brief å½±åˆ¤å®šã®çµæœã‚’å–å¾—
+		 * @param[in] _a: ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£A
+		 * @param[in] _b: ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£B
+		 * @param[out] _outResult: å½±åˆ¤å®šçµæœã®å‡ºåŠ›å…ˆ
 		 * @return true: , false:
 		 */
 		bool GetShadowTestResult(Entity _a, Entity _b, ShadowTestResult& _outResult) const;
 
 		/**
-		 * @brief Õ“ËƒyƒA‚Ì“o˜^
-		 * @param _a: ƒGƒ“ƒeƒBƒeƒBA
-		 * @param _b: ƒGƒ“ƒeƒBƒeƒBB
-		 * @param _contactPoint: Õ“Ë“_
+		 * @brief è¡çªãƒšã‚¢ã®ç™»éŒ²
+		 * @param _a: ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£A
+		 * @param _b: ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£B
+		 * @param _contactPoint: è¡çªç‚¹
 		 */
 		void RegisterCollisionPair(Entity _a, Entity _b, const DirectX::XMFLOAT3& _contantPoint);
 
-		//! @brief •Û—¯’†‚ÌƒeƒXƒg‚ğƒNƒŠƒA
+		//! @brief ä¿ç•™ä¸­ã®ãƒ†ã‚¹ãƒˆã‚’ã‚¯ãƒªã‚¢
 		void ClearPendingTests() { pending_tests_.clear(); }
 
-		//! @brief —¼•û‚Æ‚à‰e‚Ì’†‚É‚¢‚é‚©
+		//! @brief ä¸¡æ–¹ã¨ã‚‚å½±ã®ä¸­ã«ã„ã‚‹ã‹
 		bool AreBothInShadow(Entity _a, Entity _b) const;
 
-		//! @brief ‰e”»’è‚ÌÀs
+		//! @brief å½±åˆ¤å®šã®å®Ÿè¡Œ
 		void ExecuteShadowTests();
 	private:
-		//! @brief ƒRƒ“ƒsƒ…[ƒg—pƒŠƒ\[ƒX‚Ìì¬
+		//! @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆç”¨ãƒªã‚½ãƒ¼ã‚¹ã®ä½œæˆ
 		void CreateComputeResources();
-		//! @brief ƒeƒXƒg—p‚Ìƒ|ƒCƒ“ƒgûW
+		//! @brief ãƒ†ã‚¹ãƒˆç”¨ã®ãƒã‚¤ãƒ³ãƒˆåé›†
 		void CollectTestPoints(Entity _entity, std::vector<DirectX::XMFLOAT3>& _outPoints);
 
 	private:
-		//! @brief CS—p’è”ƒoƒbƒtƒ@
+		//! @brief CSç”¨å®šæ•°ãƒãƒƒãƒ•ã‚¡
 		struct alignas(16) CSParams {
 			DirectX::XMFLOAT4X4 lightViewProj;
 
@@ -87,8 +87,8 @@ namespace ecs {
 			float lightRange;
 			float _pad2;
 		};
-		// ‡Œv 144 bytes
-		//! @brief Õ“ËƒyƒAƒL[
+		// åˆè¨ˆ 144 bytes
+		//! @brief è¡çªãƒšã‚¢ã‚­ãƒ¼
 		struct PairKey {
 			Entity a;
 			Entity b;
@@ -104,25 +104,25 @@ namespace ecs {
 			}
 		};
 
-		//! @brief Õ“Ëî•ñ
+		//! @brief è¡çªæƒ…å ±
 		struct PendingTest {
 			Entity a;
 			Entity b;
-			size_t contactPointStartIndex = 0;  // ÚG“_‚ÌŠJnƒCƒ“ƒfƒbƒNƒX
-			size_t contactPointCount = 0;        // ÚG“_‚Ì”
+			size_t contactPointStartIndex = 0;  // æ¥è§¦ç‚¹ã®é–‹å§‹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+			size_t contactPointCount = 0;        // æ¥è§¦ç‚¹ã®æ•°
 		};
 
 	private:
 		std::weak_ptr<LightDepthRenderSystem> light_depth_system_{};
 		std::weak_ptr<DebugRenderSystem> debug_render_system_{};
 
-		// ƒRƒ“ƒsƒ…[ƒgƒVƒF[ƒ_[ŠÖ˜A
-		dx3d::ConstantBufferPtr cb_params_{};			// CS—p’è”ƒoƒbƒtƒ@
-		dx3d::StructuredBufferPtr point_buffer_{};		// ƒeƒXƒgƒ|ƒCƒ“ƒgƒoƒbƒtƒ@
-		dx3d::RWStructuredBufferPtr result_buffer_{};	// Œ‹‰Êƒoƒbƒtƒ@
-		dx3d::StagingBufferPtr staging_buffer_{};		// “Ç‚İ–ß‚µ—pƒXƒe[ƒWƒ“ƒOƒoƒbƒtƒ@
+		// ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ãƒ¼é–¢é€£
+		dx3d::ConstantBufferPtr cb_params_{};			// CSç”¨å®šæ•°ãƒãƒƒãƒ•ã‚¡
+		dx3d::StructuredBufferPtr point_buffer_{};		// ãƒ†ã‚¹ãƒˆãƒã‚¤ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡
+		dx3d::RWStructuredBufferPtr result_buffer_{};	// çµæœãƒãƒƒãƒ•ã‚¡
+		dx3d::StagingBufferPtr staging_buffer_{};		// èª­ã¿æˆ»ã—ç”¨ã‚¹ãƒ†ãƒ¼ã‚¸ãƒ³ã‚°ãƒãƒƒãƒ•ã‚¡
 
-		// ˆ—‘ÎÛ
+		// å‡¦ç†å¯¾è±¡
 		std::vector<PendingTest> pending_tests_{};
 		std::unordered_map<PairKey, ShadowTestResult, PairKeyHash> shadow_results_{};
 		std::vector<DirectX::XMFLOAT3> pending_contact_points_;
@@ -132,18 +132,18 @@ namespace ecs {
 		static constexpr uint32_t CS_THREAD_GROUP_SIZE = 64;
 
 
-		// ƒfƒoƒbƒOŠÖ˜A
-		// ƒfƒoƒbƒO—pƒeƒXƒgƒ|ƒCƒ“ƒgî•ñ
+		// ãƒ‡ãƒãƒƒã‚°é–¢é€£
+		// ãƒ‡ãƒãƒƒã‚°ç”¨ãƒ†ã‚¹ãƒˆãƒã‚¤ãƒ³ãƒˆæƒ…å ±
 		struct DebugTestPoint {
 			DirectX::XMFLOAT3 position;
 			bool isInShadow;
 		};
 
-		// ƒfƒoƒbƒO—pƒeƒXƒgƒ|ƒCƒ“ƒgƒŠƒXƒg
+		// ãƒ‡ãƒãƒƒã‚°ç”¨ãƒ†ã‚¹ãƒˆãƒã‚¤ãƒ³ãƒˆãƒªã‚¹ãƒˆ
 		std::vector<DebugTestPoint> debug_test_points_;
-		bool show_debug_points_ = false;  // ƒfƒoƒbƒO•\¦‚ÌON/OFF
+		bool show_debug_points_ = false;  // ãƒ‡ãƒãƒƒã‚°è¡¨ç¤ºã®ON/OFF
 
-		// ƒfƒoƒbƒOî•ñ‚ÌXV
+		// ãƒ‡ãƒãƒƒã‚°æƒ…å ±ã®æ›´æ–°
 		void UpdateDebugVisualization(const std::vector<DirectX::XMFLOAT3>& _testPoints,
 			const std::vector<bool>& _isLitByAnyLight);
 

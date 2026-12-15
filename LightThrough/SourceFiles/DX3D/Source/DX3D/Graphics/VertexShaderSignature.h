@@ -1,20 +1,20 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file VertexShaderSignature.h
- * @brief ’¸“_ƒVƒF[ƒ_ƒVƒOƒlƒ`ƒƒƒNƒ‰ƒX
+ * @brief é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ã‚·ã‚°ãƒãƒãƒ£ã‚¯ãƒ©ã‚¹
  * @author Arima Keita
  * @date 2025-08-05
  */
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <DX3D/Graphics/GraphicsResource.h>
 #include <d3dcompiler.h>
 
 namespace dx3d {
 	/**
-	 * @brief ’¸“_ƒVƒF[ƒ_ƒVƒOƒlƒ`ƒƒƒNƒ‰ƒX
+	 * @brief é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ã‚·ã‚°ãƒãƒãƒ£ã‚¯ãƒ©ã‚¹
 	 *
-	 * ’¸“_ƒf[ƒ^‚ÌInputLayout‚ğ¶¬‚·‚é‚½‚ß‚É•K—v‚Èî•ñ‚ğ‚ÂƒNƒ‰ƒX
+	 * é ‚ç‚¹ãƒ‡ãƒ¼ã‚¿ã®InputLayoutã‚’ç”Ÿæˆã™ã‚‹ãŸã‚ã«å¿…è¦ãªæƒ…å ±ã‚’æŒã¤ã‚¯ãƒ©ã‚¹
 	 */
 	
 	class VertexShaderSignature final : public GraphicsResource {
@@ -24,7 +24,7 @@ namespace dx3d {
 		ID3D11ShaderReflection* GetReflection() const noexcept;
 
 	private:
-		ShaderBinaryPtr vs_binary_{};	// ƒoƒCƒiƒŠƒf[ƒ^
-		Microsoft::WRL::ComPtr<ID3D11ShaderReflection> shader_reflection_{};	// ƒŠƒtƒŒƒNƒVƒ‡ƒ“
+		ShaderBinaryPtr vs_binary_{};	// ãƒã‚¤ãƒŠãƒªãƒ‡ãƒ¼ã‚¿
+		Microsoft::WRL::ComPtr<ID3D11ShaderReflection> shader_reflection_{};	// ãƒªãƒ•ãƒ¬ã‚¯ã‚·ãƒ§ãƒ³
 	};
 }

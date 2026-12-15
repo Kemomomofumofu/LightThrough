@@ -1,10 +1,10 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file TextureLoader.h
- * @brief ƒeƒNƒXƒ`ƒƒ‚ğ“Ç‚İ‚Şƒ[ƒ_[ƒNƒ‰ƒX
+ * @brief ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’èª­ã¿è¾¼ã‚€ãƒ­ãƒ¼ãƒ€ãƒ¼ã‚¯ãƒ©ã‚¹
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <string>
 #include <filesystem>
 #include <memory>
@@ -15,7 +15,7 @@ namespace dx3d {
 		class Texture;
 
 		/**
-		 * @brief ƒeƒNƒXƒ`ƒƒ[ƒ[ƒ_[ƒNƒ‰ƒX
+		 * @brief ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ãƒ­ãƒ¼ãƒ€ãƒ¼ã‚¯ãƒ©ã‚¹
 		 */
 		class TextureLoader
 		{
@@ -24,10 +24,10 @@ namespace dx3d {
 				: device_(_device) {}
 
 			/*
-			 * @brief ƒtƒ@ƒCƒ‹‚©‚çƒeƒNƒXƒ`ƒƒ[‚ğ“Ç‚İ‚Ş
-			 * @param _path ƒtƒ@ƒCƒ‹ƒpƒX
-			 * @param _srgb sRGB‚Æ‚µ‚Ä“Ç‚İ‚Ş‚©‚Ç‚¤‚©
-			 * @return “Ç‚İ‚Ü‚ê‚½ƒeƒNƒXƒ`ƒƒA¸”s‚µ‚½ê‡‚Ístd::nullopt
+			 * @brief ãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ã‚’èª­ã¿è¾¼ã‚€
+			 * @param _path ãƒ•ã‚¡ã‚¤ãƒ«ãƒ‘ã‚¹
+			 * @param _srgb sRGBã¨ã—ã¦èª­ã¿è¾¼ã‚€ã‹ã©ã†ã‹
+			 * @return èª­ã¿è¾¼ã¾ã‚ŒãŸãƒ†ã‚¯ã‚¹ãƒãƒ£ã€å¤±æ•—ã—ãŸå ´åˆã¯std::nullopt
 			 */
 			std::shared_ptr<Texture> Load(const std::filesystem::path&_path, bool _srgb) const;
 

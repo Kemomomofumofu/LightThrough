@@ -1,9 +1,9 @@
-/**
+ï»¿/**
  * @file ShadowTestSystem.cpp
- * @brief ‰e‚È‚Ì‚©”»’è‚·‚éƒVƒXƒeƒ€
+ * @brief å½±ãªã®ã‹åˆ¤å®šã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ 
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <vector>
 #include <Game/Systems/Gimmicks/ShadowTestSystem.h>
 
@@ -26,28 +26,28 @@
 
 namespace ecs {
 
-	//! @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	//! @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	ShadowTestSystem::ShadowTestSystem(const SystemDesc& _desc)
 		:ISystem(_desc)
 	{
 	}
 
-	//! @brief ‰Šú‰»
+	//! @brief åˆæœŸåŒ–
 	void ShadowTestSystem::Init()
 	{
-		// •K{ƒRƒ“ƒ|[ƒlƒ“ƒg
+		// å¿…é ˆã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 		Signature signature;
 		signature.set(ecs_.GetComponentType<Transform>());
 		signature.set(ecs_.GetComponentType<LightCommon>());
 		ecs_.SetSystemSignature<ShadowTestSystem>(signature);
 
-		// ƒRƒ“ƒsƒ…[ƒg—pƒŠƒ\[ƒXì¬
+		// ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆç”¨ãƒªã‚½ãƒ¼ã‚¹ä½œæˆ
 		CreateComputeResources();
 
 		light_depth_system_ = ecs_.GetSystem<LightDepthRenderSystem>();
 		debug_render_system_ = ecs_.GetSystem<DebugRenderSystem>();
 
-		// ƒfƒoƒbƒOUI“o˜^
+		// ãƒ‡ãƒãƒƒã‚°UIç™»éŒ²
 #if defined(DEBUG) || defined(_DEBUG)
 		debug::DebugUI::ResistDebugFunction([this]()
 			{
@@ -55,7 +55,7 @@ namespace ecs {
 					ImGui::Checkbox("Show Test Points", &show_debug_points_);
 					ImGui::Text("Test Points Count: %zu", debug_test_points_.size());
 
-					// ‰e‚Ì’†‚Ìƒ|ƒCƒ“ƒg”‚ğƒJƒEƒ“ƒg
+					// å½±ã®ä¸­ã®ãƒã‚¤ãƒ³ãƒˆæ•°ã‚’ã‚«ã‚¦ãƒ³ãƒˆ
 					size_t shadowCount = 0;
 					for (const auto& point : debug_test_points_) {
 						if (point.isInShadow) shadowCount++;
@@ -70,20 +70,20 @@ namespace ecs {
 	}
 
 
-	//! @brief XV
+	//! @brief æ›´æ–°
 	void ShadowTestSystem::Update(float _dt)
 	{
 #if defined(DEBUG) || defined(_DEBUG)
 
 		DebugCheckSliceIndex();
 
-		// ƒfƒoƒbƒO•\¦
+		// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤º
 		if (show_debug_points_) {
 			auto debugRenderSystem = debug_render_system_.lock();
 			if (debugRenderSystem) {
 				constexpr float POINT_SIZE = 0.05f;
-				constexpr DirectX::XMFLOAT4 LIGHT_COLOR = { 0.0f, 1.0f, 0.0f, 1.0f };  // —ÎiŒõ‚Ì’†j
-				constexpr DirectX::XMFLOAT4 SHADOW_COLOR = { 1.0f, 0.0f, 0.0f, 1.0f }; // Ôi‰e‚Ì’†j
+				constexpr DirectX::XMFLOAT4 LIGHT_COLOR = { 0.0f, 1.0f, 0.0f, 1.0f };  // ç·‘ï¼ˆå…‰ã®ä¸­ï¼‰
+				constexpr DirectX::XMFLOAT4 SHADOW_COLOR = { 1.0f, 0.0f, 0.0f, 1.0f }; // èµ¤ï¼ˆå½±ã®ä¸­ï¼‰
 
 				for (const auto& point : debug_test_points_) {
 					debugRenderSystem->DrawPoint(
@@ -97,7 +97,7 @@ namespace ecs {
 #endif
 	}
 
-	//! @brief ‰e”»’èŒ‹‰Ê‚Ìæ“¾
+	//! @brief å½±åˆ¤å®šçµæœã®å–å¾—
 	bool ShadowTestSystem::GetShadowTestResult(Entity _a, Entity _b, ShadowTestResult& _outResult) const
 	{
 		PairKey key{ _a, _b };
@@ -110,25 +110,25 @@ namespace ecs {
 		return false;
 	}
 
-	//! @brief Õ“ËƒyƒA‚Ì“o˜^
+	//! @brief è¡çªãƒšã‚¢ã®ç™»éŒ²
 	void ShadowTestSystem::RegisterCollisionPair(Entity _a, Entity _b, const DirectX::XMFLOAT3& _contactPoint)
 	{
 		if (pending_contact_points_.size() >= MAX_TEST_POINTS) return;
 
 		PairKey key{ _a, _b };
 
-		// Šù‘¶‚ÌƒyƒA‚ğŒŸõ
+		// æ—¢å­˜ã®ãƒšã‚¢ã‚’æ¤œç´¢
 		auto it = std::find_if(pending_tests_.begin(), pending_tests_.end(),
 			[&key](const PendingTest& test) {
 				return PairKey{ test.a, test.b } == key;
 			});
 
 		if (it != pending_tests_.end()) {
-			// Šù‘¶‚ÌƒyƒA‚ÉÚG“_‚ğ’Ç‰Á
+			// æ—¢å­˜ã®ãƒšã‚¢ã«æ¥è§¦ç‚¹ã‚’è¿½åŠ 
 			it->contactPointCount++;
 		}
 		else {
-			// V‚µ‚¢ƒyƒA‚ğ’Ç‰Á
+			// æ–°ã—ã„ãƒšã‚¢ã‚’è¿½åŠ 
 			PendingTest newTest{};
 			newTest.a = _a;
 			newTest.b = _b;
@@ -137,41 +137,41 @@ namespace ecs {
 			pending_tests_.push_back(newTest);
 		}
 
-		// ÚG“_‚ğ’Ç‰Á
+		// æ¥è§¦ç‚¹ã‚’è¿½åŠ 
 		pending_contact_points_.push_back(_contactPoint);
 	}
 
-	//! @brief —¼•û‚Æ‚à‰e‚Ì’†‚É‚¢‚é‚©iÚG“_‚ª‚·‚×‚Ä‰e‚Ì’†‚©j
+	//! @brief ä¸¡æ–¹ã¨ã‚‚å½±ã®ä¸­ã«ã„ã‚‹ã‹ï¼ˆæ¥è§¦ç‚¹ãŒã™ã¹ã¦å½±ã®ä¸­ã‹ï¼‰
 	bool ShadowTestSystem::AreBothInShadow(Entity _a, Entity _b) const
 	{
 		ShadowTestResult result{};
 		if (GetShadowTestResult(_a, _b, result)) {
-			// ÚG“_‚ª‚·‚×‚Ä‰e‚Ì’†‚Ìê‡‚Étrue‚ğ•Ô‚·
+			// æ¥è§¦ç‚¹ãŒã™ã¹ã¦å½±ã®ä¸­ã®å ´åˆã«trueã‚’è¿”ã™
 			return result.allContactPointsInShadow;
 		}
 		return false;
 	}
 
-	//! @brief ƒRƒ“ƒsƒ…[ƒg—pƒŠƒ\[ƒXì¬
+	//! @brief ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆç”¨ãƒªã‚½ãƒ¼ã‚¹ä½œæˆ
 	void ShadowTestSystem::CreateComputeResources()
 	{
 		auto& device = engine_.GetGraphicsDevice();
-		// ’è”ƒoƒbƒtƒ@
+		// å®šæ•°ãƒãƒƒãƒ•ã‚¡
 		cb_params_ = device.CreateConstantBuffer({ sizeof(CSParams), nullptr });
-		// “ü—Íƒ|ƒCƒ“ƒg—p
+		// å…¥åŠ›ãƒã‚¤ãƒ³ãƒˆç”¨
 		point_buffer_ = device.CreateStructuredBuffer({ sizeof(XMFLOAT3), MAX_TEST_POINTS, nullptr });
-		// o—Íƒtƒ‰ƒO—p
+		// å‡ºåŠ›ãƒ•ãƒ©ã‚°ç”¨
 		result_buffer_ = device.CreateRWStructuredBuffer({ sizeof(uint32_t), MAX_TEST_POINTS });
-		// “Ç‚İ–ß‚µ—p
+		// èª­ã¿æˆ»ã—ç”¨
 		staging_buffer_ = device.CreateStagingBuffer({ sizeof(uint32_t), MAX_TEST_POINTS });
 	}
 
-	//! @brief ‰e”»’è‚ÌÀs
+	//! @brief å½±åˆ¤å®šã®å®Ÿè¡Œ
 	void ShadowTestSystem::ExecuteShadowTests()
 	{
 		auto lightDepthSystem = light_depth_system_.lock();
 
-		// Õ“Ë‚ª‚È‚¢ê‡‚Í‘OƒtƒŒ[ƒ€‚ÌŒ‹‰Ê‚ğˆÛ
+		// è¡çªãŒãªã„å ´åˆã¯å‰ãƒ•ãƒ¬ãƒ¼ãƒ ã®çµæœã‚’ç¶­æŒ
 		if (pending_tests_.empty()) {
 			pending_contact_points_.clear();
 #if defined(DEBUG) || defined(_DEBUG)
@@ -180,10 +180,10 @@ namespace ecs {
 			return;
 		}
 
-		// V‚µ‚¢ƒeƒXƒg‚ª‚ ‚éê‡‚Ì‚İŒ‹‰Ê‚ğƒNƒŠƒA
+		// æ–°ã—ã„ãƒ†ã‚¹ãƒˆãŒã‚ã‚‹å ´åˆã®ã¿çµæœã‚’ã‚¯ãƒªã‚¢
 		shadow_results_.clear();
 
-		// ƒ‰ƒCƒg‚ª‚È‚¢ê‡‚Í‚·‚×‚Ä‰e‚Ì’†‚Æ‚·‚é
+		// ãƒ©ã‚¤ãƒˆãŒãªã„å ´åˆã¯ã™ã¹ã¦å½±ã®ä¸­ã¨ã™ã‚‹
 		if (entities_.empty()) {
 			for (const auto& test : pending_tests_) {
 				PairKey key{ test.a, test.b };
@@ -207,11 +207,11 @@ namespace ecs {
 		auto& device = engine_.GetGraphicsDevice();
 		auto* immediateContext = engine_.GetImmediateContext();
 
-		// ComputeShaderæ“¾
+		// ComputeShaderå–å¾—
 		auto& shaderCache = engine_.GetShaderCache();
 		auto& csEntry = shaderCache.GetCS(dx3d::ComputeShaderKind::ShadowTest);
 
-		// ÚG“_‚ğƒeƒXƒgƒ|ƒCƒ“ƒg‚Æ‚µ‚Äg—p
+		// æ¥è§¦ç‚¹ã‚’ãƒ†ã‚¹ãƒˆãƒã‚¤ãƒ³ãƒˆã¨ã—ã¦ä½¿ç”¨
 		std::vector<DirectX::XMFLOAT3> testPoints = pending_contact_points_;
 
 		if (testPoints.empty()) {
@@ -223,24 +223,24 @@ namespace ecs {
 			return;
 		}
 
-		// ƒ|ƒCƒ“ƒgƒoƒbƒtƒ@‚ÌXV
+		// ãƒã‚¤ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡ã®æ›´æ–°
 		point_buffer_->Update(testPoints.data(), sizeof(DirectX::XMFLOAT3) * testPoints.size());
-		// ”»’è
-		// memo: false‚Å‰Šú‰»BCS‚ÌŒ‹‰Ê‚ªŒõ‚È‚çtrue‚Åã‘‚«‚·‚éB
+		// åˆ¤å®š
+		// memo: falseã§åˆæœŸåŒ–ã€‚CSã®çµæœãŒå…‰ãªã‚‰trueã§ä¸Šæ›¸ãã™ã‚‹ã€‚
 		std::vector<bool> isLitByAnyLight(testPoints.size(), false);
 
 		const auto& shadowLights = lightDepthSystem->GetShadowLights();
 		for (uint32_t i = 0; i < shadowLights.size(); ++i) {
 			const auto& entry = shadowLights[i];
 
-			// ’è”ƒoƒbƒtƒ@‚ÌXV
+			// å®šæ•°ãƒãƒƒãƒ•ã‚¡ã®æ›´æ–°
 			CSParams params{};
 			params.lightViewProj = entry.lightViewProj;
 			params.numPoints = static_cast<uint32_t>(testPoints.size());
 			params.shadowWidth = lightDepthSystem->GetShadowMapWidth();
 			params.shadowHeight = lightDepthSystem->GetShadowMapHeight();
 			params.sliceIndex = entry.sliceIndex;
-			// ƒ‰ƒCƒgî•ñ
+			// ãƒ©ã‚¤ãƒˆæƒ…å ±
 			auto lightTf = ecs_.GetComponent<Transform>(entry.light);
 			auto lightCommon = ecs_.GetComponent<LightCommon>(entry.light);
 			params.lightPos = lightTf->GetWorldPosition();
@@ -248,14 +248,14 @@ namespace ecs {
 			params.cosOuterAngle = -1.0f;
 			params.cosInnerAngle = -1.0f;
 			params.lightRange = 100000.0f;
-			// ƒXƒ|ƒbƒgƒ‰ƒCƒg‚È‚ç
+			// ã‚¹ãƒãƒƒãƒˆãƒ©ã‚¤ãƒˆãªã‚‰
 			if (ecs_.HasComponent<SpotLight>(entry.light)) {
 				auto spot = ecs_.GetComponent<SpotLight>(entry.light);
 				params.cosOuterAngle = spot->OuterCos();
 				params.cosInnerAngle = spot->InnerCos();
 				params.lightRange = spot->range;
 			}
-			// CBXV
+			// CBæ›´æ–°
 			D3D11_MAPPED_SUBRESOURCE mapped{};
 			immediateContext->Map(
 				cb_params_->GetBuffer(),
@@ -267,7 +267,7 @@ namespace ecs {
 			memcpy(mapped.pData, &params, sizeof(CSParams));
 			immediateContext->Unmap(cb_params_->GetBuffer(), 0);
 
-			// ƒŠƒ\[ƒXƒZƒbƒg
+			// ãƒªã‚½ãƒ¼ã‚¹ã‚»ãƒƒãƒˆ
 			immediateContext->CSSetShader(csEntry.shader.Get(), nullptr, 0);
 			// CB
 			ID3D11Buffer* cb = cb_params_->GetBuffer();
@@ -282,21 +282,21 @@ namespace ecs {
 			UINT initialCounts = 0;
 			immediateContext->CSSetUnorderedAccessViews(0, 1, &uav, &initialCounts);
 
-			// ƒVƒƒƒhƒEƒTƒ“ƒvƒ‰[‚ğƒZƒbƒg
+			// ã‚·ãƒ£ãƒ‰ã‚¦ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ã‚’ã‚»ãƒƒãƒˆ
 			ID3D11SamplerState* samplers[] = { lightDepthSystem->GetShadowSampler() };
 			immediateContext->CSSetSamplers(0, 1, samplers);
 
-			// Às
+			// å®Ÿè¡Œ
 			uint32_t groupCount = static_cast<uint32_t>(testPoints.size() + CS_THREAD_GROUP_SIZE - 1) / CS_THREAD_GROUP_SIZE;
 			immediateContext->Dispatch(groupCount, 1, 1);
 
-			//Œ‹‰Ê‚ğæ“¾
+			//çµæœã‚’å–å¾—
 			immediateContext->CopyResource(staging_buffer_->GetBuffer(), result_buffer_->GetBuffer());
 			void* mappedData = staging_buffer_->Map();
 			if (mappedData) {
 
 #if defined(DEBUG) || defined(_DEBUG)
-				// ƒfƒoƒbƒO—pƒJƒEƒ“ƒ^
+				// ãƒ‡ãƒãƒƒã‚°ç”¨ã‚«ã‚¦ãƒ³ã‚¿
 				uint32_t countLit = 0;
 				uint32_t countShadow = 0;
 				uint32_t countOutUV = 0;
@@ -359,18 +359,18 @@ namespace ecs {
 #endif // DEBUG
 			}
 		}
-		// ƒNƒŠƒA
+		// ã‚¯ãƒªã‚¢
 		ID3D11ShaderResourceView* nullSrvs[2] = { nullptr, nullptr };
 		immediateContext->CSSetShaderResources(0, 2, nullSrvs);
 		ID3D11UnorderedAccessView* nullUav = nullptr;
 		immediateContext->CSSetUnorderedAccessViews(0, 1, &nullUav, nullptr);
 
 #if defined(DEBUG) || defined(_DEBUG)
-		// ƒfƒoƒbƒO•\¦—p‚Ìî•ñ‚ğXV
+		// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤ºç”¨ã®æƒ…å ±ã‚’æ›´æ–°
 		UpdateDebugVisualization(testPoints, isLitByAnyLight);
 #endif
 
-		// Œ‹‰Ê‚ÌŠi”[
+		// çµæœã®æ ¼ç´
 		for (const auto& test : pending_tests_) {
 			PairKey key{ test.a, test.b };
 
@@ -393,12 +393,12 @@ namespace ecs {
 			shadow_results_[key] = result;
 		}
 
-		// ÅŒã‚ÉƒNƒŠƒA
+		// æœ€å¾Œã«ã‚¯ãƒªã‚¢
 		pending_tests_.clear();
 		pending_contact_points_.clear();
 	}
 
-	//! @brief ƒeƒXƒgƒ|ƒCƒ“ƒg‚ÌûW
+	//! @brief ãƒ†ã‚¹ãƒˆãƒã‚¤ãƒ³ãƒˆã®åé›†
 	void ShadowTestSystem::CollectTestPoints(Entity _entity, std::vector<DirectX::XMFLOAT3>& _outPoints)
 	{
 		if (ecs_.HasComponent<Collider>(_entity)) {
@@ -423,7 +423,7 @@ namespace ecs {
 		}
 	}
 
-	//! @brief ƒfƒoƒbƒO•\¦—pî•ñ‚ÌXV
+	//! @brief ãƒ‡ãƒãƒƒã‚°è¡¨ç¤ºç”¨æƒ…å ±ã®æ›´æ–°
 	void ShadowTestSystem::UpdateDebugVisualization(const std::vector<DirectX::XMFLOAT3>& _testPoints,
 		const std::vector<bool>& _isLitByAnyLight)
 	{
@@ -433,7 +433,7 @@ namespace ecs {
 		for (size_t i = 0; i < _testPoints.size(); ++i) {
 			DebugTestPoint debugPoint{};
 			debugPoint.position = _testPoints[i];
-			// isLitByAnyLight ‚ª false ‚Ìê‡‚Í‰e‚Ì’†
+			// isLitByAnyLight ãŒ false ã®å ´åˆã¯å½±ã®ä¸­
 			debugPoint.isInShadow = !_isLitByAnyLight[i];
 			debug_test_points_.push_back(debugPoint);
 		}

@@ -1,18 +1,18 @@
-/**
+ï»¿/**
  * @file Material.cpp
  * @brief _aadd_i32
  * @author Arima Keita
  * @date 2025-09-27
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Graphics/Material.h>
 
 namespace dx3d {
 
 	/**
-	 * @brief PipelineState‚ÌSetter
-	 * @param _pso PipelineState‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	 * @brief PipelineStateã®Setter
+	 * @param _pso PipelineStateã¸ã®ãƒã‚¤ãƒ³ã‚¿
 	 */
 	void Material::SetPipelineState(GraphicsPipelineStatePtr _pso)
 	{
@@ -20,9 +20,9 @@ namespace dx3d {
 	}
 
 	/**
-	 * @brief ConstantBuffer‚ğİ’è
-	 * @param _name	ConstantBuffer‚Ì–¼‘O
-	 * @param _cb	ConstantBuffer‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	 * @brief ConstantBufferã‚’è¨­å®š
+	 * @param _name	ConstantBufferã®åå‰
+	 * @param _cb	ConstantBufferã¸ã®ãƒã‚¤ãƒ³ã‚¿
 	 */
 	void Material::SetConstantBuffer(const std::string& _name, ConstantBufferPtr _cb)
 	{
@@ -35,8 +35,8 @@ namespace dx3d {
 	}
 
 	/**
-	 * @brief PipelineState‚ÌGetter
-	 * @return PipelineState‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	 * @brief PipelineStateã®Getter
+	 * @return PipelineStateã¸ã®ãƒã‚¤ãƒ³ã‚¿
 	 */
 	GraphicsPipelineStatePtr Material::GetPipelineState() const
 	{
@@ -44,9 +44,9 @@ namespace dx3d {
 	}
 
 	/**
-	 * @brief ConstantBuffer‚ÌGetter
-	 * @param _name	ConstantBuffer‚Ì–¼‘O
-	 * @return Buffer‚Ö‚Ìƒ|ƒCƒ“ƒ^, ‘¶İ‚µ‚È‚¢ê‡: nullptr
+	 * @brief ConstantBufferã®Getter
+	 * @param _name	ConstantBufferã®åå‰
+	 * @return Bufferã¸ã®ãƒã‚¤ãƒ³ã‚¿, å­˜åœ¨ã—ãªã„å ´åˆ: nullptr
 	 */
 	ConstantBufferPtr Material::GetConstantBuffer(const std::string& _name) const
 	{
@@ -57,9 +57,9 @@ namespace dx3d {
 	}
 
 	/**
-	 * @brief Texture‚ÌGetter
-	 * @param _name	Texture‚Ì–¼‘O
-	 * @return Texture‚Ö‚Ìƒ|ƒCƒ“ƒ^, ‘¶İ‚µ‚È‚¢ê‡: nullptr
+	 * @brief Textureã®Getter
+	 * @param _name	Textureã®åå‰
+	 * @return Textureã¸ã®ãƒã‚¤ãƒ³ã‚¿, å­˜åœ¨ã—ãªã„å ´åˆ: nullptr
 	 */
 	TexturePtr Material::GetTexture(const std::string& _name) const
 	{

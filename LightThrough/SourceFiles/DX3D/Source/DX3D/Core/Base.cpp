@@ -1,17 +1,17 @@
-/**
+ï»¿/**
  * @file Base.cpp
- * @brief Šî’êƒNƒ‰ƒX‚³‚ñ
+ * @brief åŸºåº•ã‚¯ãƒ©ã‚¹ã•ã‚“
  */
 
-/*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+/*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Core/Base.h>
 
-/*---------- –¼‘O‹óŠÔ ----------*/
+/*---------- åå‰ç©ºé–“ ----------*/
 using namespace dx3d;
 
 
 /**
- * @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+ * @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
  * @param _desc 
  */
 dx3d::Base::Base(const BaseDesc& _desc): logger_(_desc.logger)
@@ -24,8 +24,8 @@ dx3d::Base::~Base()
 
 
 /**
- * @brief ƒƒK[‚Ìæ“¾
- * @return ƒƒK[
+ * @brief ãƒ­ã‚¬ãƒ¼ã®å–å¾—
+ * @return ãƒ­ã‚¬ãƒ¼
  */
 Logger& dx3d::Base::GetLogger() const noexcept
 {

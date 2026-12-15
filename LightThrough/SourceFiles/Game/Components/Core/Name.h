@@ -1,18 +1,18 @@
-#pragma once
+ï»¿#pragma once
 
 /**
  * @file Name.h
- * @brief Entity‚É•¶š‚Å‚Ì¯•Ê‚ğ‰Â”\‚É‚·‚é‚½‚ß‚Ìî•ñ
+ * @brief Entityã«æ–‡å­—ã§ã®è­˜åˆ¥ã‚’å¯èƒ½ã«ã™ã‚‹ãŸã‚ã®æƒ…å ±
  */
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <string>
 #include <Game/Serialization/ComponentReflection.h>
 
 namespace ecs {
 	struct Name
 	{
-		std::string value; // –¼‘O
+		std::string value; // åå‰
 	};
 }
 

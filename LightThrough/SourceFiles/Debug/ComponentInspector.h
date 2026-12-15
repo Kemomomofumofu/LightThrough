@@ -1,10 +1,10 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file ComponentInspector.h
- * @brief ƒŠƒtƒŒƒNƒVƒ‡ƒ“î•ñ‚ğg‚Á‚½ImGuiƒRƒ“ƒ|[ƒlƒ“ƒg•`‰æƒ†[ƒeƒBƒŠƒeƒB
+ * @brief ãƒªãƒ•ãƒ¬ã‚¯ã‚·ãƒ§ãƒ³æƒ…å ±ã‚’ä½¿ã£ãŸImGuiã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆæç”»ãƒ¦ãƒ¼ãƒ†ã‚£ãƒªãƒ†ã‚£
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <algorithm>
 #include <cstdio>
 #include <limits>
@@ -22,12 +22,12 @@ namespace debug {
 	using namespace DirectX;
 
 	/**
-	 * @brief Œ^‚É‰‚¶‚½ImGuiƒEƒBƒWƒFƒbƒg‚ğ•`‰æ
-	 * @tparam T ’l‚ÌŒ^
-	 * @param _label •\¦ƒ‰ƒxƒ‹
-	 * @param _value •ÒW‘ÎÛ‚Ì’l
-	 * @param _speed ƒhƒ‰ƒbƒO‘¬“x
-	 * @return ’l‚ª•ÏX‚³‚ê‚½ê‡ true
+	 * @brief å‹ã«å¿œã˜ãŸImGuiã‚¦ã‚£ã‚¸ã‚§ãƒƒãƒˆã‚’æç”»
+	 * @tparam T å€¤ã®å‹
+	 * @param _label è¡¨ç¤ºãƒ©ãƒ™ãƒ«
+	 * @param _value ç·¨é›†å¯¾è±¡ã®å€¤
+	 * @param _speed ãƒ‰ãƒ©ãƒƒã‚°é€Ÿåº¦
+	 * @return å€¤ãŒå¤‰æ›´ã•ã‚ŒãŸå ´åˆ true
 	 */
 	template<typename T>
 	bool DrawValueWidget(const char* _label, T& _value, float _speed = 0.05f)
@@ -72,7 +72,7 @@ namespace debug {
 
 			return false;
 		}
-		// enumi®”‚Æ‚µ‚Ä•ÒWj
+		// enumï¼ˆæ•´æ•°ã¨ã—ã¦ç·¨é›†ï¼‰
 		else if constexpr (std::is_enum_v<T>) {
 			using UT = std::underlying_type_t<T>;
 
@@ -133,7 +133,7 @@ namespace debug {
 
 			return false;
 		}
-		// –¢‘Î‰
+		// æœªå¯¾å¿œ
 		else {
 			ImGui::TextDisabled("%s (unsupported type)", _label);
 			return false;
@@ -141,11 +141,11 @@ namespace debug {
 	}
 
 	/**
-	 * @brief ƒŠƒtƒŒƒNƒVƒ‡ƒ“î•ñ‚©‚çƒRƒ“ƒ|[ƒlƒ“ƒg‚Ì‘SƒtƒB[ƒ‹ƒh‚ğ•`‰æ
-	 * @tparam Comp ƒRƒ“ƒ|[ƒlƒ“ƒgŒ^
-	 * @param _comp •ÒW‘ÎÛ‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg
-	 * @param _speed ƒhƒ‰ƒbƒO‘¬“x
-	 * @return ’l‚ª•ÏX‚³‚ê‚½ê‡ true
+	 * @brief ãƒªãƒ•ãƒ¬ã‚¯ã‚·ãƒ§ãƒ³æƒ…å ±ã‹ã‚‰ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®å…¨ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰ã‚’æç”»
+	 * @tparam Comp ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆå‹
+	 * @param _comp ç·¨é›†å¯¾è±¡ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
+	 * @param _speed ãƒ‰ãƒ©ãƒƒã‚°é€Ÿåº¦
+	 * @return å€¤ãŒå¤‰æ›´ã•ã‚ŒãŸå ´åˆ true
 	 */
 	template<typename Comp>
 	bool DrawReflectedComponentFields(Comp& _comp, float _speed)
@@ -197,7 +197,7 @@ namespace debug {
 			}
 		}
 
-		// rotationiquat + eulerj
+		// rotationï¼ˆquat + eulerï¼‰
 		{
 			XMFLOAT4 qtmp = _tf.rotationQuat;
 
@@ -231,7 +231,7 @@ namespace debug {
 
 		ImGui::Separator();
 
-		// •ûŒüƒxƒNƒgƒ‹Šm”F•\¦
+		// æ–¹å‘ãƒ™ã‚¯ãƒˆãƒ«ç¢ºèªè¡¨ç¤º
 		{
 			auto& f = _tf.GetForward();
 			auto& r = _tf.GetRight();

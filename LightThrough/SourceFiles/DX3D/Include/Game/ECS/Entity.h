@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file Entity.h
- * @brief ƒGƒ“ƒeƒBƒeƒB
+ * @brief ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£
  * @author Arima Keita
  * @date 2025-08-06
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <cstdint>
 #include <compare>
 #include <Game/ECS/ECSUtils.h>
@@ -14,9 +14,9 @@
 namespace ecs {
 
 	/**
-	 * @brief ƒGƒ“ƒeƒBƒeƒB
+	 * @brief ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£
 	 *
-	 * id‚ÍIndex‚ÆVersion‚ğ“à•ï‚µ‚Ä‚¢‚é
+	 * idã¯Indexã¨Versionã‚’å†…åŒ…ã—ã¦ã„ã‚‹
 	 */
 	struct Entity {
 		uint32_t id_ = 0;
@@ -27,7 +27,7 @@ namespace ecs {
 		uint32_t Index() const { return ecs::GetIndex(id_); }
 		uint32_t Version() const { return ecs::GetVersion(id_); }
 
-		bool IsInitialized() const { return id_ != 0; }	// NullCheck—p
+		bool IsInitialized() const { return id_ != 0; }	// NullCheckç”¨
 
 		bool operator==(const Entity& _other) const {
 			return id_ == _other.id_;
@@ -37,7 +37,7 @@ namespace ecs {
 		}
 
 
-		// Index‚ğ”äŠr‚µ‚ÄA“¯‚¶‚È‚çƒo[ƒWƒ‡ƒ“‚ğ”äŠr‚·‚é
+		// Indexã‚’æ¯”è¼ƒã—ã¦ã€åŒã˜ãªã‚‰ãƒãƒ¼ã‚¸ãƒ§ãƒ³ã‚’æ¯”è¼ƒã™ã‚‹
 		std::strong_ordering operator<=>(const Entity& _other) const noexcept {
 			if (Index() != _other.Index()){	return Index() <=> _other.Index(); }
 			return Version() <=> _other.Version();
@@ -46,7 +46,7 @@ namespace ecs {
 }
 
 namespace std {
-	// Entity‚ÌƒnƒbƒVƒ…ŠÖ”‚Ì“Áê‰»
+	// Entityã®ãƒãƒƒã‚·ãƒ¥é–¢æ•°ã®ç‰¹æ®ŠåŒ–
 	template <>
 	struct hash<ecs::Entity> {
 		std::size_t operator()(const ecs::Entity& _e) const noexcept {

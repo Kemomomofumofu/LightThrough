@@ -1,25 +1,25 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file SpriteRenderer.h
- * @brief Sprite‚ÌHandle‚ğ‚ÂƒRƒ“ƒ|[ƒlƒ“ƒg
+ * @brief Spriteã®Handleã‚’æŒã¤ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <memory>
 #include <DX3D/Graphics/Textures/TextureHandle.h>
 #include <Game/Serialization/ComponentReflection.h>
 
 namespace ecs {
 	struct SpriteRenderer {
-		std::string spriteName = "Assets/Textures/hogehoge.png"; // ƒXƒvƒ‰ƒCƒg–¼(“Ç‚İ‚İ—p)
+		std::string spriteName = "Assets/Textures/hogehoge.png"; // ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆå(èª­ã¿è¾¼ã¿ç”¨)
 
-		DirectX::XMFLOAT2 size = { 64.0f, 64.0f }; // •`‰æƒTƒCƒY(•, ‚‚³)
-		DirectX::XMFLOAT2 pivot = { 0.5f, 0.5f }; // ƒsƒ{ƒbƒg(0..1, 0..1) ƒfƒtƒHƒ‹ƒg‚Í’†S
-		DirectX::XMFLOAT4 color = { 1.0f, 1.0f, 1.0f, 1.0f }; // F(æZ—p)
+		DirectX::XMFLOAT2 size = { 64.0f, 64.0f }; // æç”»ã‚µã‚¤ã‚º(å¹…, é«˜ã•)
+		DirectX::XMFLOAT2 pivot = { 0.5f, 0.5f }; // ãƒ”ãƒœãƒƒãƒˆ(0..1, 0..1) ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã¯ä¸­å¿ƒ
+		DirectX::XMFLOAT4 color = { 1.0f, 1.0f, 1.0f, 1.0f }; // è‰²(ä¹—ç®—ç”¨)
 
-		int layer = 0; // •`‰æƒŒƒCƒ„[i®”A’l‚ª‘å‚«‚¢‚Ù‚ÇŒã‚ë‚É•`‰æ‚³‚ê‚éj
+		int layer = 0; // æç”»ãƒ¬ã‚¤ãƒ¤ãƒ¼ï¼ˆæ•´æ•°ã€å€¤ãŒå¤§ãã„ã»ã©å¾Œã‚ã«æç”»ã•ã‚Œã‚‹ï¼‰
 
-		::dx3d::TextureHandle handle{};	// ƒ‰ƒ“ƒ^ƒCƒ€—p
+		::dx3d::TextureHandle handle{};	// ãƒ©ãƒ³ã‚¿ã‚¤ãƒ ç”¨
 	};
 }
 

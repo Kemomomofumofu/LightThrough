@@ -1,13 +1,13 @@
-#pragma once
+ï»¿#pragma once
 
 /**
  * @file GraphicsDevice.h
- * @brief ƒOƒ‰ƒtƒBƒbƒNƒfƒoƒCƒX
+ * @brief ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ãƒ‡ãƒã‚¤ã‚¹
  * @author Arima Keita
  * @date 2025-07-14
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <memory>
 #include <vector>
 #include <d3d11.h>
@@ -56,10 +56,10 @@ namespace dx3d {
 		GraphicsResourceDesc GetGraphicsResourceDesc() const noexcept;
 
 	private:
-		Microsoft::WRL::ComPtr<ID3D11Device> d3d_device_{};					// ƒfƒoƒCƒX
-		Microsoft::WRL::ComPtr<ID3D11DeviceContext> immediate_context_{};	// ƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg
-		Microsoft::WRL::ComPtr<IDXGIDevice> dxgi_device_{};		// GPU‚ÆWindows‚Ì‹´
-		Microsoft::WRL::ComPtr<IDXGIAdapter> dxgi_adapter_{};		// GPU‚Ìî•ñ‚ğ‚Á‚Ä‚¢‚é
-		Microsoft::WRL::ComPtr<IDXGIFactory> dxgi_factory_{};		// ƒXƒƒbƒvƒ`ƒFƒCƒ“‚ğì‚Á‚½‚è
+		Microsoft::WRL::ComPtr<ID3D11Device> d3d_device_{};					// ãƒ‡ãƒã‚¤ã‚¹
+		Microsoft::WRL::ComPtr<ID3D11DeviceContext> immediate_context_{};	// ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆ
+		Microsoft::WRL::ComPtr<IDXGIDevice> dxgi_device_{};		// GPUã¨Windowsã®æ©‹
+		Microsoft::WRL::ComPtr<IDXGIAdapter> dxgi_adapter_{};		// GPUã®æƒ…å ±ã‚’æŒã£ã¦ã„ã‚‹
+		Microsoft::WRL::ComPtr<IDXGIFactory> dxgi_factory_{};		// ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ã‚’ä½œã£ãŸã‚Š
 	};
 }

@@ -1,19 +1,19 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file VertexBuffer.h
- * @brief ’¸“_ƒoƒbƒtƒ@ƒNƒ‰ƒX‚Ì’è‹`‚ğ‚·‚é
+ * @brief é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚¯ãƒ©ã‚¹ã®å®šç¾©ã‚’ã™ã‚‹
  * @author Arima Keita
  * @date 2025-06-25
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Graphics/GraphicsResource.h>
 
 
  /**
-  * @brief ’¸“_ƒoƒbƒtƒ@ƒNƒ‰ƒX
+  * @brief é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚¯ãƒ©ã‚¹
   *
-  * ’¸“_î•ñ‚ÌƒŠƒXƒg‚âƒTƒCƒY‚ğ•Û‚µ‚Ä‚¢‚éƒNƒ‰ƒX
+  * é ‚ç‚¹æƒ…å ±ã®ãƒªã‚¹ãƒˆã‚„ã‚µã‚¤ã‚ºã‚’ä¿æŒã—ã¦ã„ã‚‹ã‚¯ãƒ©ã‚¹
   */
 namespace dx3d {
 	class VertexBuffer final : public GraphicsResource {

@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file Transform.h
- * @brief p¨§ŒäƒRƒ“ƒ|[ƒlƒ“ƒg
+ * @brief å§¿å‹¢åˆ¶å¾¡ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
  * @author Arima Keita
  * @date 2025-08-08
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <DirectXMath.h>
 #include <Game/Serialization/ComponentReflection.h>
 
@@ -16,39 +16,39 @@ namespace ecs {
 	using namespace DirectX;
 
 	struct Transform {
-		XMFLOAT3 position = { 0, 0, 0 };					// ˆÊ’u
-		XMFLOAT4 rotationQuat = { 0, 0, 0, 1 };				// ‰ñ“](ƒNƒH[ƒ^ƒjƒIƒ“)
-		XMFLOAT3 scale = { 1, 1, 1 };						// ƒXƒP[ƒ‹
+		XMFLOAT3 position = { 0, 0, 0 };					// ä½ç½®
+		XMFLOAT4 rotationQuat = { 0, 0, 0, 1 };				// å›è»¢(ã‚¯ã‚©ãƒ¼ã‚¿ãƒ‹ã‚ªãƒ³)
+		XMFLOAT3 scale = { 1, 1, 1 };						// ã‚¹ã‚±ãƒ¼ãƒ«
 
-		// ---------- ƒLƒƒƒbƒVƒ… ---------- // 
-		// ƒ[ƒ‹ƒh
+		// ---------- ã‚­ãƒ£ãƒƒã‚·ãƒ¥ ---------- // 
+		// ãƒ¯ãƒ¼ãƒ«ãƒ‰
 		XMFLOAT4X4 world{
 			1, 0, 0, 0,
 			0, 1, 0, 0,
 			0, 0, 1, 0,
 			0, 0, 0, 1,
 		};
-		// •¨—Œü‚¯ƒLƒƒƒbƒVƒ…
+		// ç‰©ç†å‘ã‘ã‚­ãƒ£ãƒƒã‚·ãƒ¥
 		mutable XMFLOAT3 worldForward{ 0.0f, 0.0f, 1.0f };
 		mutable XMFLOAT3 worldUp{ 0.0f, 1.0f, 0.0f };
 		mutable XMFLOAT3 worldRight{ 1.0f, 0.0f, 0.0f };
 		mutable XMFLOAT3 worldScale{ 1.0f, 1.0f, 1.0f };
 		mutable XMFLOAT4 worldRotationQuat{ 0, 0, 0, 1 };
-		// ƒ[ƒJƒ‹²
+		// ãƒ­ãƒ¼ã‚«ãƒ«è»¸
 		mutable XMFLOAT3 forward{ 0.0f, 0.0f, 1.0f };
 		mutable XMFLOAT3 up{ 0.0f, 1.0f, 0.0f };
 		mutable XMFLOAT3 right{ 1.0f, 0.0f, 0.0f };
 
-		// ---------- ƒtƒ‰ƒO ---------- //
-		mutable bool dirty = true;		// ƒ[ƒJƒ‹•ÏXƒtƒ‰ƒO
-		mutable bool axesDirty = true;	// •ûŒüƒxƒNƒgƒ‹XVƒtƒ‰ƒO
-		mutable bool worldDirty = true; // ƒ[ƒ‹ƒhs—ñXVƒtƒ‰ƒO
+		// ---------- ãƒ•ãƒ©ã‚° ---------- //
+		mutable bool dirty = true;		// ãƒ­ãƒ¼ã‚«ãƒ«å¤‰æ›´ãƒ•ãƒ©ã‚°
+		mutable bool axesDirty = true;	// æ–¹å‘ãƒ™ã‚¯ãƒˆãƒ«æ›´æ–°ãƒ•ãƒ©ã‚°
+		mutable bool worldDirty = true; // ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—æ›´æ–°ãƒ•ãƒ©ã‚°
 
-		// ƒGƒfƒBƒ^[—p
-		// ƒIƒCƒ‰[Šp“xƒLƒƒƒbƒVƒ…(“x”–@)
+		// ã‚¨ãƒ‡ã‚£ã‚¿ãƒ¼ç”¨
+		// ã‚ªã‚¤ãƒ©ãƒ¼è§’åº¦ã‚­ãƒ£ãƒƒã‚·ãƒ¥(åº¦æ•°æ³•)
 		mutable XMFLOAT3 eulerDegCache{ 0.0f, 0.0f, 0.0f };
 
-		//! @brief Šp“x•ÏŠ·ƒ‰ƒbƒv[-180, 180]
+		//! @brief è§’åº¦å¤‰æ›ãƒ©ãƒƒãƒ—[-180, 180]
 		inline float WrapDeg(float _deg)
 		{
 			float rad = XMConvertToRadians(_deg);
@@ -57,9 +57,9 @@ namespace ecs {
 		}
 
 
-		// ---------- ŒvZŠÖ˜A ---------- //
+		// ---------- è¨ˆç®—é–¢é€£ ---------- //
 		/**
-		 * @brief ƒ[ƒJƒ‹²ÄŒvZ
+		 * @brief ãƒ­ãƒ¼ã‚«ãƒ«è»¸å†è¨ˆç®—
 		 */
 		void RecalcAxes() const
 		{
@@ -78,9 +78,9 @@ namespace ecs {
 
 
 		/**
-		 * @brief w’è•ûŒü‚ğŒü‚­(+z‚ª_dir‚ğŒü‚­)
-		 * @param _dir   : Œü‚­•ûŒü
-		 * @param _upHint: ã•ûŒü‚Ìƒqƒ“ƒg(+y)
+		 * @brief æŒ‡å®šæ–¹å‘ã‚’å‘ã(+zãŒ_dirã‚’å‘ã)
+		 * @param _dir   : å‘ãæ–¹å‘
+		 * @param _upHint: ä¸Šæ–¹å‘ã®ãƒ’ãƒ³ãƒˆ(+y)
 		 */
 		void LookTo(const XMFLOAT3& _dir, const XMFLOAT3& _upHint = XMFLOAT3(0.0f, 1.0f, 0.0f))
 		{
@@ -91,10 +91,10 @@ namespace ecs {
 			XMVECTOR u = XMLoadFloat3(&_upHint);
 			u = XMVector3Normalize(u);
 
-			// forward‚ª‚Ù‚Æ‚ñ‚ÇUp‚Æ•Às‚È‚ç
+			// forwardãŒã»ã¨ã‚“ã©Upã¨ä¸¦è¡Œãªã‚‰
 			float dotFU = XMVectorGetX(XMVector3Dot(f, u));
 			if (fabsf(dotFU) > 0.98f) {
-				// •Ê²‚Å‚à‚·
+				// åˆ¥è»¸ã§ã‚‚è©¦ã™
 				XMVECTOR alt = XMVectorSet(0, 0, 1, 0);
 				if (fabsf(XMVectorGetX(XMVector3Dot(f, alt))) > 0.9f) {
 					alt = XMVectorSet(1, 0, 0, 0);
@@ -102,7 +102,7 @@ namespace ecs {
 				u = XMVector3Normalize(XMVector3Cross(alt, f));
 			}
 			else {
-				// memo: ƒNƒƒXÏ‚ğˆÀ’è‚³‚¹‚é‚½‚ß’¼Œğ‰»‚³‚¹‚Ä‚¨‚­
+				// memo: ã‚¯ãƒ­ã‚¹ç©ã‚’å®‰å®šã•ã›ã‚‹ãŸã‚ç›´äº¤åŒ–ã•ã›ã¦ãŠã
 				u = XMVector3Normalize(u - f * XMVectorGetX(XMVector3Dot(f, u)));
 			}
 
@@ -117,9 +117,9 @@ namespace ecs {
 		}
 
 		/**
-		 * @brief w’èˆÊ’u‚ğŒü‚­(+z‚ª_target‚ğŒü‚­)
-		 * @param _target : Œü‚­ˆÊ’u
-		 * @param _upHint : ã•ûŒü‚Ìƒqƒ“ƒg(+y)
+		 * @brief æŒ‡å®šä½ç½®ã‚’å‘ã(+zãŒ_targetã‚’å‘ã)
+		 * @param _target : å‘ãä½ç½®
+		 * @param _upHint : ä¸Šæ–¹å‘ã®ãƒ’ãƒ³ãƒˆ(+y)
 		 */
 		void LookAt(const XMFLOAT3& _target, const XMFLOAT3& _upHint = XMFLOAT3(0.0f, 1.0f, 0.0f))
 		{
@@ -127,17 +127,17 @@ namespace ecs {
 			LookTo(dir, _upHint);
 		}
 
-		//! @brief ƒJƒƒ‰—p‚ÌLookTos—ñ
+		//! @brief ã‚«ãƒ¡ãƒ©ç”¨ã®LookToè¡Œåˆ—
 		const XMMATRIX MakeLookToLH() const
 		{
 			RecalcAxes();
 			XMVECTOR f = XMVector3Normalize(XMLoadFloat3(&forward));
 			XMVECTOR u = XMVector3Normalize(XMLoadFloat3(&up));
 
-			// forward‚ª‚Ù‚Æ‚ñ‚ÇUp‚Æ•Às‚È‚ç
+			// forwardãŒã»ã¨ã‚“ã©Upã¨ä¸¦è¡Œãªã‚‰
 			float dotFU = XMVectorGetX(XMVector3Dot(f, u));
 			if (fabsf(dotFU) > 0.98f) {
-				// •Ê²‚Å‚à‚·
+				// åˆ¥è»¸ã§ã‚‚è©¦ã™
 				XMVECTOR alt = XMVectorSet(0, 0, 1, 0);
 				if (fabsf(XMVectorGetX(XMVector3Dot(f, alt))) > 0.9f) {
 					alt = XMVectorSet(1, 0, 0, 0);
@@ -145,7 +145,7 @@ namespace ecs {
 				u = XMVector3Normalize(XMVector3Cross(alt, f));
 			}
 			else {
-				// memo: ƒNƒƒXÏ‚ğˆÀ’è‚³‚¹‚é‚½‚ß’¼Œğ‰»‚³‚¹‚Ä‚¨‚­
+				// memo: ã‚¯ãƒ­ã‚¹ç©ã‚’å®‰å®šã•ã›ã‚‹ãŸã‚ç›´äº¤åŒ–ã•ã›ã¦ãŠã
 				u = XMVector3Normalize(u - f * XMVectorGetX(XMVector3Dot(f, u)));
 			}
 			XMVECTOR eye = XMLoadFloat3(&position);
@@ -154,10 +154,10 @@ namespace ecs {
 
 
 		// ---------- Setter, Getter ---------- // 
-		// memo: ƒZƒbƒ^[‚ğ‰î‚µ‚Ä•ÏX‚·‚é‚±‚Æ‚Å©“®“I‚ÉDirtyƒtƒ‰ƒO‚ğ—§‚Ä‚é
+		// memo: ã‚»ãƒƒã‚¿ãƒ¼ã‚’ä»‹ã—ã¦å¤‰æ›´ã™ã‚‹ã“ã¨ã§è‡ªå‹•çš„ã«Dirtyãƒ•ãƒ©ã‚°ã‚’ç«‹ã¦ã‚‹
 
 		/**
-		 * @brief ˆÊ’uXV
+		 * @brief ä½ç½®æ›´æ–°
 		 */
 		void SetPosition(const XMFLOAT3& _pos) {
 			position = _pos;
@@ -171,7 +171,7 @@ namespace ecs {
 		}
 
 		/**
-		 * @brief ‰ñ“]XViƒNƒH[ƒ^ƒjƒIƒ“’¼Úw’èj
+		 * @brief å›è»¢æ›´æ–°ï¼ˆã‚¯ã‚©ãƒ¼ã‚¿ãƒ‹ã‚ªãƒ³ç›´æ¥æŒ‡å®šï¼‰
 		 */
 		void SetRotation(const XMFLOAT4& _dir) {
 			XMVECTOR q = XMQuaternionNormalize(XMLoadFloat4(&_dir));
@@ -192,7 +192,7 @@ namespace ecs {
 		}
 
 		/**
-		 * @brief ƒXƒP[ƒ‹XV
+		 * @brief ã‚¹ã‚±ãƒ¼ãƒ«æ›´æ–°
 		 */
 		void SetScale(const XMFLOAT3& _scale) {
 			scale = _scale;
@@ -222,7 +222,7 @@ namespace ecs {
 		}
 
 		/**
-		 * @brief YawŠpæ“¾iƒ‰ƒWƒAƒ“j
+		 * @brief Yawè§’å–å¾—ï¼ˆãƒ©ã‚¸ã‚¢ãƒ³ï¼‰
 		 */
 		const float GetYaw() const
 		{
@@ -237,7 +237,7 @@ namespace ecs {
 		}
 
 
-		// •¨—Œü‚¯ƒLƒƒƒbƒVƒ…‚Ìæ“¾
+		// ç‰©ç†å‘ã‘ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã®å–å¾—
 		XMFLOAT3 GetWorldRightCached() const noexcept
 		{
 			return worldRight;
@@ -269,7 +269,7 @@ namespace ecs {
 		}
 
 		/**
-		 * @brief +Z ‚ğ _dir ‚ÉŒü‚¯‚é‰ñ“]‚ğİ’è
+		 * @brief +Z ã‚’ _dir ã«å‘ã‘ã‚‹å›è»¢ã‚’è¨­å®š
 		 */
 		void SetRotationFromDirection(const XMFLOAT3& _dir)
 		{
@@ -277,16 +277,16 @@ namespace ecs {
 			if (XMVectorGetX(XMVector3LengthSq(v1)) < 1e-8f) { return; }
 			v1 = XMVector3Normalize(v1);
 
-			// Œ³‚Ì forward (+Z)
+			// å…ƒã® forward (+Z)
 			XMVECTOR v0 = XMVectorSet(0, 0, 1, 0);
 
 			// From-To Quaternion
 			XMVECTOR c = XMVector3Cross(v0, v1);
 			float d = XMVectorGetX(XMVector3Dot(v0, v1));
 
-			// v0 ‚Æ v1 ‚ª‚Ù‚Ú³”½‘Î‚Ì‚Æ‚«
+			// v0 ã¨ v1 ãŒã»ã¼æ­£åå¯¾ã®ã¨ã
 			if (d < -0.9999f) {
-				// ”CˆÓ‚Ì’¼Œğ²iX²‚ğg‚¤j
+				// ä»»æ„ã®ç›´äº¤è»¸ï¼ˆXè»¸ã‚’ä½¿ã†ï¼‰
 				XMVECTOR axis = XMVectorSet(1, 0, 0, 0);
 				XMVECTOR q = XMQuaternionRotationAxis(axis, XM_PI);
 				XMStoreFloat4(&rotationQuat, q);
@@ -306,8 +306,8 @@ namespace ecs {
 			axesDirty = true;
 		}
 
-		// Vector”Å
-		// todo: worldPos‚àƒLƒƒƒbƒVƒ…‚·‚éŒ`‚É‚µ‚½‚¢B
+		// Vectorç‰ˆ
+		// todo: worldPosã‚‚ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã™ã‚‹å½¢ã«ã—ãŸã„ã€‚
 		XMVECTOR GetWorldPositionV() const noexcept
 		{
 			return XMVectorSet(world._41, world._42, world._43, 1.0f);
@@ -315,9 +315,9 @@ namespace ecs {
 
 
 
-		// ---------- ƒGƒfƒBƒ^[EƒfƒoƒbƒOŠÖ˜A ---------- //
+		// ---------- ã‚¨ãƒ‡ã‚£ã‚¿ãƒ¼ãƒ»ãƒ‡ãƒãƒƒã‚°é–¢é€£ ---------- //
 		/**
-		 * @brief Œ»İ‚ÌŠp“x(“x)‚ğæ“¾
+		 * @brief ç¾åœ¨ã®è§’åº¦(åº¦)ã‚’å–å¾—
 		 */
 		XMFLOAT3 GetRotationEulerDeg() const {
 			return eulerDegCache;
@@ -337,11 +337,11 @@ namespace ecs {
 			const float fy = XMVectorGetY(f);
 			const float fz = XMVectorGetZ(f);
 
-			// Yaw: XZ•½–Ê‚Å‚ÌŒü‚«
+			// Yaw: XZå¹³é¢ã§ã®å‘ã
 			float yaw = std::atan2f(fx, fz);
-			// Pitch: ‘OƒxƒNƒgƒ‹‚Ìã‰º
+			// Pitch: å‰ãƒ™ã‚¯ãƒˆãƒ«ã®ä¸Šä¸‹
 			float pitch = std::atan2f(-fy, std::sqrtf(fx * fx + fz * fz));
-			// Roll: up‚Æright‚Å‘O•ûŒüü‚è‚Ì‰ñ“]‚ğ„’è
+			// Roll: upã¨rightã§å‰æ–¹å‘å‘¨ã‚Šã®å›è»¢ã‚’æ¨å®š
 			float roll = 0.0f;
 			{
 				XMVECTOR worldUp = XMVectorSet(0, 1, 0, 0);
@@ -358,8 +358,8 @@ namespace ecs {
 		}
 
 		/**
-		 * @brief ‰ñ“]XV(ƒIƒCƒ‰[Šp“xw’èA“x”–@)
-		 * @param _eulerDeg XVŒã‚ÌƒIƒCƒ‰[Šp“x(“x”–@)
+		 * @brief å›è»¢æ›´æ–°(ã‚ªã‚¤ãƒ©ãƒ¼è§’åº¦æŒ‡å®šã€åº¦æ•°æ³•)
+		 * @param _eulerDeg æ›´æ–°å¾Œã®ã‚ªã‚¤ãƒ©ãƒ¼è§’åº¦(åº¦æ•°æ³•)
 		 */
 		void SetRotationEulerDeg(const XMFLOAT3& _eulerDeg)
 		{

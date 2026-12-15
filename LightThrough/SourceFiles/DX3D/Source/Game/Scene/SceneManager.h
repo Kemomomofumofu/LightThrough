@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file SceneManager.h
- * @brief Scene‚ÌŠÇ—ƒNƒ‰ƒX
+ * @brief Sceneã®ç®¡ç†ã‚¯ãƒ©ã‚¹
  * @author Arima Keita
  * @date 2025-09-15
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <string>
 #include <vector>
 #include <unordered_map>
@@ -28,12 +28,12 @@ namespace scene {
 	};
 
 	struct SceneTransitionInfo {
-		DirectX::XMFLOAT3 goalPosition{};	// ‘OƒV[ƒ“‚ÌƒS[ƒ‹ˆÊ’u
-		std::string startPointName = "StartLight";	// ŸƒV[ƒ“‚ÌƒXƒ^[ƒgEntity–¼
+		DirectX::XMFLOAT3 goalPosition{};	// å‰ã‚·ãƒ¼ãƒ³ã®ã‚´ãƒ¼ãƒ«ä½ç½®
+		std::string startPointName = "StartLight";	// æ¬¡ã‚·ãƒ¼ãƒ³ã®ã‚¹ã‚¿ãƒ¼ãƒˆEntityå
 	};
 
 	/**
-	 * @brief SceneŠÇ—ƒNƒ‰ƒXB
+	 * @brief Sceneç®¡ç†ã‚¯ãƒ©ã‚¹ã€‚
 	 */
 	class SceneManager : public dx3d::Base {
 	public:
@@ -46,155 +46,155 @@ namespace scene {
 		SceneManager(const SceneManagerDesc& _base);
 
 		/**
-		 * @brief SceneData‚Ì¶¬
-		 * @param _name		SceneData–¼
-		 * @return ¶¬‚µ‚½SceneData‚ÌID
+		 * @brief SceneDataã®ç”Ÿæˆ
+		 * @param _name		SceneDataå
+		 * @return ç”Ÿæˆã—ãŸSceneDataã®ID
 		 */
 		SceneData::Id CreateScene(const std::string& _name);
 
 		/**
-		 * @brief SceneData‚ğƒAƒ“ƒ[ƒh‚·‚é
-		 * @param _id	ƒV[ƒ“ID
-		 * @param _destroyEntities	ƒV[ƒ“‚ÉŠÜ‚Ü‚ê‚éEntity‚ğ”jŠü‚·‚é‚©‚Ç‚¤‚©
-		 * @return ¬Œ÷: trueA¸”s: false
+		 * @brief SceneDataã‚’ã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰ã™ã‚‹
+		 * @param _id	ã‚·ãƒ¼ãƒ³ID
+		 * @param _destroyEntities	ã‚·ãƒ¼ãƒ³ã«å«ã¾ã‚Œã‚‹Entityã‚’ç ´æ£„ã™ã‚‹ã‹ã©ã†ã‹
+		 * @return æˆåŠŸ: trueã€å¤±æ•—: false
 		 */
 		bool UnloadScene(SceneData::Id _id, bool _destroyEntities = true);
 
 		/**
-		 * @brief ƒAƒNƒeƒBƒu‚ÈSceneData‚ğ•Û‘¶‚·‚é
-		 * @return ¬Œ÷: true, ¸”s: false
+		 * @brief ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªSceneDataã‚’ä¿å­˜ã™ã‚‹
+		 * @return æˆåŠŸ: true, å¤±æ•—: false
 		 */
 		bool SaveActiveScene();
 		/**
-		 * @brief Scene‚Ì•Û‘¶
-		 * @param _id •Û‘¶‚·‚éSceneData‚ÌID
-		 * @return ¬Œ÷: true, ¸”s: false
+		 * @brief Sceneã®ä¿å­˜
+		 * @param _id ä¿å­˜ã™ã‚‹SceneDataã®ID
+		 * @return æˆåŠŸ: true, å¤±æ•—: false
 		 */
 		bool SaveScene(const SceneData::Id& _id);
 
 		/**
-		* @brief ƒtƒ@ƒCƒ‹‚©‚çSceneData‚ğ“Ç‚İ‚Ş
-		* @param _path	: ƒtƒ@ƒCƒ‹ƒpƒX
-		* @param _id	: ƒV[ƒ“ID
-		* @return ¬Œ÷: True, ¸”s: False
+		* @brief ãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰SceneDataã‚’èª­ã¿è¾¼ã‚€
+		* @param _path	: ãƒ•ã‚¡ã‚¤ãƒ«ãƒ‘ã‚¹
+		* @param _id	: ã‚·ãƒ¼ãƒ³ID
+		* @return æˆåŠŸ: True, å¤±æ•—: False
 		*/
 		bool LoadSceneFromFile(const std::string& _name);
 
 		/**
-		 * @brief ƒV[ƒ“‚ğƒvƒŠƒ[ƒh‚·‚é
-		 * @param _name : ƒV[ƒ“ID
-		 * @return ¬Œ÷: True, ¸”s: False
+		 * @brief ã‚·ãƒ¼ãƒ³ã‚’ãƒ—ãƒªãƒ­ãƒ¼ãƒ‰ã™ã‚‹
+		 * @param _name : ã‚·ãƒ¼ãƒ³ID
+		 * @return æˆåŠŸ: True, å¤±æ•—: False
 		 */
 		bool PreloadScene(const std::string& _name);
 
 		/**
-		 * @brief ƒvƒŠƒ[ƒh‚³‚ê‚½ƒV[ƒ“‚ğ—LŒø‰»‚·‚é
-		 * @param _name : ƒV[ƒ“–¼
-		 * @return ¬Œ÷: True, ¸”s: False
+		 * @brief ãƒ—ãƒªãƒ­ãƒ¼ãƒ‰ã•ã‚ŒãŸã‚·ãƒ¼ãƒ³ã‚’æœ‰åŠ¹åŒ–ã™ã‚‹
+		 * @param _name : ã‚·ãƒ¼ãƒ³å
+		 * @return æˆåŠŸ: True, å¤±æ•—: False
 		 */
 		bool ActivatePreloadedScene(const std::string& _name);
 
 		/**
-		 * @brief SceneØ‚è‘Ö‚¦
-		 * @param _newScene : V‚µ‚¢ƒV[ƒ“ID
-		 * @return ¬Œ÷: TrueA¸”s: False
+		 * @brief Sceneåˆ‡ã‚Šæ›¿ãˆ
+		 * @param _newScene : æ–°ã—ã„ã‚·ãƒ¼ãƒ³ID
+		 * @return æˆåŠŸ: Trueã€å¤±æ•—: False
 		 */
 		bool ChangeScene(const SceneData::Id& _newScene, bool _unloadPrev = true);
 
 		/**
-		 * @brief SceneØ‚è‘Ö‚¦ƒŠƒNƒGƒXƒg
-		 * @param _newScene : V‚µ‚¢ƒV[ƒ“ID
+		 * @brief Sceneåˆ‡ã‚Šæ›¿ãˆãƒªã‚¯ã‚¨ã‚¹ãƒˆ
+		 * @param _newScene : æ–°ã—ã„ã‚·ãƒ¼ãƒ³ID
 		 */
 		void RequestChangeScene(const SceneData::Id& _newScene);
 		/**
-		 * @brief SceneØ‚è‘Ö‚¦ƒŠƒNƒGƒXƒgi‘JˆÚî•ñ•t‚«j
-		 * @param _newScene : V‚µ‚¢ƒV[ƒ“ID
-		 * @param _info : ƒV[ƒ“‘JˆÚî•ñ
+		 * @brief Sceneåˆ‡ã‚Šæ›¿ãˆãƒªã‚¯ã‚¨ã‚¹ãƒˆï¼ˆé·ç§»æƒ…å ±ä»˜ãï¼‰
+		 * @param _newScene : æ–°ã—ã„ã‚·ãƒ¼ãƒ³ID
+		 * @param _info : ã‚·ãƒ¼ãƒ³é·ç§»æƒ…å ±
 		 */
 		void RequestChangeScene(const SceneData::Id& _newScene, const SceneTransitionInfo& _info);
 
 		/**
-		 * @brief •Û—¯’†‚ÌƒV[ƒ“Ø‚è‘Ö‚¦ƒŠƒNƒGƒXƒg‚ğÀs
-		 * @return ¬Œ÷: TrueA¸”s: False
+		 * @brief ä¿ç•™ä¸­ã®ã‚·ãƒ¼ãƒ³åˆ‡ã‚Šæ›¿ãˆãƒªã‚¯ã‚¨ã‚¹ãƒˆã‚’å®Ÿè¡Œ
+		 * @return æˆåŠŸ: Trueã€å¤±æ•—: False
 		 */
 		bool FlushSceneChangeRequest();
 
 		/**
-		 * @brief •Û—¯’†‚ÌƒV[ƒ“Ø‚è‘Ö‚¦ƒŠƒNƒGƒXƒg‚ª‚ ‚é‚©
-		 * @return True: ‚ ‚é, False: ‚È‚¢
+		 * @brief ä¿ç•™ä¸­ã®ã‚·ãƒ¼ãƒ³åˆ‡ã‚Šæ›¿ãˆãƒªã‚¯ã‚¨ã‚¹ãƒˆãŒã‚ã‚‹ã‹
+		 * @return True: ã‚ã‚‹, False: ãªã„
 		 */
 		bool HasPendingSceneChange() const { return pending_scene_change_.has_value(); }
 
 		/**
-		 * @brief ƒV[ƒ“‚Ì’Ç‰Á
-		 * @param _id ’Ç‰Á‚·‚éƒV[ƒ“ID
-		 * @return ¬Œ÷: True, ¸”s: False
+		 * @brief ã‚·ãƒ¼ãƒ³ã®è¿½åŠ 
+		 * @param _id è¿½åŠ ã™ã‚‹ã‚·ãƒ¼ãƒ³ID
+		 * @return æˆåŠŸ: True, å¤±æ•—: False
 		 */
 		bool AddScene(const SceneData::Id& _id);
 
 		/**
-		 * @brief ƒAƒNƒeƒBƒu‚ÈƒV[ƒ“‚ğƒŠƒ[ƒh
-		 * @return ¬Œ÷: TrueA¸”s: False
+		 * @brief ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªã‚·ãƒ¼ãƒ³ã‚’ãƒªãƒ­ãƒ¼ãƒ‰
+		 * @return æˆåŠŸ: Trueã€å¤±æ•—: False
 		 */
 		bool ReloadActiveScene();
 		
 		/**
-		 * @brief ‘S‚Ä‚ÌƒV[ƒ“‚ğƒŠƒ[ƒh
-		 * @return ¬Œ÷: TrueA¸”s: False
+		 * @brief å…¨ã¦ã®ã‚·ãƒ¼ãƒ³ã‚’ãƒªãƒ­ãƒ¼ãƒ‰
+		 * @return æˆåŠŸ: Trueã€å¤±æ•—: False
 		 */
 		bool ReloadAllScene();
 
 		/**
-		 * @brief SceneData‚ğƒAƒNƒeƒBƒu‚É‚·‚é
-		 * @param _id		: ƒV[ƒ“ID
-		 * @param unloadPrev: ‘O‚ÌƒV[ƒ“‚ğƒAƒ“ƒ[ƒh‚·‚é‚©‚Ç‚¤‚©
-		 * @return ¬Œ÷: TrueA¸”s: False
+		 * @brief SceneDataã‚’ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã«ã™ã‚‹
+		 * @param _id		: ã‚·ãƒ¼ãƒ³ID
+		 * @param unloadPrev: å‰ã®ã‚·ãƒ¼ãƒ³ã‚’ã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰ã™ã‚‹ã‹ã©ã†ã‹
+		 * @return æˆåŠŸ: Trueã€å¤±æ•—: False
 		 */
 		bool SetActiveScene(const SceneData::Id& _id, bool _unloadPrev = true);
 
 		/**
-		 * @brief ƒAƒNƒeƒBƒu‚ÈSceneData‚ÌID‚ğæ“¾
-		 * @return ƒAƒNƒeƒBƒu‚ÈSceneData‚ÌID, –³‚¢ê‡: nullopt
+		 * @brief ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªSceneDataã®IDã‚’å–å¾—
+		 * @return ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªSceneDataã®ID, ç„¡ã„å ´åˆ: nullopt
 		 */
 		std::optional<SceneData::Id> GetActiveScene() const;
 
 		/**
-		 * @brief SceneData‚ÉEntity‚ğ’Ç‰Á
-		 * @param _id	ƒV[ƒ“ID
-		 * @param _e	’Ç‰Á‚·‚éEntity
+		 * @brief SceneDataã«Entityã‚’è¿½åŠ 
+		 * @param _id	ã‚·ãƒ¼ãƒ³ID
+		 * @param _e	è¿½åŠ ã™ã‚‹Entity
 		 */
 		void AddEntityToScene(const SceneData::Id& _id, ecs::Entity _e);
 		/**
-		 * @brief SceneData‚©‚çEntity‚ğíœ
-		 * @param _id ƒV[ƒ“ID
-		 * @param _e íœ‚·‚éEntity
+		 * @brief SceneDataã‹ã‚‰Entityã‚’å‰Šé™¤
+		 * @param _id ã‚·ãƒ¼ãƒ³ID
+		 * @param _e å‰Šé™¤ã™ã‚‹Entity
 		 */
 		void RemoveEntityFromScene(const SceneData::Id& _id, ecs::Entity _e);
 		/**
-		 * @brief SceneData‚ÉŠÜ‚Ü‚ê‚éEntityˆê——‚ğæ“¾
-		 * @param _id: ƒV[ƒ“ID
-		 * @return ŠÜ‚Ü‚ê‚éEntityˆê——
+		 * @brief SceneDataã«å«ã¾ã‚Œã‚‹Entityä¸€è¦§ã‚’å–å¾—
+		 * @param _id: ã‚·ãƒ¼ãƒ³ID
+		 * @return å«ã¾ã‚Œã‚‹Entityä¸€è¦§
 		 */
 		const std::vector<ecs::Entity>& GetEntitiesInScene(const SceneData::Id& _id) const;
 
 		/**
-		 * @brief Entity”jŠüƒR[ƒ‹ƒoƒbƒN
-		 * @param _e ”jŠü‚³‚ê‚½Entity
+		 * @brief Entityç ´æ£„æ™‚ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
+		 * @param _e ç ´æ£„ã•ã‚ŒãŸEntity
 		 */
 		void OnEntityDestroyed(ecs::Entity _e);
 
 		/**
-		 * @brief •Û—¯’†‚ÌƒV[ƒ“‘JˆÚî•ñ‚ğæ“¾
-		 * @return •Û—¯’†‚ÌƒV[ƒ“‘JˆÚî•ñ, –³‚¢ê‡: nullopt
+		 * @brief ä¿ç•™ä¸­ã®ã‚·ãƒ¼ãƒ³é·ç§»æƒ…å ±ã‚’å–å¾—
+		 * @return ä¿ç•™ä¸­ã®ã‚·ãƒ¼ãƒ³é·ç§»æƒ…å ±, ç„¡ã„å ´åˆ: nullopt
 		 */
 		const std::optional<SceneTransitionInfo>& GetPendingTransitionInfo() const { return pending_transition_info_; }
 		
 		/**
-		 * @brief •Û—¯’†‚ÌƒV[ƒ“‘JˆÚî•ñ‚ğíœ
+		 * @brief ä¿ç•™ä¸­ã®ã‚·ãƒ¼ãƒ³é·ç§»æƒ…å ±ã‚’å‰Šé™¤
 		 */
 		void ClearPendingTransitionInfo() { pending_transition_info_.reset(); }
 
-		// ƒCƒxƒ“ƒg [ToDo] ‚Ü‚¾‰¼’u‚«
+		// ã‚¤ãƒ™ãƒ³ãƒˆ [ToDo] ã¾ã ä»®ç½®ã
 		//OnSceneEvent OnAfterSceneUnload;
 		//OnSceneEvent OnBeforeSceneLoad;
 
@@ -202,24 +202,24 @@ namespace scene {
 
 	private:
 		/**
-		 * @brief ƒV[ƒ“ID‚ğ¶¬
-		 * @param _base	ƒx[ƒX‚Æ‚È‚é–¼‘O
-		 * @return ƒ†ƒj[ƒN‚ÈƒV[ƒ“ID
+		 * @brief ã‚·ãƒ¼ãƒ³IDã‚’ç”Ÿæˆ
+		 * @param _base	ãƒ™ãƒ¼ã‚¹ã¨ãªã‚‹åå‰
+		 * @return ãƒ¦ãƒ‹ãƒ¼ã‚¯ãªã‚·ãƒ¼ãƒ³ID
 		 */
 		SceneData::Id GenerateId(const std::string& _base);
 
 	private:
 		ecs::Coordinator& ecs_;
-		std::unordered_map<SceneData::Id, SceneData> scenes_{};		// ƒV[ƒ“ˆê——
-		std::unordered_map<std::string, SceneData> preloaded_scenes_{};	// ƒvƒŠƒ[ƒh‚³‚ê‚½ƒV[ƒ“ˆê——
-		std::optional<SceneData::Id> active_scene_{};				// ƒAƒNƒeƒBƒu‚ÈƒV[ƒ“ID
-		std::optional<SceneData::Id> pending_scene_change_{};		// •Û—¯’†‚ÌƒV[ƒ“•ÏX
-		std::optional<SceneTransitionInfo> pending_transition_info_{};	// •Û—¯’†‚ÌƒV[ƒ“‘JˆÚî•ñiƒV[ƒ“Ø‚è‘Ö‚¦‚ÆƒZƒbƒg‚Åg—pj
-		std::unique_ptr<ecs_serial::SceneSerializer> serializer_{};	// ƒV[ƒ“ƒVƒŠƒAƒ‰ƒCƒU[
+		std::unordered_map<SceneData::Id, SceneData> scenes_{};		// ã‚·ãƒ¼ãƒ³ä¸€è¦§
+		std::unordered_map<std::string, SceneData> preloaded_scenes_{};	// ãƒ—ãƒªãƒ­ãƒ¼ãƒ‰ã•ã‚ŒãŸã‚·ãƒ¼ãƒ³ä¸€è¦§
+		std::optional<SceneData::Id> active_scene_{};				// ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªã‚·ãƒ¼ãƒ³ID
+		std::optional<SceneData::Id> pending_scene_change_{};		// ä¿ç•™ä¸­ã®ã‚·ãƒ¼ãƒ³å¤‰æ›´
+		std::optional<SceneTransitionInfo> pending_transition_info_{};	// ä¿ç•™ä¸­ã®ã‚·ãƒ¼ãƒ³é·ç§»æƒ…å ±ï¼ˆã‚·ãƒ¼ãƒ³åˆ‡ã‚Šæ›¿ãˆã¨ã‚»ãƒƒãƒˆã§ä½¿ç”¨ï¼‰
+		std::unique_ptr<ecs_serial::SceneSerializer> serializer_{};	// ã‚·ãƒ¼ãƒ³ã‚·ãƒªã‚¢ãƒ©ã‚¤ã‚¶ãƒ¼
 
 
 
-		// ---------- ƒfƒoƒbƒOŠÖ˜A ---------- // 
+		// ---------- ãƒ‡ãƒãƒƒã‚°é–¢é€£ ---------- // 
 	private:
 		void DebugCurrentScene();
 	private:

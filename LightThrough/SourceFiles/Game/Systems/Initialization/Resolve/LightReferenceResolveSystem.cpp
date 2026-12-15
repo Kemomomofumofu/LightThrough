@@ -1,9 +1,9 @@
-/**
+ï»¿/**
  * @file LightReferenceResolveSystem.cpp
  */
 
 
- // // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/Systems/Initialization/Resolve/LightReferenceResolveSystem.h>
 #include <Game/ECS/Coordinator.h>
 
@@ -12,7 +12,7 @@
 
 
 namespace ecs {
-	// ! @brief ‰Šú‰»
+	// ! @brief åˆæœŸåŒ–
 	void LightReferenceResolveSystem::Init()
 	{
 		Signature signature;
@@ -20,14 +20,14 @@ namespace ecs {
 		ecs_.SetSystemSignature<LightReferenceResolveSystem>(signature);
 	}
 
-	// ! @brief XV
+	// ! @brief æ›´æ–°
 	void LightReferenceResolveSystem::Update(float _dt)
 	{
 		//if (!active_) { return; }
 
 		for (auto const& e : entities_) {
 			auto pc = ecs_.GetComponent<PlayerController>(e);
-			// targetName‚©‚çtarget‚ğ‰ğŒˆ
+			// targetNameã‹ã‚‰targetã‚’è§£æ±º
 			auto entitiesWithName = ecs_.GetEntitiesWithComponent<Name>();
 			for (auto const& targetEntity : entitiesWithName) {
 				auto nameComp = ecs_.GetComponent<ecs::Name>(targetEntity);
@@ -38,7 +38,7 @@ namespace ecs {
 			}
 		}
 
-		// memo: ˆê“x‚¾‚¯Às‚È‚Ì‚Å”ñƒAƒNƒeƒBƒu‰»A¡Œã©“®‰»‚·‚é
+		// memo: ä¸€åº¦ã ã‘å®Ÿè¡Œãªã®ã§éã‚¢ã‚¯ãƒ†ã‚£ãƒ–åŒ–ã€ä»Šå¾Œè‡ªå‹•åŒ–ã™ã‚‹
 		active_ = false;
 	}
 }

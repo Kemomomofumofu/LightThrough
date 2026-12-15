@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file GraphicsResource.h
- * @brief ƒOƒ‰ƒtƒBƒbƒN‚ÌƒŠƒ\[ƒX
+ * @brief ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã®ãƒªã‚½ãƒ¼ã‚¹
  * @author Arima Keita
  * @date 2025-06-25
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Core/Common.h>
 #include <DX3D/Core/Base.h>
 #include <DX3D/Graphics/GraphicsLogUtils.h>
@@ -16,9 +16,9 @@
 
 
 /**
- * @brief ƒOƒ‰ƒtƒBƒbƒNƒXƒŠƒ\[ƒX
+ * @brief ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¹ãƒªã‚½ãƒ¼ã‚¹
  *
- * ƒeƒNƒXƒ`ƒƒ‚âƒoƒbƒtƒ@‚È‚ÇAƒŠƒ\[ƒX¶¬EŠÇ—‚É•K—v‚Èî•ñ‚ğŠÇ—‚·‚éƒNƒ‰ƒXB
+ * ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚„ãƒãƒƒãƒ•ã‚¡ãªã©ã€ãƒªã‚½ãƒ¼ã‚¹ç”Ÿæˆãƒ»ç®¡ç†ã«å¿…è¦ãªæƒ…å ±ã‚’ç®¡ç†ã™ã‚‹ã‚¯ãƒ©ã‚¹ã€‚
  */
 namespace dx3d {
 	struct GraphicsResourceDesc {

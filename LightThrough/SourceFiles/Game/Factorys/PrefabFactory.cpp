@@ -1,12 +1,12 @@
-/**
+ï»¿/**
  * @file PrefabSystem.h
- * @brief ƒIƒuƒWƒFƒNƒg‚ğ¶¬‚µ‚½‚è
+ * @brief ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ç”Ÿæˆã—ãŸã‚Š
  * @author Arima Keita
  * @date 2025-08-20
  */
 
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/ECS/Coordinator.h>
 #include <Game/ECS/Entity.h>
 
@@ -35,7 +35,7 @@ namespace ecs {
 		SpotLight spot{};
 		ecs_.RequestAddComponent(e, spot);
 
-		// todo: «—ˆ“I‚É‚Í‰e‚ğ—‚Æ‚³‚È‚¢‚à‚Ì‚Æ‚µ‚ÄAƒ‰ƒCƒg‚ÌˆÊ’u‚ğ•`‰æ‚µ‚½‚¢B
+		// todo: å°†æ¥çš„ã«ã¯å½±ã‚’è½ã¨ã•ãªã„ã‚‚ã®ã¨ã—ã¦ã€ãƒ©ã‚¤ãƒˆã®ä½ç½®ã‚’æç”»ã—ãŸã„ã€‚
 		//MeshRenderer mr{};
 		//mr.meshName = "Sphere";
 		//ecs_.RequestAddComponent(e, mr);

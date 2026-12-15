@@ -1,24 +1,24 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file Vertex.h
- * @brief ’¸“_ƒf[ƒ^\‘¢
+ * @brief é ‚ç‚¹ãƒ‡ãƒ¼ã‚¿æ§‹é€ 
  * @author Arima Keita
  * @date 2025-09-12
  */
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <DirectXMath.h>
 
 namespace dx3d {
 	/**
-	 * @brief ’¸“_ƒf[ƒ^\‘¢
+	 * @brief é ‚ç‚¹ãƒ‡ãƒ¼ã‚¿æ§‹é€ 
 	 *
-	 * ’¸“_‚ÌˆÊ’u‚ÆFA‚ğ•Û‚·‚é\‘¢‘Ì
+	 * é ‚ç‚¹ã®ä½ç½®ã¨è‰²ã€ã‚’ä¿æŒã™ã‚‹æ§‹é€ ä½“
 	 */
 	struct Vertex {
-		DirectX::XMFLOAT3 position; // ’¸“_‚ÌˆÊ’u
-		DirectX::XMFLOAT4 color;    // ’¸“_‚ÌF
-		DirectX::XMFLOAT3 normal;   // ’¸“_‚Ì–@üƒxƒNƒgƒ‹
-		DirectX::XMFLOAT2 uv;       // ’¸“_‚ÌUVÀ•W
+		DirectX::XMFLOAT3 position; // é ‚ç‚¹ã®ä½ç½®
+		DirectX::XMFLOAT4 color;    // é ‚ç‚¹ã®è‰²
+		DirectX::XMFLOAT3 normal;   // é ‚ç‚¹ã®æ³•ç·šãƒ™ã‚¯ãƒˆãƒ«
+		DirectX::XMFLOAT2 uv;       // é ‚ç‚¹ã®UVåº§æ¨™
 	};
 }

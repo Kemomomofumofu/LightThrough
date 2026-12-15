@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file GraphicsDevice.cpp
- * @brief ƒOƒ‰ƒtƒBƒbƒNƒfƒoƒCƒX‚Ì’è‹`
+ * @brief ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ãƒ‡ãƒã‚¤ã‚¹ã®å®šç¾©
  * @author Arima Keita
  * @date 2025-07-16
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Graphics/GraphicsDevice.h>
 #include <DX3D/Graphics/GraphicsLogUtils.h>
 #include <DX3D/Graphics/SwapChain.h>
@@ -17,12 +17,12 @@
 #include <DX3D/Graphics/Buffers/IndexBuffer.h>
 #include <DX3D/Graphics/Buffers/ConstantBuffer.h>
 
-/*---------- –¼‘O‹óŠÔ ----------*/
+/*---------- åå‰ç©ºé–“ ----------*/
 
 namespace dx3d {
 	/**
-	 * @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	 * @param _desc ƒOƒ‰ƒtƒBƒbƒNƒfƒoƒCƒX‚Ì’è‹`
+	 * @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	 * @param _desc ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ãƒ‡ãƒã‚¤ã‚¹ã®å®šç¾©
 	 */
 	GraphicsDevice::GraphicsDevice(const GraphicsDeviceDesc& _desc) : Base(_desc.base)
 	{
@@ -33,14 +33,14 @@ namespace dx3d {
 		createDeviceFlags |= D3D11_CREATE_DEVICE_DEBUG;
 #endif
 
-		// ƒfƒoƒCƒX‚Ì¶¬
-		DX3DGraphicsLogThrowOnFail(D3D11CreateDevice(NULL, D3D_DRIVER_TYPE_HARDWARE, NULL, createDeviceFlags, NULL, 0, D3D11_SDK_VERSION, &d3d_device_, &featureLevel, &immediate_context_), "Direct3D11‚Ì‰Šú‰»‚É¸”s");
-		// DXGIƒfƒoƒCƒX‚ğæ“¾
-		DX3DGraphicsLogThrowOnFail(d3d_device_->QueryInterface(IID_PPV_ARGS(&dxgi_device_)), "IDXGIDevice‚Ìæ“¾‚É¸”s");
-		// g—p’†‚ÌGPUƒAƒ_ƒvƒ^‚ğæ“¾
-		DX3DGraphicsLogThrowOnFail(dxgi_device_->GetParent(IID_PPV_ARGS(&dxgi_adapter_)), "IDXGIAdapter‚Ìæ“¾‚É¸”s");
-		// DXGIƒtƒ@ƒNƒgƒŠ‚ğæ“¾
-		DX3DGraphicsLogThrowOnFail(dxgi_adapter_->GetParent(IID_PPV_ARGS(&dxgi_factory_)), "IDXGIFactory‚Ìæ“¾‚É¸”s");
+		// ãƒ‡ãƒã‚¤ã‚¹ã®ç”Ÿæˆ
+		DX3DGraphicsLogThrowOnFail(D3D11CreateDevice(NULL, D3D_DRIVER_TYPE_HARDWARE, NULL, createDeviceFlags, NULL, 0, D3D11_SDK_VERSION, &d3d_device_, &featureLevel, &immediate_context_), "Direct3D11ã®åˆæœŸåŒ–ã«å¤±æ•—");
+		// DXGIãƒ‡ãƒã‚¤ã‚¹ã‚’å–å¾—
+		DX3DGraphicsLogThrowOnFail(d3d_device_->QueryInterface(IID_PPV_ARGS(&dxgi_device_)), "IDXGIDeviceã®å–å¾—ã«å¤±æ•—");
+		// ä½¿ç”¨ä¸­ã®GPUã‚¢ãƒ€ãƒ—ã‚¿ã‚’å–å¾—
+		DX3DGraphicsLogThrowOnFail(dxgi_device_->GetParent(IID_PPV_ARGS(&dxgi_adapter_)), "IDXGIAdapterã®å–å¾—ã«å¤±æ•—");
+		// DXGIãƒ•ã‚¡ã‚¯ãƒˆãƒªã‚’å–å¾—
+		DX3DGraphicsLogThrowOnFail(dxgi_adapter_->GetParent(IID_PPV_ARGS(&dxgi_factory_)), "IDXGIFactoryã®å–å¾—ã«å¤±æ•—");
 	}
 
 	GraphicsDevice::~GraphicsDevice()
@@ -48,7 +48,7 @@ namespace dx3d {
 	}
 
 	/**
-	 * @brief ƒXƒƒbƒvƒ`ƒF[ƒ“‚ğ¶¬‚·‚é
+	 * @brief ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ãƒ¼ãƒ³ã‚’ç”Ÿæˆã™ã‚‹
 	 */
 	SwapChainPtr GraphicsDevice::CreateSwapChain(const SwapChainDesc& _desc)
 	{
@@ -56,7 +56,7 @@ namespace dx3d {
 	}
 
 	/**
-	 * @brief ƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg‚ğ¶¬
+	 * @brief ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã‚’ç”Ÿæˆ
 	 */
 	DeviceContextPtr GraphicsDevice::CreateDeviceContext()
 	{
@@ -64,7 +64,7 @@ namespace dx3d {
 	}
 
 	/**
-	 * @brief ƒVƒF[ƒ_‚ğƒRƒ“ƒpƒCƒ‹
+	 * @brief ã‚·ã‚§ãƒ¼ãƒ€ã‚’ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«
 	 */
 	ShaderBinaryPtr GraphicsDevice::CompileShader(const ShaderBinary::ShaderCompileDesc& _desc) const
 	{
@@ -75,7 +75,7 @@ namespace dx3d {
 	}
 
 	/**
-	 * @brief PSO‚ğ¶¬
+	 * @brief PSOã‚’ç”Ÿæˆ
 	 */
 	GraphicsPipelineStatePtr GraphicsDevice::CreateGraphicsPipelineState(const GraphicsPipelineStateDesc& _desc) const
 	{
@@ -83,7 +83,7 @@ namespace dx3d {
 	}
 
 	/**
-	 * @brief VertexBuffer‚ğ¶¬‚·‚é
+	 * @brief VertexBufferã‚’ç”Ÿæˆã™ã‚‹
 	 */
 	VertexBufferPtr GraphicsDevice::CreateVertexBuffer(const VertexBufferDesc& _desc)
 	{
@@ -91,7 +91,7 @@ namespace dx3d {
 	}
 
 	/**
-	 * @brief IndexBuffer‚ğ¶¬‚·‚é
+	 * @brief IndexBufferã‚’ç”Ÿæˆã™ã‚‹
 	 */
 	IndexBufferPtr GraphicsDevice::CreateIndexBuffer(const IndexBufferDesc& _desc)
 	{
@@ -99,14 +99,14 @@ namespace dx3d {
 	}
 
 	/**
-	 * @brief ConstantBuffer¶¬‚·‚é
+	 * @brief ConstantBufferç”Ÿæˆã™ã‚‹
 	 */
 	ConstantBufferPtr GraphicsDevice::CreateConstantBuffer(const ConstantBufferDesc& _desc)
 	{
 		return std::make_shared<ConstantBuffer>(_desc, GetGraphicsResourceDesc());
 	}
 
-	//! @brief StructuredBuffer¶¬‚·‚é
+	//! @brief StructuredBufferç”Ÿæˆã™ã‚‹
 	StructuredBufferPtr GraphicsDevice::CreateStructuredBuffer(const StructuredBufferDesc& _desc)
 	{
 		return std::make_shared<StructuredBuffer>(_desc, GetGraphicsResourceDesc());
@@ -121,7 +121,7 @@ namespace dx3d {
 	}
 
 
-	//! @brief Instancing‚Åg‚¤ƒoƒbƒtƒ@‚Ì¶¬
+	//! @brief Instancingã§ä½¿ã†ãƒãƒƒãƒ•ã‚¡ã®ç”Ÿæˆ
 	auto GraphicsDevice::CreateInstanceBuffer(const std::vector<InstanceDataMain>& _data)
 	{
 		VertexBufferDesc desc{
@@ -133,13 +133,13 @@ namespace dx3d {
 		return CreateVertexBuffer(desc);
 	}
 
-	//! @brief ƒVƒF[ƒ_ƒLƒƒƒbƒVƒ…‚Ì¶¬
+	//! @brief ã‚·ã‚§ãƒ¼ãƒ€ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã®ç”Ÿæˆ
 	std::unique_ptr<ShaderCache> GraphicsDevice::CreateShaderCache(const ShaderCache::ShaderCacheDesc& _desc)
 	{
 		return std::make_unique<ShaderCache>(_desc, GetGraphicsResourceDesc());
 	}
 
-	//! @brief ƒpƒCƒvƒ‰ƒCƒ“ƒLƒƒƒbƒVƒ…‚Ì¶¬
+	//! @brief ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã®ç”Ÿæˆ
 	std::unique_ptr<PipelineCache> GraphicsDevice::CreatePipelineCache(const PipelineCache::PipelineCacheDesc& _desc)
 	{
 		return std::make_unique<PipelineCache>(_desc, GetGraphicsResourceDesc());
@@ -172,22 +172,22 @@ namespace dx3d {
 	}
 
 	/**
-	 * @brief ƒRƒ}ƒ“ƒh‚ÌÀs
-	 * @param _context ‚Ö‚ÌQÆ
+	 * @brief ã‚³ãƒãƒ³ãƒ‰ã®å®Ÿè¡Œ
+	 * @param _context ã¸ã®å‚ç…§
 	 */
 	void GraphicsDevice::ExecuteCommandList(DeviceContext& _context)
 	{
 		Microsoft::WRL::ComPtr<ID3D11CommandList> list{};
-		// ƒRƒ}ƒ“ƒh‚ğƒŠƒXƒg‚É‚Ü‚Æ‚ß‚Äæ“¾
-		DX3DGraphicsLogThrowOnFail(_context.deferred_context_->FinishCommandList(false, &list), "FinishCommandList‚ª¸”s");
-		// æ“¾‚µ‚½ƒRƒ}ƒ“ƒhƒŠƒXƒg‚ğÀs
+		// ã‚³ãƒãƒ³ãƒ‰ã‚’ãƒªã‚¹ãƒˆã«ã¾ã¨ã‚ã¦å–å¾—
+		DX3DGraphicsLogThrowOnFail(_context.deferred_context_->FinishCommandList(false, &list), "FinishCommandListãŒå¤±æ•—");
+		// å–å¾—ã—ãŸã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆã‚’å®Ÿè¡Œ
 		immediate_context_->ExecuteCommandList(list.Get(), false);
 	}
 
 
 	/**
-	 * @brief ƒOƒ‰ƒtƒBƒbƒNƒŠƒ\[ƒX‚Ìæ“¾
-	 * @return GraphicsResourceDesc\‘¢‘Ì
+	 * @brief ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ãƒªã‚½ãƒ¼ã‚¹ã®å–å¾—
+	 * @return GraphicsResourceDescæ§‹é€ ä½“
 	 */
 	GraphicsResourceDesc GraphicsDevice::GetGraphicsResourceDesc() const noexcept
 	{

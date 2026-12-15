@@ -1,19 +1,19 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file MeshRenderer.h
- * @brief Mesh‚ÌHandle‚ğ‚ÂƒRƒ“ƒ|[ƒlƒ“ƒg
+ * @brief Meshã®Handleã‚’æŒã¤ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
  * @author Arima Keita
  * @date 2025-09-03
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <memory>
 #include <DX3D/Graphics/Meshes/MeshHandle.h>
 #include <Game/Serialization/ComponentReflection.h>
 
 namespace ecs {
 	struct MeshRenderer {
-		std::string meshName = "Cube"; // ƒƒbƒVƒ…–¼(“Ç‚İ‚İ—p)
+		std::string meshName = "Cube"; // ãƒ¡ãƒƒã‚·ãƒ¥å(èª­ã¿è¾¼ã¿ç”¨)
 		::dx3d::MeshHandle handle{};
 	};
 }

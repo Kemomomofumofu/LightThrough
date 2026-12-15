@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file ConstantBuffer.h
- * @brief ’è”ƒoƒbƒtƒ@
+ * @brief å®šæ•°ãƒãƒƒãƒ•ã‚¡
  * @author Arima Keita
  * @date 2025-09-05
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <d3d11.h>
 #include <DirectXMath.h>
 #include <DX3D/Graphics/GraphicsResource.h>
@@ -32,11 +32,11 @@ namespace dx3d {
 				pInit = &init;
 			}
 
-			DX3DGraphicsLogThrowOnFail(device_.CreateBuffer(&bd, pInit, &buffer_), "ConstantBuffer CreateBuffer‚É¸”s");
+			DX3DGraphicsLogThrowOnFail(device_.CreateBuffer(&bd, pInit, &buffer_), "ConstantBuffer CreateBufferã«å¤±æ•—");
 		}
 
-		//! @brief ƒoƒbƒtƒ@XV
-		// memo: Update‚ÍContext‚ÌÓ–±‚É‚µ‚½‚Ù‚¤‚ªContext‚ª“®‚«‰ñ‚ç‚È‚­‚Ä‚æ‚©‚Á‚½‚È...”½È
+		//! @brief ãƒãƒƒãƒ•ã‚¡æ›´æ–°
+		// memo: Updateã¯Contextã®è²¬å‹™ã«ã—ãŸã»ã†ãŒContextãŒå‹•ãå›ã‚‰ãªãã¦ã‚ˆã‹ã£ãŸãª...åçœ
 		void Update(DeviceContext& _cxt, const void* _data, size_t _size)
 		{
 			auto context = _cxt.GetDeferredContext().Get();
@@ -44,7 +44,7 @@ namespace dx3d {
 			D3D11_MAPPED_SUBRESOURCE mapped{};
 			DX3DGraphicsLogThrowOnFail(
 				context->Map(buffer_.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped),
-				"ConstantBuffer Map‚É¸”s"
+				"ConstantBuffer Mapã«å¤±æ•—"
 			);
 
 			memcpy(mapped.pData, _data, _size);

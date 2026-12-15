@@ -1,9 +1,9 @@
-/**
+ï»¿/**
  * @file MeshHandleResolveSystem.cpp
  */
 
 
- // // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/Systems/Initialization/Resolve/MeshHandleResolveSystem.h>
 #include <Game/ECS/Coordinator.h>
 
@@ -12,7 +12,7 @@
 
 
 namespace ecs {
-	// ! @brief ‰Šú‰»
+	// ! @brief åˆæœŸåŒ–
 	void MeshHandleResolveSystem::Init()
 	{
 		Signature signature;
@@ -20,25 +20,25 @@ namespace ecs {
 		ecs_.SetSystemSignature<MeshHandleResolveSystem>(signature);
 	}
 
-	// ! @brief XV
+	// ! @brief æ›´æ–°
 	void MeshHandleResolveSystem::Update(float _dt)
 	{
 		//if (!active_) { return; }
 
 		for (auto const& e : entities_) {
 			auto mr = ecs_.GetComponent<MeshRenderer>(e);
-			// meshName‚©‚çmeshHandle‚ğ‰ğŒˆ
-			if (mr->handle.IsValid()) { continue; } // ‚·‚Å‚É‰ğŒˆÏ‚İ
+			// meshNameã‹ã‚‰meshHandleã‚’è§£æ±º
+			if (mr->handle.IsValid()) { continue; } // ã™ã§ã«è§£æ±ºæ¸ˆã¿
 			auto handle = mesh_registry_.GetHandleByName(mr->meshName);
 			if (handle.IsValid()) {
 				mr->handle = handle;
 			}
 			else {
-				DebugLogWarning("[MeshHandleResolveSystem] –¢“o˜^‚ÌMesh: {}", mr->meshName);
+				DebugLogWarning("[MeshHandleResolveSystem] æœªç™»éŒ²ã®Mesh: {}", mr->meshName);
 			}
 		}
 
-		// memo: ˆê“x‚¾‚¯Às‚È‚Ì‚Å”ñƒAƒNƒeƒBƒu‰»A¡Œã©“®‰»‚·‚é
+		// memo: ä¸€åº¦ã ã‘å®Ÿè¡Œãªã®ã§éã‚¢ã‚¯ãƒ†ã‚£ãƒ–åŒ–ã€ä»Šå¾Œè‡ªå‹•åŒ–ã™ã‚‹
 		active_ = false;
 	}
 }

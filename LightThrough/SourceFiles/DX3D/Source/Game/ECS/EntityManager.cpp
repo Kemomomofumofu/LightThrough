@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file EntityManager.cpp
- * @brief ƒGƒ“ƒeƒBƒeƒBƒ}ƒl[ƒWƒƒ
+ * @brief ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ãƒãƒãƒ¼ã‚¸ãƒ£
  * @author Arima Keita
  * @date 2025-08-06
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/ECS/EntityManager.h>
 #include <cassert>
 #include <stdexcept>
@@ -15,90 +15,90 @@
 namespace ecs {
 	EntityManager::EntityManager()
 	{
-		versions_.resize(1);	// ‰Šú‰» // memo: 0”Ô–Ú‚ÌIndex‚ÍNullˆµ‚¢
+		versions_.resize(1);	// åˆæœŸåŒ– // memo: 0ç•ªç›®ã®Indexã¯Nullæ‰±ã„
 		versions_[0] = 0;
 
-		alive_.resize(1);		// ¶‘¶ŠÇ—‚Ì‰Šú‰»
+		alive_.resize(1);		// ç”Ÿå­˜ç®¡ç†ã®åˆæœŸåŒ–
 		alive_[0] = 0;
 
 		signatures_.resize(1);
 	}
 
 	/**
-	 * @brief ƒGƒ“ƒeƒBƒeƒB‚Ì¶¬
-	 * @return ƒGƒ“ƒeƒBƒeƒB
+	 * @brief ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ã®ç”Ÿæˆ
+	 * @return ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£
 	 */
 	Entity EntityManager::Create()
 	{
 		uint32_t index = 0;
 
-		// Ä—˜—p‰Â”\‚ÈIndex‚ª‚ ‚é‚È‚ç
+		// å†åˆ©ç”¨å¯èƒ½ãªIndexãŒã‚ã‚‹ãªã‚‰
 		if (!free_index_.empty()) {
 			index = free_index_.front();
 			free_index_.pop();
 		}
-		// ‚È‚¢‚È‚ç
+		// ãªã„ãªã‚‰
 		else {
-			// index‚Í1‚©‚çn‚Ü‚é
-			index = ++next_index_;	// V‹K‚ÌIndex
+			// indexã¯1ã‹ã‚‰å§‹ã¾ã‚‹
+			index = ++next_index_;	// æ–°è¦ã®Index
 
-			const uint32_t maxIndex = (1u << ecs::INDEX_BITS) - 1u;	// Å‘åIndex’l
+			const uint32_t maxIndex = (1u << ecs::INDEX_BITS) - 1u;	// æœ€å¤§Indexå€¤
 			if (index > maxIndex) {
-				throw std::runtime_error("ƒGƒ“ƒeƒBƒeƒB‚ÌÅ‘å”‚ğ’´‚¦‚Ü‚µ‚½");
+				throw std::runtime_error("ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ã®æœ€å¤§æ•°ã‚’è¶…ãˆã¾ã—ãŸ");
 			}
 
-			EnsureCapacityForIndex(index);	// •K—v‚È—e—Ê‚ğŠm•Û
-			versions_[index] = 0;	// V‹KIndex‚ÌVersion‚ğ‰Šú‰»
-			signatures_[index].reset();	// Signature‚ğ‰Šú‰»
+			EnsureCapacityForIndex(index);	// å¿…è¦ãªå®¹é‡ã‚’ç¢ºä¿
+			versions_[index] = 0;	// æ–°è¦Indexã®Versionã‚’åˆæœŸåŒ–
+			signatures_[index].reset();	// Signatureã‚’åˆæœŸåŒ–
 		}
 
-		uint32_t version = versions_[index]; // Œ»İ‚ÌVersion‚ğæ“¾
-		alive_[index] = 1;	// ¶‘¶ƒtƒ‰ƒO‚ğ—§‚Ä‚é
+		uint32_t version = versions_[index]; // ç¾åœ¨ã®Versionã‚’å–å¾—
+		alive_[index] = 1;	// ç”Ÿå­˜ãƒ•ãƒ©ã‚°ã‚’ç«‹ã¦ã‚‹
 
-		// Entity‚ğ¶¬
+		// Entityã‚’ç”Ÿæˆ
 		return Entity{ ecs::CreateEntity(index, version) };
 	}
 
 
 	/**
-	 * @brief ƒGƒ“ƒeƒBƒeƒB‚Ì”jŠü
-	 * @param _entity ”jŠü‚·‚éƒGƒ“ƒeƒBƒeƒB
+	 * @brief ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ã®ç ´æ£„
+	 * @param _entity ç ´æ£„ã™ã‚‹ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£
 	 */
 	void EntityManager::Destroy(Entity _entity)
 	{
-		uint32_t index = _entity.Index();	// Entity‚ÌIndex‚ğæ“¾
-		if (index == 0) { return; }	// Index‚ª0‚È‚çnullˆµ‚¢‚È‚Ì‚Å‰½‚à‚µ‚È‚¢
+		uint32_t index = _entity.Index();	// Entityã®Indexã‚’å–å¾—
+		if (index == 0) { return; }	// IndexãŒ0ãªã‚‰nullæ‰±ã„ãªã®ã§ä½•ã‚‚ã—ãªã„
 		if (index >= versions_.size()) { return; }
-		if (!IsValid(_entity)) { return; }	// –³Œø‚ÈEntity‚È‚ç‰½‚à‚µ‚È‚¢
+		if (!IsValid(_entity)) { return; }	// ç„¡åŠ¹ãªEntityãªã‚‰ä½•ã‚‚ã—ãªã„
 		
-		alive_[index] = 0;	// ¶‘¶ƒtƒ‰ƒO‚ğ‰º‚ë‚·
+		alive_[index] = 0;	// ç”Ÿå­˜ãƒ•ãƒ©ã‚°ã‚’ä¸‹ã‚ã™
 
-		versions_[index] = (versions_[index] + 1u) & ecs::VERSION_MASK;	// Version‚ği‚ß‚Ä–³Œø‰»
+		versions_[index] = (versions_[index] + 1u) & ecs::VERSION_MASK;	// Versionã‚’é€²ã‚ã¦ç„¡åŠ¹åŒ–
 		if (index < signatures_.size()) {
-			signatures_[index].reset();	// Signature‚ğ‰Šú‰»
+			signatures_[index].reset();	// Signatureã‚’åˆæœŸåŒ–
 		}
-		free_index_.push(index);	// Index‚ğÄ—˜—p‰Â”\ƒŠƒXƒg‚Ö
+		free_index_.push(index);	// Indexã‚’å†åˆ©ç”¨å¯èƒ½ãƒªã‚¹ãƒˆã¸
 	}
 
 	/**
-	 * @brief Entity‚ª—LŒø‚©‚Ç‚¤‚©
-	 * @param _entity Šm”F‚·‚éEntity
-	 * @return —LŒø: true, –³Œø: false
+	 * @brief EntityãŒæœ‰åŠ¹ã‹ã©ã†ã‹
+	 * @param _entity ç¢ºèªã™ã‚‹Entity
+	 * @return æœ‰åŠ¹: true, ç„¡åŠ¹: false
 	 */
 	bool EntityManager::IsValid(Entity _entity) const
 	{
-		uint32_t index = _entity.Index();	// Entity‚ÌIndex‚ğæ“¾
+		uint32_t index = _entity.Index();	// Entityã®Indexã‚’å–å¾—
 		if (index == 0) { return false; }
 		if (index >= versions_.size()) { return false; }
 		if (index >= alive_.size()) { return false; }
 
-		// ¶‘¶‚©‚ÂVersion‚ª“¯‚¶‚È‚ç—LŒø
+		// ç”Ÿå­˜ã‹ã¤VersionãŒåŒã˜ãªã‚‰æœ‰åŠ¹
 		return (alive_[index] != 0) && (versions_[index] == _entity.Version());
 	}
 
 
 	/**
-	 * @brief —LŒø‚ÈEntity‚ÌƒŠƒXƒg‚ğæ“¾
+	 * @brief æœ‰åŠ¹ãªEntityã®ãƒªã‚¹ãƒˆã‚’å–å¾—
 	 * @return 
 	 */
 	std::vector<Entity> EntityManager::GetAllEntities()
@@ -106,9 +106,9 @@ namespace ecs {
 		std::vector<Entity> result;
 
 		for (uint32_t i = 1; i < static_cast<uint32_t>(versions_.size()); ++i) {
-			Entity e = Entity(CreateEntity(i, versions_[i]));		// Version‚ÆIndex‚ğ‡‚í‚¹‚ÄEntity‚ğÄ\’z
+			Entity e = Entity(CreateEntity(i, versions_[i]));		// Versionã¨Indexã‚’åˆã‚ã›ã¦Entityã‚’å†æ§‹ç¯‰
 			if (IsValid(e)) {
-				result.push_back(e);	// —LŒø‚È‚à‚Ì‚Ì‚İƒŠƒXƒg‚É’Ç‰Á
+				result.push_back(e);	// æœ‰åŠ¹ãªã‚‚ã®ã®ã¿ãƒªã‚¹ãƒˆã«è¿½åŠ 
 			}
 		}
 
@@ -116,38 +116,38 @@ namespace ecs {
 	}
 
 	/**
-	 * @brief Entity‚ÌSignature‚ğİ’è
-	 * @param _entity ‘ÎÛ‚ÌEntity
-	 * @param _signature İ’è‚·‚éSignature
+	 * @brief Entityã®Signatureã‚’è¨­å®š
+	 * @param _entity å¯¾è±¡ã®Entity
+	 * @param _signature è¨­å®šã™ã‚‹Signature
 	 */
 	void EntityManager::SetSignature(Entity _entity, const Signature& _signature)
 	{
 		uint32_t index = _entity.Index();
 		if (index == 0) { return; }
-		EnsureCapacityForIndex(index);	// •K—v‚È—e—Ê‚ğŠm•Û
-		signatures_[index] = _signature;	// Signature‚ğİ’è
+		EnsureCapacityForIndex(index);	// å¿…è¦ãªå®¹é‡ã‚’ç¢ºä¿
+		signatures_[index] = _signature;	// Signatureã‚’è¨­å®š
 	}
 
 	/**
-	 * @brief Entity‚ÌSignature‚ğæ“¾
-	 * @param _entity ‘ÎÛ‚ÌEntity
+	 * @brief Entityã®Signatureã‚’å–å¾—
+	 * @param _entity å¯¾è±¡ã®Entity
 	 * @return Signature
 	 */
 	Signature EntityManager::GetSignature(Entity _entity) const
 	{
 		uint32_t index = _entity.Index();
 		if (index == 0) { return {}; }
-		return signatures_[index];	// Signature‚ğ•Ô‚·
+		return signatures_[index];	// Signatureã‚’è¿”ã™
 	}
 
 	/**
-	 * @brief w’è‚µ‚½Index‚Ì‚½‚ß‚É•K—v‚È—e—Ê‚ğŠm•Û‚·‚é
-	 * @param _index Šm•Û‚·‚éIndex
+	 * @brief æŒ‡å®šã—ãŸIndexã®ãŸã‚ã«å¿…è¦ãªå®¹é‡ã‚’ç¢ºä¿ã™ã‚‹
+	 * @param _index ç¢ºä¿ã™ã‚‹Index
 	 */
 	void EntityManager::EnsureCapacityForIndex(uint32_t _index)
 	{
 		if (_index >= versions_.size()) {
-			// ƒTƒCƒY‚ğŠg’£
+			// ã‚µã‚¤ã‚ºã‚’æ‹¡å¼µ
 			versions_.resize(_index + 1);
 			signatures_.resize(_index + 1);
 			alive_.resize(_index + 1);

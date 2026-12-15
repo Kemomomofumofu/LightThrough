@@ -1,28 +1,28 @@
-/**
+ï»¿/**
  * @file Display.h
- * @brief ƒXƒƒbƒvƒ`ƒFƒCƒ“‚ğ‚Â
+ * @brief ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ã‚’æŒã¤
  * @author Arima Keita
  * @date 2025-06-25
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Game/Display.h>
 #include <DX3D/Graphics/GraphicsDevice.h>
 
 
 /**
- * @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
- * @param _desc ƒfƒBƒXƒvƒŒƒC‚Ì’è‹`
+ * @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+ * @param _desc ãƒ‡ã‚£ã‚¹ãƒ—ãƒ¬ã‚¤ã®å®šç¾©
  */
 dx3d::Display::Display(const DisplayDesc& _desc) : Window(_desc.window) {
-	// ƒXƒƒbƒvƒ`ƒF[ƒ“‚Ì¶¬
+	// ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ãƒ¼ãƒ³ã®ç”Ÿæˆ
 	swap_chain_ = _desc.graphicsDevice.CreateSwapChain({ handle_, size_ });
 }
 
 
 /**
- * @brief ƒXƒƒbƒvƒ`ƒF[ƒ“‚Ìæ“¾
- * @return ƒXƒƒbƒvƒ`ƒF[ƒ“‚ÌQÆ
+ * @brief ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ãƒ¼ãƒ³ã®å–å¾—
+ * @return ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ãƒ¼ãƒ³ã®å‚ç…§
  */
 dx3d::SwapChain& dx3d::Display::GetSwapChain() noexcept {
 	return *swap_chain_;

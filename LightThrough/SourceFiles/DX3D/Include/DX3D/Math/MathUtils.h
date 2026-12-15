@@ -1,10 +1,10 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file MathUtils.h
- * @brief ”ŠwŠÖ”‚Ìƒwƒ‹ƒp[
+ * @brief æ•°å­¦é–¢æ•°ã®ãƒ˜ãƒ«ãƒ‘ãƒ¼
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <DirectXMath.h>
 #include <cmath>
 
@@ -13,7 +13,7 @@ namespace dx3d {
 		using namespace DirectX;
 
 		/**
-		 * @brief Œ¸Z
+		 * @brief æ¸›ç®—
 		 */
 		[[nodiscard]] inline XMFLOAT3 Sub(const XMFLOAT3& _a, const XMFLOAT3& _b) noexcept
 		{
@@ -21,7 +21,7 @@ namespace dx3d {
 		}
 
 		/**
-		 * @brief ‰ÁZ
+		 * @brief åŠ ç®—
 		 */
 		[[nodiscard]] inline XMFLOAT3 Add(const XMFLOAT3& _a, const XMFLOAT3& _b) noexcept
 		{
@@ -29,7 +29,7 @@ namespace dx3d {
 		}
 
 		/**
-		 * @brief ƒXƒJƒ‰[”{
+		 * @brief ã‚¹ã‚«ãƒ©ãƒ¼å€
 		 */
 		[[nodiscard]] inline XMFLOAT3 Scale(const XMFLOAT3& _v, float _s) noexcept
 		{
@@ -37,7 +37,7 @@ namespace dx3d {
 		}
 
 		/**
-		 * @brief ƒxƒNƒgƒ‹‚Ì”½“]
+		 * @brief ãƒ™ã‚¯ãƒˆãƒ«ã®åè»¢
 		 */
 		[[nodiscard]] inline XMFLOAT3 Negate(const XMFLOAT3& _v) noexcept
 		{
@@ -45,7 +45,7 @@ namespace dx3d {
 		}
 
 		/**
-		 * @brief “àÏ
+		 * @brief å†…ç©
 		 */
 		[[nodiscard]] inline float Dot(const XMFLOAT3& _a, const XMFLOAT3& _b) noexcept
 		{
@@ -53,7 +53,7 @@ namespace dx3d {
 		}
 
 		/**
-		 * @brief ŠOÏ
+		 * @brief å¤–ç©
 		 */
 		[[nodiscard]] inline XMFLOAT3 Cross(const XMFLOAT3& _a, const XMFLOAT3& _b) noexcept
 		{
@@ -66,7 +66,7 @@ namespace dx3d {
 
 
 		/**
-		 * @brief ƒxƒNƒgƒ‹‚Ì’·‚³‚Ì“ñæ
+		 * @brief ãƒ™ã‚¯ãƒˆãƒ«ã®é•·ã•ã®äºŒä¹—
 		 */
 		[[nodiscard]] inline float LengthSq(const XMFLOAT3& _v) noexcept
 		{
@@ -74,7 +74,7 @@ namespace dx3d {
 		}
 
 		/**
-		 * @brief ƒxƒNƒgƒ‹‚Ì’·‚³
+		 * @brief ãƒ™ã‚¯ãƒˆãƒ«ã®é•·ã•
 		 */
 		[[nodiscard]] inline float Length(const XMFLOAT3& _v) noexcept
 		{
@@ -82,9 +82,9 @@ namespace dx3d {
 		}
 
 		/**
-		 * @brief ƒxƒNƒgƒ‹‚Ì³‹K‰»
-		 * @param _v ³‹K‰»‚·‚éƒxƒNƒgƒ‹
-		 * @return ³‹K‰»‚³‚ê‚½ƒxƒNƒgƒ‹
+		 * @brief ãƒ™ã‚¯ãƒˆãƒ«ã®æ­£è¦åŒ–
+		 * @param _v æ­£è¦åŒ–ã™ã‚‹ãƒ™ã‚¯ãƒˆãƒ«
+		 * @return æ­£è¦åŒ–ã•ã‚ŒãŸãƒ™ã‚¯ãƒˆãƒ«
 		 */
 		[[nodiscard]] inline XMFLOAT3 Normalize(const XMFLOAT3& _v) noexcept
 		{
@@ -94,7 +94,7 @@ namespace dx3d {
 		}
 
 		/**
-		 * @brief 2“_ŠÔ‚Ì‹——£‚Ì“ñæ
+		 * @brief 2ç‚¹é–“ã®è·é›¢ã®äºŒä¹—
 		 */
 		[[nodiscard]] inline float DistSq(const XMFLOAT3& _a, const XMFLOAT3& _b) noexcept
 		{
@@ -103,8 +103,8 @@ namespace dx3d {
 		}
 
 		/**
-		 * @brief ŒÀ‚è‚È‚­ƒ[ƒ‚É‹ß‚¢‚©
-		 * @return true: ƒ[ƒ‚É‹ß‚¢, false: ‚»‚¤‚Å‚È‚¢
+		 * @brief é™ã‚Šãªãã‚¼ãƒ­ã«è¿‘ã„ã‹
+		 * @return true: ã‚¼ãƒ­ã«è¿‘ã„, false: ãã†ã§ãªã„
 		 */
 		[[nodiscard]] inline bool IsZeroVec(const XMFLOAT3& v) noexcept
 		{

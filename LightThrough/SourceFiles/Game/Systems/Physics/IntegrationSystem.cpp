@@ -1,10 +1,10 @@
-/**
+ï»¿/**
  * @file IntegrationSystem.cpp
- * @brief ‘¬“x‚ğtransform‚É”½‰f‚·‚é
+ * @brief é€Ÿåº¦ã‚’transformã«åæ˜ ã™ã‚‹
  */
 
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/Systems/Physics/IntegrationSystem.h>
 #include <Game/ECS/Coordinator.h>
 #include <Game/Components/Core/Transform.h>
@@ -13,7 +13,7 @@
 namespace ecs {
 	void IntegrationSystem::Init()
 	{
-		// •K{ƒRƒ“ƒ|[ƒlƒ“ƒg
+		// å¿…é ˆã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 		Signature signature;
 		signature.set(ecs_.GetComponentType<ecs::Transform>());
 		signature.set(ecs_.GetComponentType<ecs::Rigidbody>());
@@ -30,21 +30,21 @@ namespace ecs {
 
 			if (rb->isStatic || rb->isKinematic) { continue; }
 
-			// ¿—Ê‚Ì‹t” todo: ‰Šú‰»‚ÉƒLƒƒƒbƒVƒ…‚µ‚Æ‚¢‚Ä‚à‚¢‚¢‚©‚à‚µ‚ê‚È‚¢B
+			// è³ªé‡ã®é€†æ•° todo: åˆæœŸåŒ–æ™‚ã«ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã—ã¨ã„ã¦ã‚‚ã„ã„ã‹ã‚‚ã—ã‚Œãªã„ã€‚
 			const float invMass = (rb->mass > 0.0f) ? (1.0f / rb->mass) : 0.0f;
 
-			// üŒ`‰Á‘¬“x: (F / m)
+			// ç·šå½¢åŠ é€Ÿåº¦: (F / m)
 			const XMFLOAT3 accel{
 				rb->force.x * invMass,
 				rb->force.y * invMass,
 				rb->force.z * invMass
 			};
-			// memo: Semi-Implicit Euler–@
+			// memo: Semi-Implicit Euleræ³•
 			rb->linearVelocity.x += accel.x * _fixedDt;
 			rb->linearVelocity.y += accel.y * _fixedDt;
 			rb->linearVelocity.z += accel.z * _fixedDt;
 
-			// ˆÊ’uXV
+			// ä½ç½®æ›´æ–°
 			XMFLOAT3 add = {
 				rb->linearVelocity.x * _fixedDt,
 				rb->linearVelocity.y * _fixedDt,
@@ -52,8 +52,8 @@ namespace ecs {
 			};
 			tf->AddPosition(add);
 
-			// Šp‰^“® memo: Šµ«ƒeƒ“ƒ\ƒ‹–¢À‘•‚È‚Ì‚ÅAŒ»ó‚ÍŠp‰Á‘¬“x‚Í–¢ŒvZ
-			// Še‘¬“xƒxƒNƒgƒ‹‚©‚ç”÷¬‰ñ“]ƒ¢q‚ğì‚èA q <- ƒ¢q * q ‚ğŒvZ‚µ‚Ä‰ñ“]‚ğXV‚·‚éB
+			// è§’é‹å‹• memo: æ…£æ€§ãƒ†ãƒ³ã‚½ãƒ«æœªå®Ÿè£…ãªã®ã§ã€ç¾çŠ¶ã¯è§’åŠ é€Ÿåº¦ã¯æœªè¨ˆç®—
+			// å„é€Ÿåº¦ãƒ™ã‚¯ãƒˆãƒ«ã‹ã‚‰å¾®å°å›è»¢Î”qã‚’ä½œã‚Šã€ q <- Î”q * q ã‚’è¨ˆç®—ã—ã¦å›è»¢ã‚’æ›´æ–°ã™ã‚‹ã€‚
 			{
 				XMVECTOR w = XMLoadFloat3(&rb->angularVelocity);
 				float wLen = XMVectorGetX(XMVector3Length(w));

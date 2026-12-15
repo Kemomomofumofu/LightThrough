@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file GraphicsEngine.h
- * @brief ƒOƒ‰ƒtƒBƒbƒNƒGƒ“ƒWƒ“ƒNƒ‰ƒX
+ * @brief ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¨ãƒ³ã‚¸ãƒ³ã‚¯ãƒ©ã‚¹
  * @author Arima Keita
  * @date 2025-07-11
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <vector>
 #include <wrl/client.h>
 #include <DX3D/Core/Core.h>
@@ -69,7 +69,7 @@ namespace dx3d {
 
 		void ResolveSceneToBackBuffer();
 
-		// ---------- ƒ|ƒXƒgƒ`ƒF[ƒ“ ----------
+		// ---------- ãƒã‚¹ãƒˆãƒã‚§ãƒ¼ãƒ³ ----------
 		void InitPostProcessChain();
 		void RunPostProcessChain();
 		void ExecutePostPass(PostPassKind _kind, const OffscreenTarget& _src, OffscreenTarget& _dst);

@@ -1,9 +1,9 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file TextureRegistry.h
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <string>
 #include <unordered_map>
 #include <memory>
@@ -16,8 +16,8 @@ struct ID3D11ShaderResourceView;
 namespace dx3d {
 	class Texture;
 	/**
-	 * @brief “Ç‚İ‚Ü‚ê‚½ƒeƒNƒXƒ`ƒƒ‚ğid‚ÅŠÇ—‚·‚éƒŒƒWƒXƒgƒŠƒNƒ‰ƒX
-	 * @details Œ»óUI‚Ì‚İ‚Å‚Ìg—p‚ğ‘z’è‚µ‚Ä‚¢‚é‚½‚ßAsRGB‚Å‚Ì“Ç‚İ‚İ‚Ì‚İÀ‘•
+	 * @brief èª­ã¿è¾¼ã¾ã‚ŒãŸãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’idã§ç®¡ç†ã™ã‚‹ãƒ¬ã‚¸ã‚¹ãƒˆãƒªã‚¯ãƒ©ã‚¹
+	 * @details ç¾çŠ¶UIã®ã¿ã§ã®ä½¿ç”¨ã‚’æƒ³å®šã—ã¦ã„ã‚‹ãŸã‚ã€sRGBã§ã®èª­ã¿è¾¼ã¿ã®ã¿å®Ÿè£…
 	 *
 	 */
 	class TextureRegistry
@@ -26,18 +26,18 @@ namespace dx3d {
 		explicit TextureRegistry(ID3D11Device* _device);
 
 		/**
-		 * @brief ƒeƒNƒXƒ`ƒƒ[‚ğƒ[ƒh‚µ‚Äƒnƒ“ƒhƒ‹‚ğæ“¾
-		 * @param _path ƒtƒ@ƒCƒ‹ƒpƒX
-		 * @return ƒeƒNƒXƒ`ƒƒ[ƒnƒ“ƒhƒ‹
+		 * @brief ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ã‚’ãƒ­ãƒ¼ãƒ‰ã—ã¦ãƒãƒ³ãƒ‰ãƒ«ã‚’å–å¾—
+		 * @param _path ãƒ•ã‚¡ã‚¤ãƒ«ãƒ‘ã‚¹
+		 * @return ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ãƒãƒ³ãƒ‰ãƒ«
 		 */
 		TextureHandle Load(const std::string& _path);
 
 		/**
-		 * @brief ƒeƒNƒXƒ`ƒƒ[‚ğæ“¾
-		 * @param _path ƒtƒ@ƒCƒ‹ƒpƒX
-		 * @return ƒeƒNƒXƒ`ƒƒ[ƒ|ƒCƒ“ƒ^
+		 * @brief ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ã‚’å–å¾—
+		 * @param _path ãƒ•ã‚¡ã‚¤ãƒ«ãƒ‘ã‚¹
+		 * @return ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ãƒã‚¤ãƒ³ã‚¿
 		 *
-		 * @details ƒLƒƒƒbƒVƒ…‚É‘¶İ‚µ‚È‚¢ê‡‚Íƒ[ƒh‚µ‚ÄƒLƒƒƒbƒVƒ…‚É•Û‘¶‚·‚é
+		 * @details ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã«å­˜åœ¨ã—ãªã„å ´åˆã¯ãƒ­ãƒ¼ãƒ‰ã—ã¦ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã«ä¿å­˜ã™ã‚‹
 		 */
 		const TexturePtr Get(const std::string& _path);
 		const TexturePtr Get(const TextureHandle& _handle);
@@ -49,11 +49,11 @@ namespace dx3d {
 	private:
 		ID3D11Device* device_{};
 
-		int next_id_ = 1; // Ÿ‚ÉŠ„‚è“–‚Ä‚éID
+		int next_id_ = 1; // æ¬¡ã«å‰²ã‚Šå½“ã¦ã‚‹ID
 
 		std::unordered_map<std::string, TextureHandle	> path_to_handle_{}; // key -> handle
 		std::unordered_map<int, TexturePtr> id_to_texture_{}; // handle.id -> Texture
 
-		std::string base_path_ = "Assets/Textures/"; // ƒeƒNƒXƒ`ƒƒ‚Ìƒx[ƒXƒpƒX
+		std::string base_path_ = "Assets/Textures/"; // ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ãƒ™ãƒ¼ã‚¹ãƒ‘ã‚¹
 	};
 } // namespace dx3d

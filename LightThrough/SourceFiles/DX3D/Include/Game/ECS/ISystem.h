@@ -1,18 +1,18 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file ISystem.h
- * @brief Update‚ğ‚ÂƒVƒXƒeƒ€‚ÌƒCƒ“ƒ^[ƒtƒF[ƒX
+ * @brief Updateã‚’æŒã¤ã‚·ã‚¹ãƒ†ãƒ ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
  * @author Arima Keita
  * @date 2025-08-08
  */
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <set>
 #include <DX3D/Core/Base.h>
 #include <Game/GameLogUtils.h>
 
 namespace ecs {
-	// ---------- ‘O•ûéŒ¾ ---------- //
+	// ---------- å‰æ–¹å®£è¨€ ---------- //
 	struct Entity;
 	class Coordinator;
 
@@ -34,26 +34,26 @@ namespace ecs {
 		virtual void OnSceneLoaded() {}
 
 		/**
-		 * @brief ˆê“x‚¾‚¯Às‚·‚éƒVƒXƒeƒ€‚©
-		 * @return true: ˆê“x‚¾‚¯Às, false: –ˆƒtƒŒ[ƒ€Às
+		 * @brief ä¸€åº¦ã ã‘å®Ÿè¡Œã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ ã‹
+		 * @return true: ä¸€åº¦ã ã‘å®Ÿè¡Œ, false: æ¯ãƒ•ãƒ¬ãƒ¼ãƒ å®Ÿè¡Œ
 		 */
 		bool IsOneShot() const { return one_shot_; }
 
 		
 		/**
-		 * @brief active‚ÌØ‚è‘Ö‚¦
-		 * @param _active —LŒø‚É‚·‚é‚©–³Œø‚É‚·‚é‚©
+		 * @brief activeã®åˆ‡ã‚Šæ›¿ãˆ
+		 * @param _active æœ‰åŠ¹ã«ã™ã‚‹ã‹ç„¡åŠ¹ã«ã™ã‚‹ã‹
 		 */
 		void SetActive(bool _active) { active_ = _active; }
 
-		std::set<Entity> entities_;	// ˆ—‘ÎÛ‚ÌEntity‚ÌW‡
+		std::set<Entity> entities_;	// å‡¦ç†å¯¾è±¡ã®Entityã®é›†åˆ
 
 	protected:
-		ecs::Coordinator& ecs_; // ecs::Coordinator‚Ö‚ÌQÆ
+		ecs::Coordinator& ecs_; // ecs::Coordinatorã¸ã®å‚ç…§
 		scene::SceneManager& scene_manager_;
 		dx3d::GraphicsEngine& engine_;
 
-		bool one_shot_ = false; // ˆê“x‚¾‚¯Às‚·‚éƒVƒXƒeƒ€‚©
-		bool active_ = true; // ƒVƒXƒeƒ€‚ªƒAƒNƒeƒBƒu‚©
+		bool one_shot_ = false; // ä¸€åº¦ã ã‘å®Ÿè¡Œã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ ã‹
+		bool active_ = true; // ã‚·ã‚¹ãƒ†ãƒ ãŒã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã‹
 	};
 }

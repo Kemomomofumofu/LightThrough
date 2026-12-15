@@ -1,10 +1,10 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file TriggerEvents.h
- * @brief ƒgƒŠƒK[ƒCƒxƒ“ƒg—pƒRƒ“ƒ|[ƒlƒ“ƒg
+ * @brief ãƒˆãƒªã‚¬ãƒ¼ã‚¤ãƒ™ãƒ³ãƒˆç”¨ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <vector>
 #include <string>
 #include <Game/ECS/Entity.h>
@@ -13,45 +13,45 @@
 namespace ecs
 {
 	/**
-	 * @brief ƒgƒŠƒK[‚Ìí—Ş
+	 * @brief ãƒˆãƒªã‚¬ãƒ¼ã®ç¨®é¡
 	 */
 	enum class TriggerType : uint8_t {
 		None = 0,
-		Goal,	// ƒS[ƒ‹”»’è
-		Grab,	// ƒIƒuƒWƒFƒNƒg‚ğ‚Â‚©‚Ş
+		Goal,	// ã‚´ãƒ¼ãƒ«åˆ¤å®š
+		Grab,	// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ã¤ã‹ã‚€
 	};
 
 	/**
-	 * @brief ƒgƒŠƒK[‚Ì’è‹`
-	 * @details Collider::isTrigger=true ‚ÌEntity ‚É•t—^‚·‚éB
+	 * @brief ãƒˆãƒªã‚¬ãƒ¼ã®å®šç¾©
+	 * @details Collider::isTrigger=true ã®Entity ã«ä»˜ä¸ã™ã‚‹ã€‚
 	 */
 	struct TriggerTag
 	{
-		int type = 0;	// ƒgƒŠƒK[‚Ìí—Ş
-		std::string param{};	// ”Ä—pƒpƒ‰ƒ[ƒ^	(‘JˆÚæƒV[ƒ“–¼‚È‚Ç)
+		int type = 0;	// ãƒˆãƒªã‚¬ãƒ¼ã®ç¨®é¡
+		std::string param{};	// æ±ç”¨ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿	(é·ç§»å…ˆã‚·ãƒ¼ãƒ³åãªã©)
 	};
 
 	/**
-	 * @brief 1ƒtƒŒ[ƒ€’†‚É”­¶‚µ‚½ƒgƒŠƒK[Õ“ËƒCƒxƒ“ƒg
-	 * @details Õ“Ë‚ğƒVƒXƒeƒ€‚ÅŒŸo‚µ‚ÄA‘ÎÛEntity‚É•t—^‚·‚éB
+	 * @brief 1ãƒ•ãƒ¬ãƒ¼ãƒ ä¸­ã«ç™ºç”Ÿã—ãŸãƒˆãƒªã‚¬ãƒ¼è¡çªã‚¤ãƒ™ãƒ³ãƒˆ
+	 * @details è¡çªã‚’ã‚·ã‚¹ãƒ†ãƒ ã§æ¤œå‡ºã—ã¦ã€å¯¾è±¡Entityã«ä»˜ä¸ã™ã‚‹ã€‚
 	 */
 	struct TriggerContact
 	{
 		struct Entry {
-			Entity other;		// Õ“Ë‘Šè
-			TriggerType type;	// ‘Šè‚ÌTriggerType
-			std::string param;	// ‘Šè‚Ìparam
+			Entity other;		// è¡çªç›¸æ‰‹
+			TriggerType type;	// ç›¸æ‰‹ã®TriggerType
+			std::string param;	// ç›¸æ‰‹ã®param
 		};
 		std::vector<Entry> entries{};
 	};
 
 	/**
-	 * @brief ‚Â‚©‚İƒŠƒNƒGƒXƒg todo: ƒVƒXƒeƒ€‚ª–¢À‘•
+	 * @brief ã¤ã‹ã¿ãƒªã‚¯ã‚¨ã‚¹ãƒˆ todo: ã‚·ã‚¹ãƒ†ãƒ ãŒæœªå®Ÿè£…
 	 */
 	struct GrabRequest
 	{
-		Entity grabber;	// ‚Â‚©‚Ş‘¤
-		Entity target;	// ‚Â‚©‚Ü‚ê‚é‘¤
+		Entity grabber;	// ã¤ã‹ã‚€å´
+		Entity target;	// ã¤ã‹ã¾ã‚Œã‚‹å´
 	};
 } // namespace ecs
 

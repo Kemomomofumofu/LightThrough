@@ -1,25 +1,25 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file LightDepthRenderSystem.h
- * @brief •`‰æƒVƒXƒeƒ€
+ * @brief æç”»ã‚·ã‚¹ãƒ†ãƒ 
  * @author Arima Keita
  * @date 2025-09-01
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <wrl/client.h>
 #include <unordered_map>
 #include <DX3D/Core/Core.h>
 #include <DX3D/Graphics/Buffers/InstanceData.h>
 #include <Game/ECS/ISystem.h>
 
-// ---------- ‘O•ûéŒ¾ ---------- //
+// ---------- å‰æ–¹å®£è¨€ ---------- //
 namespace dx3d {
 	class GraphicsEngine;
 }
 
 namespace ecs {
-	//! @brief ƒCƒ“ƒXƒ^ƒ“ƒX•`‰æ—pƒoƒbƒ`\‘¢‘Ì
+	//! @brief ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹æç”»ç”¨ãƒãƒƒãƒæ§‹é€ ä½“
 	// shadowPass
 	struct InstanceBatchShadow {
 		dx3d::VertexBufferPtr vb{};
@@ -29,7 +29,7 @@ namespace ecs {
 		size_t instanceOffset = 0;
 	};
 
-	//! @brief ƒ‰ƒCƒg‚²‚Æ‚ÌƒVƒƒƒhƒEî•ñƒGƒ“ƒgƒŠ
+	//! @brief ãƒ©ã‚¤ãƒˆã”ã¨ã®ã‚·ãƒ£ãƒ‰ã‚¦æƒ…å ±ã‚¨ãƒ³ãƒˆãƒª
 	struct ShadowLightEntry {
 		ecs::Entity light;
 		DirectX::XMFLOAT4X4 lightViewProj;
@@ -37,50 +37,50 @@ namespace ecs {
 	};
 
 	/**
-	 * @brief •`‰æƒVƒXƒeƒ€
+	 * @brief æç”»ã‚·ã‚¹ãƒ†ãƒ 
 	 *
-	 * @detail •K{G<Transform>, <Mesh>
+	 * @detail å¿…é ˆï¼›<Transform>, <Mesh>
 	 */
 	class LightDepthRenderSystem : public ISystem {
 	public:
 		explicit LightDepthRenderSystem(const SystemDesc& _desc);
-		//! @brief ‰Šú‰»
+		//! @brief åˆæœŸåŒ–
 		void Init() override;
-		//! @brief XV
+		//! @brief æ›´æ–°
 		void Update(float _dt) override;
 		/**
-		 * @brief ƒGƒ“ƒeƒBƒeƒB”jŠüˆ—
-		 * @param _e ”jŠü‚³‚ê‚½ƒGƒ“ƒeƒBƒeƒB
+		 * @brief ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ç ´æ£„æ™‚å‡¦ç†
+		 * @param _e ç ´æ£„ã•ã‚ŒãŸã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£
 		 */
 		void OnEntityDestroyed(Entity _e) override;
 
 		/**
-		 * @brief ƒVƒƒƒhƒEƒ}ƒbƒvSRVæ“¾
-		 * @return SRVƒ|ƒCƒ“ƒ^
+		 * @brief ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—SRVå–å¾—
+		 * @return SRVãƒã‚¤ãƒ³ã‚¿
 		 */
 		ID3D11ShaderResourceView* GetShadowMapSRVs() const { return shadow_srvs_.Get(); }
 
 		/**
-		 * @brief ƒVƒƒƒhƒEƒ}ƒbƒv—pƒTƒ“ƒvƒ‰[ƒXƒe[ƒgæ“¾
-		 * @return ƒTƒ“ƒvƒ‰[ƒXƒe[ƒgƒ|ƒCƒ“ƒ^
+		 * @brief ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ç”¨ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ã‚¹ãƒ†ãƒ¼ãƒˆå–å¾—
+		 * @return ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ã‚¹ãƒ†ãƒ¼ãƒˆãƒã‚¤ãƒ³ã‚¿
 		 */
 		ID3D11SamplerState* GetShadowSampler() const { return shadow_sampler_.Get(); }
 
 		uint32_t GetShadowMapWidth() const { return SHADOW_MAP_WIDTH; }
 		uint32_t GetShadowMapHeight() const { return SHADOW_MAP_HEIGHT; }
 
-		//! @brief ƒ‰ƒCƒgƒGƒ“ƒeƒBƒeƒB‚ÌƒVƒƒƒhƒEî•ñæ“¾
+		//! @brief ãƒ©ã‚¤ãƒˆã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ã®ã‚·ãƒ£ãƒ‰ã‚¦æƒ…å ±å–å¾—
 		std::vector<ShadowLightEntry> GetShadowLights() const { return shadow_lights_; }
 	private:
-		//! @brief ƒoƒbƒ`ûW
+		//! @brief ãƒãƒƒãƒåé›†
 		void CollectBatches();
-		//! @brief ƒoƒbƒ`XV
+		//! @brief ãƒãƒƒãƒæ›´æ–°
 		void UpdateBatches();
-		//! @brief ƒVƒƒƒhƒEƒ}ƒbƒv•`‰æƒpƒX
+		//! @brief ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—æç”»ãƒ‘ã‚¹
 		void RenderShadowPass(ShadowLightEntry _entry, ID3D11DepthStencilView* _dsv);
-		//! @brief ƒCƒ“ƒXƒ^ƒ“ƒXƒoƒbƒtƒ@‚Ìì¬‚Ü‚½‚ÍƒŠƒTƒCƒY
+		//! @brief ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ä½œæˆã¾ãŸã¯ãƒªã‚µã‚¤ã‚º
 		void CreateOrResizeInstanceBufferShadow(size_t _requiredInstanceCapacity);
-		// ƒVƒƒƒhƒEƒ}ƒbƒv—pƒŠƒ\[ƒX‚Ìì¬
+		// ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ç”¨ãƒªã‚½ãƒ¼ã‚¹ã®ä½œæˆ
 		void CreateShadowResources(uint32_t _texHeight, uint32_t _texWidth, uint32_t _arraySize);
 
 
@@ -92,19 +92,19 @@ namespace ecs {
 		const uint32_t SHADOW_MAP_WIDTH = 2048;
 		const uint32_t SHADOW_MAP_HEIGHT = 2048;
 
-		std::vector<InstanceBatchShadow> shadow_batches_{}; // ƒVƒƒƒhƒEƒpƒX‚Ìƒoƒbƒ`
+		std::vector<InstanceBatchShadow> shadow_batches_{}; // ã‚·ãƒ£ãƒ‰ã‚¦ãƒ‘ã‚¹ã®ãƒãƒƒãƒ
 		std::shared_ptr<dx3d::VertexBuffer> instance_buffer_shadow_{};
 		size_t instance_buffer_capacity_{};
-		dx3d::ConstantBufferPtr cb_light_matrix_{};	// ’è”ƒoƒbƒtƒ@
+		dx3d::ConstantBufferPtr cb_light_matrix_{};	// å®šæ•°ãƒãƒƒãƒ•ã‚¡
 
-		// ƒVƒƒƒhƒEƒ}ƒbƒv—pƒŠƒ\[ƒX
+		// ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ç”¨ãƒªã‚½ãƒ¼ã‚¹
 		Microsoft::WRL::ComPtr<ID3D11Texture2D> shadow_depth_tex_{};
 		std::vector<Microsoft::WRL::ComPtr<ID3D11DepthStencilView>> shadow_dsvs_{};
 		Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> shadow_srvs_{};
 		//std::vector<Microsoft::WRL::ComPtr<ID3D11ShaderResourceView>> shadow_srvs_{};
 		Microsoft::WRL::ComPtr<ID3D11SamplerState> shadow_sampler_{};
 
-		// ƒ‰ƒCƒg‚²‚Æ‚ÌƒVƒƒƒhƒEî•ñ
+		// ãƒ©ã‚¤ãƒˆã”ã¨ã®ã‚·ãƒ£ãƒ‰ã‚¦æƒ…å ±
 		std::vector<ShadowLightEntry> shadow_lights_;
 
 	};

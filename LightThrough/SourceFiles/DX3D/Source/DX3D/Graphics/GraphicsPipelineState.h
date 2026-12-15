@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file GraphicsPipelineState.h
- * @brief ƒpƒCƒvƒ‰ƒCƒ“‚Åg—p‚³‚ê‚éƒVƒF[ƒ_[‚ğ•Û‚·‚éƒNƒ‰ƒX
+ * @brief ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã§ä½¿ç”¨ã•ã‚Œã‚‹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚’ä¿æŒã™ã‚‹ã‚¯ãƒ©ã‚¹
  * @author Arima Keita
  * @date 2025-06-25
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Graphics/GraphicsResource.h>
 #include <DX3D/Graphics/PipelineKey.h>
 
@@ -44,16 +44,16 @@ namespace dx3d {
 
 
 	/**
-	 * @brief ƒOƒ‰ƒtƒBƒbƒNƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒgƒNƒ‰ƒX
+	 * @brief ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã‚¯ãƒ©ã‚¹
 	 *
-	 * VertexShader‚âPixelShaderA‚»‚ê‚É‘Î‚·‚éInputLayout‚Æ‚¢‚Á‚½ƒpƒCƒvƒ‰ƒCƒ“‚ÉŠÖ‚·‚é‚à‚Ì‚ğ•Û‚·‚éƒNƒ‰ƒX
+	 * VertexShaderã‚„PixelShaderã€ãã‚Œã«å¯¾ã™ã‚‹InputLayoutã¨ã„ã£ãŸãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã«é–¢ã™ã‚‹ã‚‚ã®ã‚’ä¿æŒã™ã‚‹ã‚¯ãƒ©ã‚¹
 	 */
 	class GraphicsPipelineState final : public GraphicsResource {
 	public:
 		GraphicsPipelineState(const GraphicsPipelineStateDesc& _desc, const GraphicsResourceDesc& _gDesc);
 
 		/**
-		 * @brief ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ğ“K—p‚·‚é
+		 * @brief ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã‚’é©ç”¨ã™ã‚‹
 		 * @param _context 
 		 */
 		void Apply(ID3D11DeviceContext* _context) const;

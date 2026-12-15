@@ -1,11 +1,11 @@
-#pragma once
+ï»¿#pragma once
 
 /**
  * @file Light.h
  * @brief Brief description of this file.
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <cstdint>
 #include <cmath>
 #include <DirectXMath.h>
@@ -28,30 +28,30 @@ namespace ecs {
 		//Point,
 	};
 
-	//! @brief ƒ‰ƒCƒg‹¤’Êƒf[ƒ^
+	//! @brief ãƒ©ã‚¤ãƒˆå…±é€šãƒ‡ãƒ¼ã‚¿
 	struct LightCommon
 	{
-		DirectX::XMFLOAT3 color = { 1.0f, 1.0f, 1.0f };	// F
-		float intensity = 100.0f;									// æZŒW”
-		bool enabled = true;									// —LŒøƒtƒ‰ƒO
+		DirectX::XMFLOAT3 color = { 1.0f, 1.0f, 1.0f };	// è‰²
+		float intensity = 100.0f;									// ä¹—ç®—ä¿‚æ•°
+		bool enabled = true;									// æœ‰åŠ¹ãƒ•ãƒ©ã‚°
 		uint32_t _pad0[3]{};
 	};
 
 
 
-	//! @brief •½sŒõŒ¹
+	//! @brief å¹³è¡Œå…‰æº
 	struct DirectionalLight
 	{
-		// Transform‚ğg—p
+		// Transformã‚’ä½¿ç”¨
 	};
 
 
-	//! @brief ƒXƒ|ƒbƒgƒ‰ƒCƒg
+	//! @brief ã‚¹ãƒãƒƒãƒˆãƒ©ã‚¤ãƒˆ
 	struct SpotLight
 	{
-		float range = 100.0f;	// “’B‹——£
-		float innerAngleRad = 0.49f; // “à‘¤Šp“x(ƒ‰ƒWƒAƒ“)
-		float outerAngleRad = 0.5f; // ŠO‘¤Šp“x(ƒ‰ƒWƒAƒ“)
+		float range = 100.0f;	// åˆ°é”è·é›¢
+		float innerAngleRad = 0.49f; // å†…å´è§’åº¦(ãƒ©ã‚¸ã‚¢ãƒ³)
+		float outerAngleRad = 0.5f; // å¤–å´è§’åº¦(ãƒ©ã‚¸ã‚¢ãƒ³)
 
 		static constexpr float MIN_OUTER_RAD = 0.001f;
 
@@ -69,14 +69,14 @@ namespace ecs {
 
 		}
 
-		//! @brief ”¼Šp‚©‚ç‘SŠp‚Ö•ÏŠ·
+		//! @brief åŠè§’ã‹ã‚‰å…¨è§’ã¸å¤‰æ›
 		inline float CalcFovYRadians() const noexcept { return (std::max)(2.0f * MIN_OUTER_RAD, 2.0f * outerAngleRad); }
 
 		inline float OuterCos() const noexcept { return cosf(outerAngleRad); }
 		inline float InnerCos() const noexcept { return cosf(innerAngleRad); }
 	};
 
-	// GPU‚É‘—‚éÛ‚Ég‚¤\‘¢‘Ì
+	// GPUã«é€ã‚‹éš›ã«ä½¿ã†æ§‹é€ ä½“
 	struct LightCPU
 	{
 		/* type */
@@ -85,14 +85,14 @@ namespace ecs {
 		DirectX::XMFLOAT4 pos_type{}; // xyz = pos, w = type
 		DirectX::XMFLOAT4 dir_range{}; // xyz = dir, w = range
 		DirectX::XMFLOAT4 color{};
-		DirectX::XMFLOAT4 spotAngles_shadowIndex{}; // x = innerCos, y = outerCos, z = shadowMapIndex ,w –¢g—p
+		DirectX::XMFLOAT4 spotAngles_shadowIndex{}; // x = innerCos, y = outerCos, z = shadowMapIndex ,w æœªä½¿ç”¨
 	};
 
 	struct CBLight
 	{
 		int lightCount; uint32_t _pad0[3];
 		LightCPU lights[MAX_LIGHTS];
-		DirectX::XMFLOAT4X4 lightViewProj[MAX_LIGHTS]; // Šeƒ‰ƒCƒg‚Ìƒrƒ…[Ë‰es—ñ
+		DirectX::XMFLOAT4X4 lightViewProj[MAX_LIGHTS]; // å„ãƒ©ã‚¤ãƒˆã®ãƒ“ãƒ¥ãƒ¼å°„å½±è¡Œåˆ—
 	};
 
 	struct CBLightMatrix
@@ -100,15 +100,15 @@ namespace ecs {
 		DirectX::XMFLOAT4X4 lightViewProj;
 	};
 
-	static_assert(sizeof(LightCPU) == 64, "LightCPU‚ÌƒTƒCƒY‚ª•s³(4 * 16 bytes)");
+	static_assert(sizeof(LightCPU) == 64, "LightCPUã®ã‚µã‚¤ã‚ºãŒä¸æ­£(4 * 16 bytes)");
 
 
 	/**
-	 * @brief LightCPU\’z
+	 * @brief LightCPUæ§‹ç¯‰
 	 * @param _tf transformComponent
 	 * @param _common lightCommonComponent
-	 * @param _spot spotLightComponent‚Ìƒ|ƒCƒ“ƒ^(ƒXƒ|ƒbƒgƒ‰ƒCƒg‚Å‚È‚¢ê‡‚Ínullptr)
-	 * @return \’z‚³‚ê‚½LightCPU
+	 * @param _spot spotLightComponentã®ãƒã‚¤ãƒ³ã‚¿(ã‚¹ãƒãƒƒãƒˆãƒ©ã‚¤ãƒˆã§ãªã„å ´åˆã¯nullptr)
+	 * @return æ§‹ç¯‰ã•ã‚ŒãŸLightCPU
 	 */
 	inline LightCPU BuildLightCPU(const Transform* _tf, const LightCommon* _common, const SpotLight* _spot)
 	{
@@ -141,17 +141,17 @@ namespace ecs {
 	{
 		using namespace DirectX;
 
-		// Transform‚ÌŒ»İ‚Ì•ûŒüƒxƒNƒgƒ‹‚ğæ“¾
+		// Transformã®ç¾åœ¨ã®æ–¹å‘ãƒ™ã‚¯ãƒˆãƒ«ã‚’å–å¾—
 		XMFLOAT3 ff3 = _tf->GetWorldForwardCached();
 		XMFLOAT3 uf3 = _tf->GetWorldUpCached();
 
 		XMVECTOR f = XMVector3Normalize(XMLoadFloat3(&ff3));
 		XMVECTOR u = XMVector3Normalize(XMLoadFloat3(&uf3));
 
-		// ‘O•ûŒü‚Æã•ûŒü‚ª‚Ù‚Ú•½s‚Èê‡‚Í•Ê‚Ìã•ûŒü‚ğg—p
+		// å‰æ–¹å‘ã¨ä¸Šæ–¹å‘ãŒã»ã¼å¹³è¡Œãªå ´åˆã¯åˆ¥ã®ä¸Šæ–¹å‘ã‚’ä½¿ç”¨
 		float dotFU = XMVectorGetX(XMVector3Dot(f, u));
 		if (fabsf(dotFU) > 0.98f) {
-			// •Ê²‚ğ‚·
+			// åˆ¥è»¸ã‚’è©¦ã™
 			XMVECTOR alt = XMVectorSet(0, 0, 1, 0);
 			if (fabsf(XMVectorGetX(XMVector3Dot(f, alt))) > 0.9f) {
 				alt = XMVectorSet(1, 0, 0, 0);
@@ -159,15 +159,15 @@ namespace ecs {
 			u = XMVector3Normalize(XMVector3Cross(alt, f));
 		}
 		else {
-			// ’¼Œğ‰»: up‚©‚çforward‚Ö‚ÌË‰e¬•ª‚ğœ‹
+			// ç›´äº¤åŒ–: upã‹ã‚‰forwardã¸ã®å°„å½±æˆåˆ†ã‚’é™¤å»
 			u = XMVector3Normalize(u - f * XMVectorGetX(XMVector3Dot(f, u)));
 		}
 
-		// ƒrƒ…[s—ñ‚ğ\’z
+		// ãƒ“ãƒ¥ãƒ¼è¡Œåˆ—ã‚’æ§‹ç¯‰
 		XMVECTOR eye = _tf->GetWorldPositionV();
 		XMMATRIX view = XMMatrixLookToLH(eye, f, u);
 
-		// Ë‰es—ñ‚ğ\’z
+		// å°„å½±è¡Œåˆ—ã‚’æ§‹ç¯‰
 		XMMATRIX proj;
 		if (_spot) {
 			float fovY = _spot->CalcFovYRadians();
@@ -183,17 +183,17 @@ namespace ecs {
 	}
 }
 
-// ---------- ƒRƒ“ƒ|[ƒlƒ“ƒg”½‰f’è‹` ---------- //
-// ƒ‰ƒCƒg‹¤’Êƒf[ƒ^
+// ---------- ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆåæ˜ å®šç¾© ---------- //
+// ãƒ©ã‚¤ãƒˆå…±é€šãƒ‡ãƒ¼ã‚¿
 ECS_REFLECT_BEGIN(ecs::LightCommon)
 ECS_REFLECT_FIELD(color),
 ECS_REFLECT_FIELD(intensity),
 ECS_REFLECT_FIELD(enabled)
 ECS_REFLECT_END()
-// •½sŒõŒ¹
+// å¹³è¡Œå…‰æº
 ECS_REFLECT_BEGIN(ecs::DirectionalLight)
 ECS_REFLECT_END()
-// ƒXƒ|ƒbƒgƒ‰ƒCƒg
+// ã‚¹ãƒãƒƒãƒˆãƒ©ã‚¤ãƒˆ
 ECS_REFLECT_BEGIN(ecs::SpotLight)
 ECS_REFLECT_FIELD(range),
 ECS_REFLECT_FIELD(innerAngleRad),

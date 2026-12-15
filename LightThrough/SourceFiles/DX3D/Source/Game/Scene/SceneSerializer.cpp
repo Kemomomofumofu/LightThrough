@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file SceneSerializer.cpp
- * @brief Scene‚ÌSave/Load
+ * @brief Sceneã®Save/Load
  * @author Arima Keita
  * @date 2025-09-19
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <fstream>
 #include <filesystem>
 #include <DirectXMath.h>
@@ -52,8 +52,8 @@ namespace {
 
 namespace ecs_serial {
 	/**
-	 * @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	 * @param _ecs		ECS‚ÌCoordinator
+	 * @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	 * @param _ecs		ECSã®Coordinator
 	 */
 	SceneSerializer::SceneSerializer(ecs::Coordinator& _ecs)
 		: ecs_(_ecs)
@@ -61,15 +61,15 @@ namespace ecs_serial {
 	}
 
 	/**
-	 * @brief Scene‚ğJSON‰»‚µ‚Ä•Û‘¶
-	 * @param _scene	‘ÎÛ‚ÌScene
-	 * @return ¬Œ÷: true, ¸”s: false
+	 * @brief Sceneã‚’JSONåŒ–ã—ã¦ä¿å­˜
+	 * @param _scene	å¯¾è±¡ã®Scene
+	 * @return æˆåŠŸ: true, å¤±æ•—: false
 	 */
 	bool SceneSerializer::SerializeScene(const scene::SceneData& _scene)
 	{
 		const auto path = GetSceneFilePath(_scene.name_);
 
-		// •Û‘¶ƒfƒBƒŒƒNƒgƒŠ‚ÌŠm•Û
+		// ä¿å­˜ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã®ç¢ºä¿
 		std::error_code ec;
 		std::filesystem::create_directories(SCENE_FILE_DIR, ec);
 
@@ -77,54 +77,54 @@ namespace ecs_serial {
 		json jScene;
 		jScene["sceneId"] = _scene.id_;
 		jScene["sceneName"] = _scene.name_;
-		jScene["version"] = 1;	// [ToDo] ƒo[ƒWƒ‡ƒ“ŠÇ——p
+		jScene["version"] = 1;	// [ToDo] ãƒãƒ¼ã‚¸ãƒ§ãƒ³ç®¡ç†ç”¨
 
-		// Entityˆê——‚ğJSON‰»
+		// Entityä¸€è¦§ã‚’JSONåŒ–
 		jScene["entities"] = json::array();
 		for (auto& e : _scene.entities_) {
 			jScene["entities"].push_back(SerializeEntity(ecs_, e));
 		}
 
-		// ‘‚«o‚µ
+		// æ›¸ãå‡ºã—
 		std::ofstream ofs(path);
 		if (!ofs.is_open()) {
-			DebugLogError("[SceneSerializer] ƒtƒ@ƒCƒ‹‚ğŠJ‚¯‚Ü‚¹‚ñ‚Å‚µ‚½: '{}'", path);
+			DebugLogError("[SceneSerializer] ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã‘ã¾ã›ã‚“ã§ã—ãŸ: '{}'", path);
 			return false;
 		}
-		ofs << jScene.dump(4);	// ƒCƒ“ƒfƒ“ƒg
+		ofs << jScene.dump(4);	// ã‚¤ãƒ³ãƒ‡ãƒ³ãƒˆ
 
 		DebugLogInfo("[SceneSerializer] SerializeScene done");
 		return static_cast<bool>(ofs);
 	}
 
 	/**
-	 * @brief JSON‚©‚çScene‚ğ•œŒ³
-	 * @param _path		“Ç‚İ‚İŒ³‚ÌƒpƒX
-	 * @return •œŒ³‚µ‚½Scene
+	 * @brief JSONã‹ã‚‰Sceneã‚’å¾©å…ƒ
+	 * @param _path		èª­ã¿è¾¼ã¿å…ƒã®ãƒ‘ã‚¹
+	 * @return å¾©å…ƒã—ãŸScene
 	 */
 	scene::SceneData SceneSerializer::DeserializeScene(const std::string& _name)
 	{
 		const auto path = GetSceneFilePath(_name);
 		DebugLogInfo("[SceneSerializer] DeserializeScene: open '{}'", path);
-		// ƒtƒ@ƒCƒ‹‚ğŠJ‚­
+		// ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã
 		std::ifstream ifs(path);
 		if (!ifs.is_open()) {
 			throw std::runtime_error(std::string("[SceneSerializer] Fail to Open Scene File: ") + path);
 		}
 
-		// —áŠOˆ—•t‚«‚Åƒp[ƒX
+		// ä¾‹å¤–å‡¦ç†ä»˜ãã§ãƒ‘ãƒ¼ã‚¹
 		json jScene = json::parse(ifs, /*callback=*/nullptr, /*allow_exceptions=*/false);
 		if (jScene.is_discarded()) {
-			throw std::runtime_error(std::string("[SceneSerializer] JSONƒp[ƒX¸”s: ") + path);
+			throw std::runtime_error(std::string("[SceneSerializer] JSONãƒ‘ãƒ¼ã‚¹å¤±æ•—: ") + path);
 		}
 
 
-		// Scene‚Ì“Ç‚İ‚İ
+		// Sceneã®èª­ã¿è¾¼ã¿
 		scene::SceneData scene;
 		scene.id_ = jScene["sceneId"].get<std::string>();
 		scene.name_ = jScene["sceneName"].get<std::string>();
 		DebugLogInfo("[SceneSerializer] sceneId ='{}' sceneName = '{}'", scene.id_, scene.name_);
-		// Entity‚Ì•œŒ³
+		// Entityã®å¾©å…ƒ
 		const auto& arr = jScene["entities"];
 		DebugLogInfo("[SceneSerializer] entities count = '{}'", arr.size());
 
@@ -154,13 +154,13 @@ namespace ecs_serial {
 	}
 
 	/**
-	 * @brief Entity‚ğJSON‰»‚·‚é
+	 * @brief Entityã‚’JSONåŒ–ã™ã‚‹
 	 *
-	 * ƒRƒ“ƒ|[ƒlƒ“ƒg‚²‚Æ‚Éo—Í“à—e‚ğ’Ç‹L‚·‚é•K—v‚ ‚èB
+	 * ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã”ã¨ã«å‡ºåŠ›å†…å®¹ã‚’è¿½è¨˜ã™ã‚‹å¿…è¦ã‚ã‚Šã€‚
 	 *
-	 * @param _ecs		ECS‚ÌCoordinator
-	 * @param _e		‘ÎÛ‚ÌEntity
-	 * @return JSONƒIƒuƒWƒFƒNƒg
+	 * @param _ecs		ECSã®Coordinator
+	 * @param _e		å¯¾è±¡ã®Entity
+	 * @return JSONã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 	 */
 	json SceneSerializer::SerializeEntity(ecs::Coordinator& _ecs, ecs::Entity _e)
 	{
@@ -175,18 +175,18 @@ namespace ecs_serial {
 	}
 
 	/**
-	 * @brief JSON‚©‚çEntity‚ğ•œŒ³‚·‚é
-	 * @param _j	‘ÎÛ‚ÌJSONƒIƒuƒWƒFƒNƒg
-	 * @return •œŒ³‚µ‚½Entity
+	 * @brief JSONã‹ã‚‰Entityã‚’å¾©å…ƒã™ã‚‹
+	 * @param _j	å¯¾è±¡ã®JSONã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
+	 * @return å¾©å…ƒã—ãŸEntity
 	 */
 	ecs::Entity SceneSerializer::DeserializeEntity(const json& _j)
 	{
-		// Entity¶¬
+		// Entityç”Ÿæˆ
 		ecs::Entity e = ecs_.CreateEntity();
-		// Components‚ª‚È‚¯‚ê‚ÎI—¹
+		// ComponentsãŒãªã‘ã‚Œã°çµ‚äº†
 		if (!_j.contains("components") || !_j["components"].is_object()) { return e; }
 
-		// Component’Ç‰Á
+		// Componentè¿½åŠ 
 		const auto& comps = _j["components"];
 		auto& registry = ecs_serial::ComponentRegistry::Get();
 		for (auto it = comps.begin(); it != comps.end(); ++it) {
@@ -198,7 +198,7 @@ namespace ecs_serial {
 
 			bool result = registry.AddIfExists(ecs_, e, it.key(), it.value());
 			if (!result) {
-				DebugLogWarning("[SceneSerializer] –¢“o˜^‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg: {} ‚ğƒXƒLƒbƒv"", ", compName);
+				DebugLogWarning("[SceneSerializer] æœªç™»éŒ²ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ: {} ã‚’ã‚¹ã‚­ãƒƒãƒ—"", ", compName);
 			}
 		}
 
@@ -206,9 +206,9 @@ namespace ecs_serial {
 	}
 
 	/**
-	 * @brief ƒV[ƒ“–¼‚©‚çƒV[ƒ“ƒtƒ@ƒCƒ‹‚ÌƒpƒX‚ğæ“¾
-	 * @param	_name	ƒV[ƒ“–¼
-	 * @return ƒV[ƒ“ƒtƒ@ƒCƒ‹‚ÌƒpƒX
+	 * @brief ã‚·ãƒ¼ãƒ³åã‹ã‚‰ã‚·ãƒ¼ãƒ³ãƒ•ã‚¡ã‚¤ãƒ«ã®ãƒ‘ã‚¹ã‚’å–å¾—
+	 * @param	_name	ã‚·ãƒ¼ãƒ³å
+	 * @return ã‚·ãƒ¼ãƒ³ãƒ•ã‚¡ã‚¤ãƒ«ã®ãƒ‘ã‚¹
 	 */
 	std::string SceneSerializer::GetSceneFilePath(const std::string& _name)
 	{

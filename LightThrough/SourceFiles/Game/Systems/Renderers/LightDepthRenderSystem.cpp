@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file LightDepthRenderSystem.cpp
- * @brief •`‰æƒVƒXƒeƒ€
+ * @brief æç”»ã‚·ã‚¹ãƒ†ãƒ 
  * @author Arima Keita
  * @date 2025-09-01
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <DirectXMath.h>
 #include <Game/Systems/Renderers/LightDepthRenderSystem.h>
 
@@ -34,12 +34,12 @@ namespace ecs
 	namespace
 	{
 		struct CBPerFrame {
-			DirectX::XMMATRIX view;	// ƒrƒ…[s—ñ
-			DirectX::XMMATRIX proj;	// ƒvƒƒWƒFƒNƒVƒ‡ƒ“s—ñ
+			DirectX::XMMATRIX view;	// ãƒ“ãƒ¥ãƒ¼è¡Œåˆ—
+			DirectX::XMMATRIX proj;	// ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ã‚·ãƒ§ãƒ³è¡Œåˆ—
 		};
 		struct CBPerObject {
-			DirectX::XMMATRIX world;	// ƒ[ƒ‹ƒhs—ñ
-			DirectX::XMFLOAT4 color;	// F
+			DirectX::XMMATRIX world;	// ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—
+			DirectX::XMFLOAT4 color;	// è‰²
 		};
 
 		D3D11_VIEWPORT BuildViewport(float _width, float _height)
@@ -57,7 +57,7 @@ namespace ecs
 	} // namespace anonymous
 
 	/**
-	 * @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	 * @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	 */
 	LightDepthRenderSystem::LightDepthRenderSystem(const SystemDesc& _desc)
 		: ISystem(_desc)
@@ -67,15 +67,15 @@ namespace ecs
 
 	void LightDepthRenderSystem::Init()
 	{
-		// •K{ƒRƒ“ƒ|[ƒlƒ“ƒg
+		// å¿…é ˆã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 		Signature signature;
 		signature.set(ecs_.GetComponentType<Transform>());
 		signature.set(ecs_.GetComponentType<MeshRenderer>());
-		// 2025-11-26 todo: shadowCasterComponent‚Æ‚©’Ç‰Á‚µ‚Ä‚à‚æ‚¢‚©‚àB
+		// 2025-11-26 todo: shadowCasterComponentã¨ã‹è¿½åŠ ã—ã¦ã‚‚ã‚ˆã„ã‹ã‚‚ã€‚
 		ecs_.SetSystemSignature<LightDepthRenderSystem>(signature);
 
 		auto& device = engine_.GetGraphicsDevice();
-		// ConstantBufferì¬
+		// ConstantBufferä½œæˆ
 		cb_light_matrix_ = device.CreateConstantBuffer({
 			sizeof(CBLightMatrix),
 			nullptr
@@ -100,16 +100,16 @@ namespace ecs
 	}
 
 
-	//! @brief XVˆ—
+	//! @brief æ›´æ–°å‡¦ç†
 	void LightDepthRenderSystem::Update(float _dt)
 	{
-		// ƒoƒbƒ`ˆ—
-		shadow_batches_.clear();	// ƒoƒbƒ`ƒNƒŠƒA
-		CollectBatches();			// ƒoƒbƒ`ûW
-		UpdateBatches();			// ƒoƒbƒ`XV
+		// ãƒãƒƒãƒå‡¦ç†
+		shadow_batches_.clear();	// ãƒãƒƒãƒã‚¯ãƒªã‚¢
+		CollectBatches();			// ãƒãƒƒãƒåé›†
+		UpdateBatches();			// ãƒãƒƒãƒæ›´æ–°
 
 		shadow_lights_.clear();
-		// [“xƒpƒXÀs
+		// æ·±åº¦ãƒ‘ã‚¹å®Ÿè¡Œ
 		int32_t shadowIndex = 0;
 		for (auto& e : ecs_.GetEntitiesWithComponents<LightCommon>()) {
 			if (shadowIndex >= MAX_SHADOW_LIGHTS) { break; }
@@ -124,24 +124,24 @@ namespace ecs
 
 			LightViewProj vp = BuildLightViewProj(tf, spot);
 
-			// î•ñ‚ÌŠi”[
+			// æƒ…å ±ã®æ ¼ç´
 			auto lightViewProj = vp.view * vp.proj;
 			XMFLOAT4X4 lightVPFloat;
 			XMStoreFloat4x4(&lightVPFloat, lightViewProj);
 			shadow_lights_.push_back({ e, lightVPFloat, shadowIndex });
 			//DebugLogInfo("[LightDepthRenderSystem] Dispatching ShadowTest CS for light {} sliceIndex={}", e.id_, shadowIndex);
 
-			// •`‰æ
+			// æç”»
 			RenderShadowPass(shadow_lights_.back(), shadow_dsvs_[shadowIndex].Get());
 
 			++shadowIndex;
 		}
 	}
 
-	//! @brief ƒGƒ“ƒeƒBƒeƒB”jŠü‚Ìˆ—
+	//! @brief ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ç ´æ£„æ™‚ã®å‡¦ç†
 	void LightDepthRenderSystem::OnEntityDestroyed(Entity _e)
 	{
-		// ShadowLightEntry‚©‚çíœ
+		// ShadowLightEntryã‹ã‚‰å‰Šé™¤
 		auto it = std::remove_if(shadow_lights_.begin(), shadow_lights_.end(),
 			[_e](const ShadowLightEntry& entry) {
 				return entry.light == _e;
@@ -155,10 +155,10 @@ namespace ecs
 
 
 	/**
-	 * @brief ƒoƒbƒ`ûW
+	 * @brief ãƒãƒƒãƒåé›†
 	 *
-	 * Mesh‚Ì’¸“_ƒoƒbƒtƒ@‚ÆƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ª“¯‚¶‚à‚Ì‚ğ‚Ü‚Æ‚ß‚Äƒoƒbƒ`‰»‚·‚é
-	 * ƒCƒ“ƒXƒ^ƒ“ƒXƒf[ƒ^‚ÍŠeEntity‚ÌTransform‚©‚çƒ[ƒ‹ƒhs—ñ‚ğæ“¾‚µ‚ÄŠi”[‚·‚é
+	 * Meshã®é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã¨ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ãŒåŒã˜ã‚‚ã®ã‚’ã¾ã¨ã‚ã¦ãƒãƒƒãƒåŒ–ã™ã‚‹
+	 * ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒ‡ãƒ¼ã‚¿ã¯å„Entityã®Transformã‹ã‚‰ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ã‚’å–å¾—ã—ã¦æ ¼ç´ã™ã‚‹
 	 */
 	void LightDepthRenderSystem::CollectBatches()
 	{
@@ -175,7 +175,7 @@ namespace ecs
 		};
 		std::unordered_map<Key, size_t, KeyHash> map;
 
-		// Entityˆê——‚ğ‘–¸‚µ‚Äƒoƒbƒ`‰»
+		// Entityä¸€è¦§ã‚’èµ°æŸ»ã—ã¦ãƒãƒƒãƒåŒ–
 		for (auto& e : entities_) {
 			auto mesh = ecs_.GetComponent<MeshRenderer>(e);
 			auto tf = ecs_.GetComponent<Transform>(e);
@@ -187,11 +187,11 @@ namespace ecs
 
 			Key key{ meshData->vb.get(), meshData->ib.get() };
 			size_t batchIndex{};
-			// Šù‘¶‚Ìƒoƒbƒ`
+			// æ—¢å­˜ã®ãƒãƒƒãƒ
 			if (auto it = map.find(key); it != map.end()) {
 				batchIndex = it->second;
 			}
-			// V‚µ‚¢ƒoƒbƒ`
+			// æ–°ã—ã„ãƒãƒƒãƒ
 			else {
 				batchIndex = shadow_batches_.size();
 				map.emplace(key, batchIndex);
@@ -204,7 +204,7 @@ namespace ecs
 					});
 			}
 
-			// ƒCƒ“ƒXƒ^ƒ“ƒXƒf[ƒ^’Ç‰Á
+			// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒ‡ãƒ¼ã‚¿è¿½åŠ 
 			dx3d::InstanceDataShadow ds{};
 			ds.world = tf->world;
 			shadow_batches_[batchIndex].instances.emplace_back(ds);
@@ -213,14 +213,14 @@ namespace ecs
 
 	void LightDepthRenderSystem::UpdateBatches()
 	{
-		// ‘ƒCƒ“ƒXƒ^ƒ“ƒX”
+		// ç·ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹æ•°
 		size_t totalInstance = 0;
 		for (auto& b : shadow_batches_) {
 			totalInstance += b.instances.size();
 		}
-		if (totalInstance == 0) { return; } // •`‰æ‚·‚é‚à‚Ì‚ª‚È‚¢
+		if (totalInstance == 0) { return; } // æç”»ã™ã‚‹ã‚‚ã®ãŒãªã„
 
-		// ƒCƒ“ƒXƒ^ƒ“ƒXƒoƒbƒtƒ@‚Ìì¬‚Ü‚½‚ÍƒŠƒTƒCƒY
+		// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ä½œæˆã¾ãŸã¯ãƒªã‚µã‚¤ã‚º
 		CreateOrResizeInstanceBufferShadow(totalInstance);
 
 		std::vector<dx3d::InstanceDataShadow> instances;
@@ -228,7 +228,7 @@ namespace ecs
 
 		size_t cursor = 0;
 
-		// ƒCƒ“ƒXƒ^ƒ“ƒXƒf[ƒ^‚ğƒCƒ“ƒXƒ^ƒ“ƒXƒoƒbƒtƒ@—p‚É•ÏŠ·‚µ‚ÄŠi”[
+		// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒ‡ãƒ¼ã‚¿ã‚’ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒƒãƒ•ã‚¡ç”¨ã«å¤‰æ›ã—ã¦æ ¼ç´
 		for (auto& b : shadow_batches_) {
 			b.instanceOffset = cursor;
 			for (auto& inst : b.instances) {
@@ -237,7 +237,7 @@ namespace ecs
 			cursor += b.instances.size();
 		}
 
-		// ƒCƒ“ƒXƒ^ƒ“ƒXƒoƒbƒtƒ@‚Ìì¬
+		// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ä½œæˆ
 		{
 			dx3d::VertexBufferDesc desc{
 				.vertexList = instances.data(),
@@ -249,8 +249,8 @@ namespace ecs
 	}
 
 	/**
-	 * @brief ƒCƒ“ƒXƒ^ƒ“ƒXƒoƒbƒtƒ@‚Ìì¬‚Ü‚½‚ÍƒŠƒTƒCƒY
-	 * @param _requiredInstanceCapacity •K—v‚ÈƒCƒ“ƒXƒ^ƒ“ƒX”
+	 * @brief ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ä½œæˆã¾ãŸã¯ãƒªã‚µã‚¤ã‚º
+	 * @param _requiredInstanceCapacity å¿…è¦ãªã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹æ•°
 	 */
 	void LightDepthRenderSystem::CreateOrResizeInstanceBufferShadow(size_t _requiredInstanceCapacity)
 	{
@@ -260,7 +260,7 @@ namespace ecs
 
 
 	/**
-	 * @brief ƒVƒƒƒhƒEƒ}ƒbƒv‚É•K—v‚ÈƒŠƒ\[ƒX‚Ì¶¬
+	 * @brief ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ã«å¿…è¦ãªãƒªã‚½ãƒ¼ã‚¹ã®ç”Ÿæˆ
 	 */
 	void LightDepthRenderSystem::CreateShadowResources(uint32_t _texHeight, uint32_t _texWidth, uint32_t _lightCount)
 	{
@@ -268,7 +268,7 @@ namespace ecs
 
 		shadow_dsvs_.resize(_lightCount);
 
-		// ƒeƒNƒXƒ`ƒƒ”z—ñ‚Ìì¬
+		// ãƒ†ã‚¯ã‚¹ãƒãƒ£é…åˆ—ã®ä½œæˆ
 		Microsoft::WRL::ComPtr<ID3D11Texture2D> shadowTex{};
 		D3D11_TEXTURE2D_DESC texDesc{};
 		texDesc.Width = _texWidth;
@@ -283,7 +283,7 @@ namespace ecs
 
 		shadow_depth_tex_ = shadowTex;
 
-		// DSV‚Ìì¬
+		// DSVã®ä½œæˆ
 		for (uint32_t i = 0; i < _lightCount; ++i) {
 			D3D11_DEPTH_STENCIL_VIEW_DESC dsvDesc{};
 			dsvDesc.Format = DXGI_FORMAT_D32_FLOAT;
@@ -294,7 +294,7 @@ namespace ecs
 			device.CreateDepthStencilView(shadowTex.Get(), &dsvDesc, &shadow_dsvs_[i]);
 		}
 
-		// SRV‚Ìì¬
+		// SRVã®ä½œæˆ
 		D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc{};
 		srvDesc.Format = DXGI_FORMAT_R32_FLOAT;
 		srvDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2DARRAY;
@@ -308,25 +308,25 @@ namespace ecs
 
 
 	/**
-	 * @brief ƒVƒƒƒhƒEƒ}ƒbƒv•`‰æƒpƒX
+	 * @brief ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—æç”»ãƒ‘ã‚¹
 	 */
 	void LightDepthRenderSystem::RenderShadowPass(ShadowLightEntry _entry, ID3D11DepthStencilView* _dsv)
 	{
-		// todo: ‘¦ƒRƒ“ƒeƒLƒXƒg‚ğ’¼’@‚«‚©‚çAPI‚É’u‚«Š·‚¦‚½‚¢(—Dæ“x‚Í’á‚ß‚Å)
+		// todo: å³æ™‚ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã‚’ç›´å©ãã‹ã‚‰APIã«ç½®ãæ›ãˆãŸã„(å„ªå…ˆåº¦ã¯ä½ã‚ã§)
 
 		auto debugRenderSystem = debug_render_system_.lock();
 		auto immediateContext = engine_.GetImmediateContext();
 
-		// jRTV/DSV‘Ş”ğ
+		// jRTV/DSVé€€é¿
 		ID3D11RenderTargetView* prevRTV = nullptr;
 		ID3D11DepthStencilView* prevDSV = nullptr;
 		immediateContext->OMGetRenderTargets(1, &prevRTV, &prevDSV);
-		// ˆê‰ƒrƒ…[ƒ|[ƒg‚à‘Ş”ğ
+		// ä¸€å¿œãƒ“ãƒ¥ãƒ¼ãƒãƒ¼ãƒˆã‚‚é€€é¿
 		D3D11_VIEWPORT prevVPs[D3D11_VIEWPORT_AND_SCISSORRECT_OBJECT_COUNT_PER_PIPELINE]{};
 		UINT prevVPCount = D3D11_VIEWPORT_AND_SCISSORRECT_OBJECT_COUNT_PER_PIPELINE;
 		immediateContext->RSGetViewports(&prevVPCount, prevVPs);
 
-		// ƒVƒƒƒhƒE—pDSV‚ğƒZƒbƒg
+		// ã‚·ãƒ£ãƒ‰ã‚¦ç”¨DSVã‚’ã‚»ãƒƒãƒˆ
 		immediateContext->OMSetRenderTargets(0, nullptr, _dsv);
 		immediateContext->ClearDepthStencilView(_dsv, D3D11_CLEAR_DEPTH, 1.0f, 0);
 
@@ -353,14 +353,14 @@ namespace ecs
 		);
 
 
-		// •`‰æ
+		// æç”»
 		for (auto& b : shadow_batches_) {
 			const uint32_t instanceCount = static_cast<uint32_t>(b.instances.size());
 			if (instanceCount == 0) { continue; }
 			engine_.RenderInstancedOnImmediate(*b.vb, *b.ib, *instance_buffer_shadow_, instanceCount, (uint32_t)b.instanceOffset, psoKey);
 		}
 
-		// ‘Ş”ğ‚µ‚Ä‚¢‚½RTVADSV‚ğ•œŒ³
+		// é€€é¿ã—ã¦ã„ãŸRTVã€DSVã‚’å¾©å…ƒ
 		immediateContext->OMSetRenderTargets(1, &prevRTV, prevDSV);
 		if (prevRTV) { prevRTV->Release(); }
 		if (prevDSV) { prevDSV->Release(); }

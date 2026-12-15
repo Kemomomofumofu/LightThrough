@@ -1,30 +1,30 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file TitleSceneItem.h
- * @brief ƒ^ƒCƒgƒ‹ƒV[ƒ“‚Ìƒ{ƒ^ƒ“€–ÚƒRƒ“ƒ|[ƒlƒ“ƒg
+ * @brief ã‚¿ã‚¤ãƒˆãƒ«ã‚·ãƒ¼ãƒ³ã®ãƒœã‚¿ãƒ³é …ç›®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <string>
 #include <Game/Serialization/ComponentReflection.h>
 
 namespace ecs {
 	/**
-	 * @brief ƒ{ƒ^ƒ“‚ÌƒAƒNƒVƒ‡ƒ“í•Ê
+	 * @brief ãƒœã‚¿ãƒ³ã®ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ç¨®åˆ¥
 	 */
 	enum class TitleAction : int {
 		None = -1,
-		StartGame,	// ƒQ[ƒ€ŠJn
-		ExitGame,	// ƒQ[ƒ€I—¹
+		StartGame,	// ã‚²ãƒ¼ãƒ é–‹å§‹
+		ExitGame,	// ã‚²ãƒ¼ãƒ çµ‚äº†
 	};
 
 	/**
-	 * @brief ƒ^ƒCƒgƒ‹ƒV[ƒ“‚Ìƒƒjƒ…[€–ÚƒRƒ“ƒ|[ƒlƒ“ƒg
-	 * @details Šeƒ{ƒ^ƒ“Entity‚É•t—^‚·‚éB
+	 * @brief ã‚¿ã‚¤ãƒˆãƒ«ã‚·ãƒ¼ãƒ³ã®ãƒ¡ãƒ‹ãƒ¥ãƒ¼é …ç›®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
+	 * @details å„ãƒœã‚¿ãƒ³Entityã«ä»˜ä¸ã™ã‚‹ã€‚
 	 */
 	struct TitleSceneItem {
-		int index = 0;				// ƒƒjƒ…[“à‚Å‚ÌƒCƒ“ƒfƒbƒNƒXi0n‚Ü‚èj
-		int action = 0;			// Às‚·‚éƒAƒNƒVƒ‡ƒ“iTitleActionj
+		int index = 0;				// ãƒ¡ãƒ‹ãƒ¥ãƒ¼å†…ã§ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ï¼ˆ0å§‹ã¾ã‚Šï¼‰
+		int action = 0;			// å®Ÿè¡Œã™ã‚‹ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ï¼ˆTitleActionï¼‰
 	};
 }
 

@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file SpriteRenderSystem.h
- * @brief ƒXƒvƒ‰ƒCƒg•`‰æƒVƒXƒeƒ€iUI‘z’èj
+ * @brief ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆæç”»ã‚·ã‚¹ãƒ†ãƒ ï¼ˆUIæƒ³å®šï¼‰
  * @author Arima Keita
  * @date 2025-09-01
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <wrl/client.h>
 #include <DX3D/Core/Core.h>
 #include <Game/ECS/ISystem.h>
@@ -14,7 +14,7 @@
 #include <DX3D/Graphics/PipelineCache.h>
 #include <DX3D/Graphics/Buffers/InstanceData.h>
 #include <DX3D/Graphics/Textures/TextureHandle.h>
-// ---------- ‘O•ûéŒ¾ ---------- //
+// ---------- å‰æ–¹å®£è¨€ ---------- //
 namespace dx3d {
 	class GraphicsEngine;
 	class Texture;
@@ -24,11 +24,11 @@ namespace dx3d {
 namespace ecs {
 
 	/**
-	 * @brief ƒXƒvƒ‰ƒCƒg•`‰æƒVƒXƒeƒ€
+	 * @brief ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆæç”»ã‚·ã‚¹ãƒ†ãƒ 
 	 * 
 	 * @detail
-	 * - MeshRenderer.handle ‚Í Quad ‚ğw‚·‘z’èiMeshRegistry‚ğ—¬—p‚µ‚ÄVB/IB‚ğæ“¾‚·‚éj
-	 * - UI‘z’è‚È‚Ì‚Å³Ë‰e(Ortho)‚Å•`‰æ‚·‚é
+	 * - MeshRenderer.handle ã¯ Quad ã‚’æŒ‡ã™æƒ³å®šï¼ˆMeshRegistryã‚’æµç”¨ã—ã¦VB/IBã‚’å–å¾—ã™ã‚‹ï¼‰
+	 * - UIæƒ³å®šãªã®ã§æ­£å°„å½±(Ortho)ã§æç”»ã™ã‚‹
 	 */
 	class SpriteRenderSystem : public ISystem {
 	public:
@@ -37,13 +37,13 @@ namespace ecs {
 		void Update(float _dt) override;
 
 	private:
-		//! @brief ƒoƒbƒ`ûW
+		//! @brief ãƒãƒƒãƒåé›†
 		void CollectBatches();
-		//! @brief ƒoƒbƒ`XV
+		//! @brief ãƒãƒƒãƒæ›´æ–°
 		void UpdateBatches();
-		//! @brief •`‰æ
+		//! @brief æç”»
 		void RenderSpritePass();
-		//! @brief ƒCƒ“ƒXƒ^ƒ“ƒXƒoƒbƒtƒ@‚Ìì¬‚Ü‚½‚ÍƒŠƒTƒCƒY
+		//! @brief ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ä½œæˆã¾ãŸã¯ãƒªã‚µã‚¤ã‚º
 		void CreateOrResizeInstanceBuffer(size_t _requiredInstanceCapacity);
 
 		struct InstanceBatchSprite {
@@ -55,22 +55,22 @@ namespace ecs {
 
 			dx3d::PipelineKey pipelineKey{};
 			dx3d::TextureHandle textureHandle{};
-			int layer = 0; // ¬‚³‚¢‚Ù‚Çè‘O‚É•`‰æ‚³‚ê‚éB
+			int layer = 0; // å°ã•ã„ã»ã©æ‰‹å‰ã«æç”»ã•ã‚Œã‚‹ã€‚
 		};
 
 	private:
 		dx3d::PipelineKey pso_key_{};
 		dx3d::Mesh* quad_mesh_{};
 		
-		// ƒoƒbƒ`
+		// ãƒãƒƒãƒ
 		std::vector<InstanceBatchSprite> batches_{};
-		// ƒCƒ“ƒXƒ^ƒ“ƒXƒoƒbƒtƒ@
+		// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒƒãƒ•ã‚¡
 		std::shared_ptr<dx3d::VertexBuffer> instance_buffer_{};
 		size_t instance_buffer_capacity_{};
 
-		// ’è”ƒoƒbƒtƒ@
+		// å®šæ•°ãƒãƒƒãƒ•ã‚¡
 		dx3d::ConstantBufferPtr cb_per_frame_{};
-		// UI—pƒTƒ“ƒvƒ‰
+		// UIç”¨ã‚µãƒ³ãƒ—ãƒ©
 		Microsoft::WRL::ComPtr<ID3D11SamplerState> sampler_linear_clamp_{};
 		
 

@@ -1,8 +1,8 @@
-/**
+ï»¿/**
  * @file GroundDetectionSystem.cpp
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/Systems/Physics/GroundDetectionSystem.h>
 #include <Game/ECS/Coordinator.h>
 
@@ -16,13 +16,13 @@
 #include <DX3D/Math/MathUtils.h>
 
 namespace ecs {
-	//! @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	//! @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	GroundDetectionSystem::GroundDetectionSystem(const SystemDesc& desc)
 		: ISystem(desc)
 	{
 	}
 
-	//! @brief ‰Šú‰»
+	//! @brief åˆæœŸåŒ–
 	void GroundDetectionSystem::Init()
 	{
 		Signature sig;
@@ -32,7 +32,7 @@ namespace ecs {
 		collision_resolve_system_ = ecs_.GetSystem<CollisionResolveSystem>();
 	}
 
-	//! @brief ŒÅ’èXV
+	//! @brief å›ºå®šæ›´æ–°
 	void GroundDetectionSystem::FixedUpdate(float fixedDt)
 	{
 		auto crs = collision_resolve_system_.lock();
@@ -46,9 +46,9 @@ namespace ecs {
 
 		constexpr float GROUND_NORMAL_Y_THRESHOLD = 0.7f;
 
-		// Õ“ËŒ‹‰Ê‚Ì‘–¸
+		// è¡çªçµæœã®èµ°æŸ»
 		for (const auto& c : crs->GetContactRecords()) {
-			// ‰A‚É‚æ‚èƒXƒLƒbƒv‚³‚ê‚½Õ“Ë‚Í’n–Ê”»’è‚Ég‚í‚È‚¢
+			// é™°ã«ã‚ˆã‚Šã‚¹ã‚­ãƒƒãƒ—ã•ã‚ŒãŸè¡çªã¯åœ°é¢åˆ¤å®šã«ä½¿ã‚ãªã„
 			if (c.shadowSkiped) { continue; }
 
 			const auto& n = c.contact.normal;
@@ -65,7 +65,7 @@ namespace ecs {
 	}
 
 	/**
-	 * @brief ’n–ÊÚGî•ñXV
+	 * @brief åœ°é¢æ¥è§¦æƒ…å ±æ›´æ–°
 	 */
 	void GroundDetectionSystem::UpdateGround(Entity _e, const DirectX::XMFLOAT3& _normal)
 	{
@@ -73,17 +73,17 @@ namespace ecs {
 
 		auto gc = ecs_.GetComponent<GroundContact>(_e);
 
-		// –@ü‚ğ³‹K‰»
+		// æ³•ç·šã‚’æ­£è¦åŒ–
 		DirectX::XMFLOAT3 n = math::Normalize(_normal);
 
-		// ³‹K‰»Œ‹‰Ê‚ªƒ[ƒƒxƒNƒgƒ‹‚Ìê‡‚Í–³‹
+		// æ­£è¦åŒ–çµæœãŒã‚¼ãƒ­ãƒ™ã‚¯ãƒˆãƒ«ã®å ´åˆã¯ç„¡è¦–
 		if (std::fabs(n.x) < 1e-6f && std::fabs(n.y) < 1e-6f && std::fabs(n.z) < 1e-6f) {
 			return;
 		}
 
-		// Y ¬•ª‚Ì‚İ‚ğ—p‚¢‚ÄÅ‘å’l‚ğÌ—p‚·‚é
+		// Y æˆåˆ†ã®ã¿ã‚’ç”¨ã„ã¦æœ€å¤§å€¤ã‚’æ¡ç”¨ã™ã‚‹
 		float ny = n.y;
-		// gc.groundNormalY ‚Í FixedUpdate ‚Å -1.0f ‚É‰Šú‰»‚³‚ê‚Ä‚¢‚é‘z’è
+		// gc.groundNormalY ã¯ FixedUpdate ã§ -1.0f ã«åˆæœŸåŒ–ã•ã‚Œã¦ã„ã‚‹æƒ³å®š
 		if (ny > gc->groundNormalY) {
 			gc->isGrounded = true;
 			gc->groundNormalY = ny;

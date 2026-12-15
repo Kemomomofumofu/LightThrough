@@ -1,22 +1,22 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file SceneData.h
- * @brief ‚Ç‚ÌƒGƒ“ƒeƒBƒeƒB‚ªƒV[ƒ“‚É‘®‚µ‚Ä‚¢‚é‚©‚È‚Ç‚ğŠÇ—‚·‚éƒNƒ‰ƒX
+ * @brief ã©ã®ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ãŒã‚·ãƒ¼ãƒ³ã«å±ã—ã¦ã„ã‚‹ã‹ãªã©ã‚’ç®¡ç†ã™ã‚‹ã‚¯ãƒ©ã‚¹
  * @author Arima Keita
  * @date 2025-09-15
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <string>
 #include <vector>
 #include <Game/ECS/Entity.h>
 
 namespace scene {
 	/**
-	 * @brief ƒV[ƒ“ƒNƒ‰ƒX
+	 * @brief ã‚·ãƒ¼ãƒ³ã‚¯ãƒ©ã‚¹
 	 *
-	 * SceneŒÅ—L‚ÌID, –¼‘O, ŠÜ‚Ü‚ê‚éEntity‚Ìˆê——‚ğŠÇ—‚·‚é
-	 * SceneManager‚É‚æ‚Á‚ÄŠÇ—‚³‚ê‚é
+	 * Sceneå›ºæœ‰ã®ID, åå‰, å«ã¾ã‚Œã‚‹Entityã®ä¸€è¦§ã‚’ç®¡ç†ã™ã‚‹
+	 * SceneManagerã«ã‚ˆã£ã¦ç®¡ç†ã•ã‚Œã‚‹
 	 * 
 	 */
 	class SceneData {

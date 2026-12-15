@@ -1,18 +1,18 @@
-/**
+ï»¿/**
  * @file InputSystem.cpp
- * @brief “ü—Í‚ğŠÇ—‚·‚éƒNƒ‰ƒX
+ * @brief å…¥åŠ›ã‚’ç®¡ç†ã™ã‚‹ã‚¯ãƒ©ã‚¹
  * @author Arima Keita
  * @date 2025-07-30
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/InputSystem/InputSystem.h>
 #include <Windows.h>
 #include <hidusage.h>
 
 namespace
 {
-	// ƒ}ƒEƒXƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚Ä‚¢‚é‚©
+	// ãƒã‚¦ã‚¹ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚Œã¦ã„ã‚‹ã‹
 	bool GetMouseButtonDown(input::MouseButton _btn)
 	{
 		int vk = 0;
@@ -30,8 +30,8 @@ namespace
 namespace input
 {
 	/**
-	 * @brief ƒQƒbƒ^[
-	 * @return ƒCƒ“ƒvƒbƒgƒVƒXƒeƒ€‚ÌQÆ
+	 * @brief ã‚²ãƒƒã‚¿ãƒ¼
+	 * @return ã‚¤ãƒ³ãƒ—ãƒƒãƒˆã‚·ã‚¹ãƒ†ãƒ ã®å‚ç…§
 	 */
 	InputSystem& InputSystem::Get() {
 		static InputSystem system;
@@ -39,8 +39,8 @@ namespace input
 	}
 
 	/**
-	 * @brief ‰Šú‰»
-	 * @param _hwnd ƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹
+	 * @brief åˆæœŸåŒ–
+	 * @param _hwnd ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«
 	 */
 	void InputSystem::Init(HWND _hwnd)
 	{
@@ -60,14 +60,14 @@ namespace input
 			return;
 		}
 
-		// ---------- ƒL[ƒ{[ƒh ---------- //
+		// ---------- ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ ---------- //
 		::memcpy(old_keys_state_, keys_state_, sizeof(keys_state_));
 		::GetKeyboardState(keys_state_);
 
-		// ---------- ƒ}ƒEƒX ---------- //
-		// ƒ}ƒEƒXƒ{ƒ^ƒ“
+		// ---------- ãƒã‚¦ã‚¹ ---------- //
+		// ãƒã‚¦ã‚¹ãƒœã‚¿ãƒ³
 			UpdateMouseButtons();
-		// ƒ}ƒEƒXˆÚ“®
+		// ãƒã‚¦ã‚¹ç§»å‹•
 		if (use_raw_mouse_) {
 			ClearFrameMouse();
 		}
@@ -80,8 +80,8 @@ namespace input
 
 
 	/**
-	 * @brief ƒ}ƒEƒXŒÅ’è‚³‚ê‚Ä‚¢‚é‚©
-	 * @return ŒÅ’è‚³‚ê‚Ä‚¢‚é‚È‚çtrue
+	 * @brief ãƒã‚¦ã‚¹å›ºå®šã•ã‚Œã¦ã„ã‚‹ã‹
+	 * @return å›ºå®šã•ã‚Œã¦ã„ã‚‹ãªã‚‰true
 	 */
 	bool InputSystem::IsMouseLocked() const
 	{
@@ -90,9 +90,9 @@ namespace input
 
 
 	/**
-	 * @brief ƒL[‚ª‰Ÿ‚³‚ê‚Ä‚¢‚é‚©
-	 * @param _key	–â‚¢‡‚í‚¹‚éƒL[
-	 * @return ‰Ÿ‚³‚ê‚Ä‚¢‚é: true, ‚»‚¤‚Å‚È‚¢: false
+	 * @brief ã‚­ãƒ¼ãŒæŠ¼ã•ã‚Œã¦ã„ã‚‹ã‹
+	 * @param _key	å•ã„åˆã‚ã›ã‚‹ã‚­ãƒ¼
+	 * @return æŠ¼ã•ã‚Œã¦ã„ã‚‹: true, ãã†ã§ãªã„: false
 	 */
 	bool InputSystem::IsKeyDown(int _key) const
 	{
@@ -100,11 +100,11 @@ namespace input
 	}
 
 	/**
-	 * @brief ƒL[‚ª—£‚³‚ê‚Ä‚¢‚é‚©
-	 * @param _key	–â‚¢‡‚í‚¹‚éƒL[
-	 * @return —£‚³‚ê‚Ä‚¢‚é: true, ‚»‚¤‚Å‚È‚¢: false
+	 * @brief ã‚­ãƒ¼ãŒé›¢ã•ã‚Œã¦ã„ã‚‹ã‹
+	 * @param _key	å•ã„åˆã‚ã›ã‚‹ã‚­ãƒ¼
+	 * @return é›¢ã•ã‚Œã¦ã„ã‚‹: true, ãã†ã§ãªã„: false
 	 *
-	 * [ToDo] À‘•‚µ‚Â‚Â‚àIsKeyDown‚Å‚æ‚­‚È‚¢‚©...‚¢‚¿‚¨‚¤c‚µ‚Æ‚­‚¯‚Ç...
+	 * [ToDo] å®Ÿè£…ã—ã¤ã¤ã‚‚IsKeyDownã§ã‚ˆããªã„ã‹...ã„ã¡ãŠã†æ®‹ã—ã¨ãã‘ã©...
 	 */
 	bool InputSystem::IsKeyUp(int _key) const
 	{
@@ -112,9 +112,9 @@ namespace input
 	}
 
 	/**
-	 * @brief ƒL[‚ª‰Ÿ‚³‚ê‚½uŠÔ‚©
-	 * @param _key	–â‚¢‡‚í‚¹‚éƒL[
-	 * @return ‰Ÿ‚³‚ê‚½uŠÔ: true, ‚»‚¤‚Å‚È‚¢: false
+	 * @brief ã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸç¬é–“ã‹
+	 * @param _key	å•ã„åˆã‚ã›ã‚‹ã‚­ãƒ¼
+	 * @return æŠ¼ã•ã‚ŒãŸç¬é–“: true, ãã†ã§ãªã„: false
 	 */
 	bool InputSystem::IsKeyTrigger(int _key) const
 	{
@@ -122,9 +122,9 @@ namespace input
 	}
 
 	/**
-	 * @brief ƒL[‚ª—£‚³‚ê‚½uŠÔ‚©
-	 * @param _key	–â‚¢‡‚í‚¹‚éƒL[
-	 * @return —£‚³‚ê‚½uŠÔ: true, ‚»‚¤‚Å‚È‚¢: false
+	 * @brief ã‚­ãƒ¼ãŒé›¢ã•ã‚ŒãŸç¬é–“ã‹
+	 * @param _key	å•ã„åˆã‚ã›ã‚‹ã‚­ãƒ¼
+	 * @return é›¢ã•ã‚ŒãŸç¬é–“: true, ãã†ã§ãªã„: false
 	 */
 	bool InputSystem::IsKeyRelease(int _key) const
 	{
@@ -150,8 +150,8 @@ namespace input
 	}
 
 	/**
-	 * @brief ƒ}ƒEƒX‚ÌˆÚ“®—Ê‚ğæ“¾
-	 * @return ƒ}ƒEƒX‚ÌˆÚ“®—Ê
+	 * @brief ãƒã‚¦ã‚¹ã®ç§»å‹•é‡ã‚’å–å¾—
+	 * @return ãƒã‚¦ã‚¹ã®ç§»å‹•é‡
 	 */
 	dx3d::Point InputSystem::GetMouseDelta()
 	{
@@ -159,8 +159,8 @@ namespace input
 	}
 
 	/**
-	 * @brief ƒzƒC[ƒ‹‚ÌˆÚ“®—Ê‚ğæ“¾
-	 * @return ƒzƒC[ƒ‹‚ÌˆÚ“®—Ê
+	 * @brief ãƒ›ã‚¤ãƒ¼ãƒ«ã®ç§»å‹•é‡ã‚’å–å¾—
+	 * @return ãƒ›ã‚¤ãƒ¼ãƒ«ã®ç§»å‹•é‡
 	 */
 	float InputSystem::GetWheelDelta() const
 	{
@@ -172,26 +172,26 @@ namespace input
 		if (!input_enabled_ || !use_raw_mouse_) { return; }
 
 		UINT size = 0;
-		if (::GetRawInputData(reinterpret_cast<HRAWINPUT>(_lParam), RID_INPUT, nullptr, &size, sizeof(RAWINPUTHEADER)) != 0 || size == 0) { return; }	// ƒTƒCƒYæ“¾¸”s
+		if (::GetRawInputData(reinterpret_cast<HRAWINPUT>(_lParam), RID_INPUT, nullptr, &size, sizeof(RAWINPUTHEADER)) != 0 || size == 0) { return; }	// ã‚µã‚¤ã‚ºå–å¾—å¤±æ•—
 
 		raw_buffer_.resize(size);
-		if (::GetRawInputData(reinterpret_cast<HRAWINPUT>(_lParam), RID_INPUT, raw_buffer_.data(), &size, sizeof(RAWINPUTHEADER)) != size) { return; }	// ƒf[ƒ^æ“¾¸”s
+		if (::GetRawInputData(reinterpret_cast<HRAWINPUT>(_lParam), RID_INPUT, raw_buffer_.data(), &size, sizeof(RAWINPUTHEADER)) != size) { return; }	// ãƒ‡ãƒ¼ã‚¿å–å¾—å¤±æ•—
 
 		auto* raw = reinterpret_cast<RAWINPUT*>(raw_buffer_.data());
-		if (raw->header.dwType != RIM_TYPEMOUSE) { return; }	// ƒ}ƒEƒX“ü—Í‚Å‚È‚¯‚ê‚Î–³‹
+		if (raw->header.dwType != RIM_TYPEMOUSE) { return; }	// ãƒã‚¦ã‚¹å…¥åŠ›ã§ãªã‘ã‚Œã°ç„¡è¦–
 
 		const auto& mouse = raw->data.mouse;
-		// ‘Š‘Î or â‘Î
+		// ç›¸å¯¾ or çµ¶å¯¾
 		if (!(mouse.usFlags & MOUSE_MOVE_ABSOLUTE)) {
 			raw_mouse_accum_.x += static_cast<float>(mouse.lLastX);
 			raw_mouse_accum_.y += static_cast<float>(mouse.lLastY);
 		}
 		else {
-			// [ToDo] ‘½•ª‚â‚ç‚È‚¢B
-			// â‘ÎÀ•WƒfƒoƒCƒX(ƒ^ƒuƒŒƒbƒg‚È‚Ç)
+			// [ToDo] å¤šåˆ†ã‚„ã‚‰ãªã„ã€‚
+			// çµ¶å¯¾åº§æ¨™ãƒ‡ãƒã‚¤ã‚¹(ã‚¿ãƒ–ãƒ¬ãƒƒãƒˆãªã©)
 		}
 
-		// ƒzƒC[ƒ‹
+		// ãƒ›ã‚¤ãƒ¼ãƒ«
 		if (mouse.usButtonFlags & RI_MOUSE_WHEEL) {
 			short wheel = static_cast<short>(mouse.usButtonData);
 			wheel_delta_ += static_cast<float>(wheel) / static_cast<float>(WHEEL_DELTA);
@@ -199,8 +199,8 @@ namespace input
 	}
 
 	/**
-	 * @brief RawInput‚Ì—LŒø/–³Œøİ’è
-	 * @param _enable —LŒø‚É‚·‚é‚©
+	 * @brief RawInputã®æœ‰åŠ¹/ç„¡åŠ¹è¨­å®š
+	 * @param _enable æœ‰åŠ¹ã«ã™ã‚‹ã‹
 	 */
 	void InputSystem::EnableRawMouse(bool _enable)
 	{
@@ -210,8 +210,8 @@ namespace input
 	}
 
 	/**
-	 * @brief RawInput‚ª—LŒø‚©
-	 * @return —LŒø: true, –³Œø: false
+	 * @brief RawInputãŒæœ‰åŠ¹ã‹
+	 * @return æœ‰åŠ¹: true, ç„¡åŠ¹: false
 	 */
 	bool InputSystem::IsRawMouseEnabled() const
 	{
@@ -252,12 +252,12 @@ namespace input
 	}
 
 	/**
-	 * @brief ƒ}ƒEƒXŒÅ’èƒƒ\ƒbƒh
-	 * @param _lock ŒÅ’è‚·‚é‚©‚µ‚È‚¢‚©
+	 * @brief ãƒã‚¦ã‚¹å›ºå®šãƒ¡ã‚½ãƒƒãƒ‰
+	 * @param _lock å›ºå®šã™ã‚‹ã‹ã—ãªã„ã‹
 	 *
-	 * 	[ToDo] ƒ}ƒEƒXƒJ[ƒ\ƒ‹‚ÌŒÅ’è‚·‚éA‚µ‚È‚¢A‚ğƒCƒxƒ“ƒgŒ`®‚É‚µ‚½‚¢‚ªA
-	 *	WinProc‚ÌSetFocus‚ÅÁ‚·AKillFocus‚Å–ß‚·A‚¾‚ÆA
-	 *	ƒQ[ƒ€‚ªƒƒjƒ…[‰æ–Ê‚Å‚àƒ}ƒEƒX‚ªÁ‚¦‚Ä‚µ‚Ü‚¤‚Ì‚ÅA¡Œãl‚¦‚éB
+	 * 	[ToDo] ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«ã®å›ºå®šã™ã‚‹ã€ã—ãªã„ã€ã‚’ã‚¤ãƒ™ãƒ³ãƒˆå½¢å¼ã«ã—ãŸã„ãŒã€
+	 *	WinProcã®SetFocusã§æ¶ˆã™ã€KillFocusã§æˆ»ã™ã€ã ã¨ã€
+	 *	ã‚²ãƒ¼ãƒ ãŒãƒ¡ãƒ‹ãƒ¥ãƒ¼ç”»é¢ã§ã‚‚ãƒã‚¦ã‚¹ãŒæ¶ˆãˆã¦ã—ã¾ã†ã®ã§ã€ä»Šå¾Œè€ƒãˆã‚‹ã€‚
 	 */
 	void InputSystem::MouseLock(bool _lock)
 	{
@@ -269,7 +269,7 @@ namespace input
 			::ShowCursor(FALSE);
 			UpdateCursorClip();
 		}
-		// ƒJ[ƒ\ƒ‹‚ğ•\¦
+		// ã‚«ãƒ¼ã‚½ãƒ«ã‚’è¡¨ç¤º
 		else {
 			mouse_delta_ = {};
 			::ShowCursor(TRUE);
@@ -278,8 +278,8 @@ namespace input
 	}
 
 	/**
-	 * @brief ƒtƒH[ƒJƒXİ’è
-	 * @param _focused ƒtƒH[ƒJƒX‚ª“–‚½‚Á‚Ä‚¢‚é‚©
+	 * @brief ãƒ•ã‚©ãƒ¼ã‚«ã‚¹è¨­å®š
+	 * @param _focused ãƒ•ã‚©ãƒ¼ã‚«ã‚¹ãŒå½“ãŸã£ã¦ã„ã‚‹ã‹
 	 */
 	void InputSystem::SetFocus(bool _focused)
 	{
@@ -295,7 +295,7 @@ namespace input
 				MouseLock(false);
 			}
 			else {
-				// ƒJƒƒ‰ƒ‚[ƒh‚ÍƒƒbƒNˆÛ
+				// ã‚«ãƒ¡ãƒ©ãƒ¢ãƒ¼ãƒ‰ã¯ãƒ­ãƒƒã‚¯ç¶­æŒ
 				if (mouse_mode_ == MouseMode::Camera && !mouse_locked_) {
 					MouseLock(true);
 				}
@@ -307,14 +307,14 @@ namespace input
 	}
 
 	/**
-	 * @brief “ü—Í‚Ì—LŒø/–³Œøİ’è
-	 * @param _enable —LŒø‚É‚·‚é‚©
+	 * @brief å…¥åŠ›ã®æœ‰åŠ¹/ç„¡åŠ¹è¨­å®š
+	 * @param _enable æœ‰åŠ¹ã«ã™ã‚‹ã‹
 	 */
 	void InputSystem::SetInputEnabled(bool _enable)
 	{
 		input_enabled_ = _enable;
 		if (!input_enabled_) {
-			// ‰Ÿ‚³‚ê‚Ä‚¢‚éƒL[‚ğ‘S‚Ä—£‚·
+			// æŠ¼ã•ã‚Œã¦ã„ã‚‹ã‚­ãƒ¼ã‚’å…¨ã¦é›¢ã™
 			::memset(keys_state_, 0, sizeof(keys_state_));
 			::memset(old_keys_state_, 0, sizeof(old_keys_state_));
 			mouse_delta_ = {};
@@ -322,8 +322,8 @@ namespace input
 	}
 
 	/**
-	 * @brief “ü—Í‚ª—LŒø‚©
-	 * @return —LŒø: true, –³Œø: false
+	 * @brief å…¥åŠ›ãŒæœ‰åŠ¹ã‹
+	 * @return æœ‰åŠ¹: true, ç„¡åŠ¹: false
 	 */
 	bool InputSystem::IsInputEnabled() const
 	{
@@ -360,7 +360,7 @@ namespace input
 			return;
 		}
 
-		// ƒNƒ‰ƒCƒAƒ“ƒg—Ìˆæ
+		// ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆé ˜åŸŸ
 		RECT rect{};
 		::GetClientRect(hwnd_, &rect);
 
@@ -368,21 +368,21 @@ namespace input
 		{
 		case MouseMode::Camera:
 		{
-			// ‰æ–Ê’†‰›‚ÉƒNƒŠƒbƒv
+			// ç”»é¢ä¸­å¤®ã«ã‚¯ãƒªãƒƒãƒ—
 			POINT center = {
 				(rect.right - rect.left) * 0.5f,
 				(rect.bottom - rect.top) * 0.5f
 			};
 			::ClientToScreen(hwnd_, &center);
 
-			// 1pxŒÅ’è
+			// 1pxå›ºå®š
 			RECT clip{ center.x, center.y, center.x + 1, center.y + 1 };
 			::ClipCursor(&clip);
 			break;
 		}
 		case MouseMode::Cursor:
 		{
-			// ƒNƒ‰ƒCƒAƒ“ƒg—Ìˆæ‚ÉƒNƒŠƒbƒv
+			// ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆé ˜åŸŸã«ã‚¯ãƒªãƒƒãƒ—
 			POINT tl{ rect.left, rect.top };
 			POINT br{ rect.right, rect.bottom };
 			::ClientToScreen(hwnd_, &tl);
@@ -395,11 +395,11 @@ namespace input
 	}
 
 	/**
-	 * @brief RawInput‚Ì“o˜^
+	 * @brief RawInputã®ç™»éŒ²
 	 */
 	void InputSystem::ReRegisterRawMouse(bool _gameplay)
 	{
-		// Šù‘¶‚Ì“o˜^‚ğ‚¢‚Á‚½‚ñíœ(•K—v‚©‚Ç‚¤‚©‚Í‚í‚©‚ç‚È‚¢‚ªØ‚è‘Ö‚¦‚Å‚«‚é‚æ‚¤‚É‚È‚é‚Ì‚©‚È)
+		// æ—¢å­˜ã®ç™»éŒ²ã‚’ã„ã£ãŸã‚“å‰Šé™¤(å¿…è¦ã‹ã©ã†ã‹ã¯ã‚ã‹ã‚‰ãªã„ãŒåˆ‡ã‚Šæ›¿ãˆã§ãã‚‹ã‚ˆã†ã«ãªã‚‹ã®ã‹ãª)
 		if (raw_mouse_registered_) {
 			RAWINPUTDEVICE remove{};
 			remove.usUsagePage = HID_USAGE_PAGE_GENERIC;
@@ -428,34 +428,34 @@ namespace input
 	}
 
 	/**
-	 * @brief ƒtƒŒ[ƒ€ŠJnˆ—
+	 * @brief ãƒ•ãƒ¬ãƒ¼ãƒ é–‹å§‹å‡¦ç†
 	 */
 	void InputSystem::ClearFrameMouse()
 	{
-		// ƒ}ƒEƒX‚ÌˆÚ“®—Ê‚ğXV
+		// ãƒã‚¦ã‚¹ã®ç§»å‹•é‡ã‚’æ›´æ–°
 		mouse_delta_ = raw_mouse_accum_;
-		// ƒŠƒZƒbƒg
+		// ãƒªã‚»ãƒƒãƒˆ
 		raw_mouse_accum_ = {};
 		wheel_delta_ = 0.0f;
 	}
 
-	//! @brief ƒ}ƒEƒXƒ{ƒ^ƒ“ó‘ÔXV
+	//! @brief ãƒã‚¦ã‚¹ãƒœã‚¿ãƒ³çŠ¶æ…‹æ›´æ–°
 	void InputSystem::UpdateMouseButtons()
 	{
-		// •Û‘¶
+		// ä¿å­˜
 		::memcpy(old_mouse_buttons_, mouse_buttons_, sizeof(mouse_buttons_));
-		// XV
+		// æ›´æ–°
 		for(size_t i = 0; i< static_cast<size_t>(MouseButton::Max); ++i) {
 			mouse_buttons_[i] = GetMouseButtonDown(static_cast<MouseButton>(i));
 		}
 	}
 
 	/**
-	 * @brief ƒ}ƒEƒXƒ‚[ƒh‚É‰‚¶‚½ó‘Ô‚ğ“K—p
+	 * @brief ãƒã‚¦ã‚¹ãƒ¢ãƒ¼ãƒ‰ã«å¿œã˜ãŸçŠ¶æ…‹ã‚’é©ç”¨
 	 *
-	 * - c/ Camera: “ü—Í—LŒøAƒtƒH[ƒJƒX—LŒøARawInput—LŒøAƒ}ƒEƒXƒƒbƒN
-	 * - c/ Cursor: “ü—Í–³ŒøAƒtƒH[ƒJƒX—LŒøARawInput–³ŒøAƒ}ƒEƒXƒƒbƒN‰ğœ
-	 * - c/ Disabled: ‚·‚×‚Ä–³Œø
+	 * - c/ Camera: å…¥åŠ›æœ‰åŠ¹ã€ãƒ•ã‚©ãƒ¼ã‚«ã‚¹æœ‰åŠ¹ã€RawInputæœ‰åŠ¹ã€ãƒã‚¦ã‚¹ãƒ­ãƒƒã‚¯
+	 * - c/ Cursor: å…¥åŠ›ç„¡åŠ¹ã€ãƒ•ã‚©ãƒ¼ã‚«ã‚¹æœ‰åŠ¹ã€RawInputç„¡åŠ¹ã€ãƒã‚¦ã‚¹ãƒ­ãƒƒã‚¯è§£é™¤
+	 * - c/ Disabled: ã™ã¹ã¦ç„¡åŠ¹
 	 */
 	void InputSystem::ApplyModeState()
 	{
@@ -489,7 +489,7 @@ namespace input
 			break;
 		}
 		}
-		// “ü—Í–³Œø‰»‚Íƒoƒbƒtƒ@ƒNƒŠƒA
+		// å…¥åŠ›ç„¡åŠ¹åŒ–æ™‚ã¯ãƒãƒƒãƒ•ã‚¡ã‚¯ãƒªã‚¢
 		if (!input_enabled_) {
 			::memset(keys_state_, 0, sizeof(keys_state_));
 			::memset(old_keys_state_, 0, sizeof(old_keys_state_));

@@ -1,8 +1,8 @@
-/**
+ï»¿/**
  * @file TextureLoader.cpp
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <wrl.h>
 #include <DirectXTex.h>
 
@@ -16,7 +16,7 @@ namespace dx3d {
 		using namespace DirectX;
 		using Microsoft::WRL::ComPtr;
 
-		//! @brief ƒeƒNƒXƒ`ƒƒ[‚ğ“Ç‚İ‚Ş
+		//! @brief ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ã‚’èª­ã¿è¾¼ã‚€
 		std::shared_ptr<Texture> TextureLoader::Load(const std::filesystem::path& _path, bool _srgb) const
 		{
 
@@ -26,7 +26,7 @@ namespace dx3d {
 			auto path_w = _path.wstring();
 			const auto ext = std::filesystem::path(path_w).extension().wstring();
 
-			// “Ç‚İ‚İ
+			// èª­ã¿è¾¼ã¿
 			if (ext == L".dds") {
 				hr = LoadFromDDSFile(
 					_path.c_str(),
@@ -44,12 +44,12 @@ namespace dx3d {
 				);
 			}
 			if (FAILED(hr)) {
-				DebugLogError("[TextureLoader] ƒeƒNƒXƒ`ƒƒ“Ç‚İ‚İ¸”s: " + _path.string());
+				DebugLogError("[TextureLoader] ãƒ†ã‚¯ã‚¹ãƒãƒ£èª­ã¿è¾¼ã¿å¤±æ•—: " + _path.string());
 				return nullptr;
 			}
 
 
-			// sRGB •ÏŠ·
+			// sRGB å¤‰æ›
 			const Image* img = image.GetImage(0, 0, 0);
 			DXGI_FORMAT format = img->format;
 
@@ -57,7 +57,7 @@ namespace dx3d {
 				format = MakeSRGB(format);
 			}
 
-			// Texture2D ì¬
+			// Texture2D ä½œæˆ
 			ComPtr<ID3D11Resource> resource;
 			hr = CreateTexture(
 				&device_,
@@ -67,18 +67,18 @@ namespace dx3d {
 				&resource
 			);
 			if (FAILED(hr)) {
-				DebugLogError("[TextureLoader] ƒeƒNƒXƒ`ƒƒƒŠƒ\[ƒX‚Ìì¬¸”s: " + _path.string());
+				DebugLogError("[TextureLoader] ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒªã‚½ãƒ¼ã‚¹ã®ä½œæˆå¤±æ•—: " + _path.string());
 				return nullptr;
 			}
 
 			ComPtr<ID3D11Texture2D> texture;
 			hr = resource.As(&texture);
 			if (FAILED(hr)) {
-				DebugLogError("[TextureLoader] ƒeƒNƒXƒ`ƒƒƒŠƒ\[ƒX‚ÌTexture2D•ÏŠ·¸”s: " + _path.string());
+				DebugLogError("[TextureLoader] ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒªã‚½ãƒ¼ã‚¹ã®Texture2Då¤‰æ›å¤±æ•—: " + _path.string());
 				return nullptr;
 			}
 
-			// SRV ì¬
+			// SRV ä½œæˆ
 			D3D11_TEXTURE2D_DESC texDesc{};
 			texture->GetDesc(&texDesc);
 
@@ -94,11 +94,11 @@ namespace dx3d {
 				&srv
 			);
 			if (FAILED(hr)) {
-				DebugLogError("[TextureLoader] ƒeƒNƒXƒ`ƒƒSRV‚Ìì¬¸”s: " + _path.string());
+				DebugLogError("[TextureLoader] ãƒ†ã‚¯ã‚¹ãƒãƒ£SRVã®ä½œæˆå¤±æ•—: " + _path.string());
 				return nullptr;
 			}
 
-			// ƒeƒNƒXƒ`ƒƒ[‚ğ•Ô‚·
+			// ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ã‚’è¿”ã™
 			return std::make_shared<Texture>(std::move(texture), std::move(srv));
 		}
 } // namespace dx3d

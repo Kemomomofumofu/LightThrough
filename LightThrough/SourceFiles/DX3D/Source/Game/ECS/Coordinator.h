@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file ecs/Coordinator.h
- * @brief ECSƒR[ƒfƒBƒl[ƒ^
+ * @brief ECSã‚³ãƒ¼ãƒ‡ã‚£ãƒãƒ¼ã‚¿
  * @author Arima Keita
  * @date 2025-08-15
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <vector>
 #include <memory>
 #include <functional>
@@ -15,16 +15,16 @@
 #include <Game/ECS/ISystem.h>
 
 namespace ecs {
-	// ---------- ‘O•ûéŒ¾ ---------- // 
+	// ---------- å‰æ–¹å®£è¨€ ---------- // 
 	struct Entity;
 	class EntityManager;
 	class ComponentManager;
 	class SystemManager;
 
 	/**
-	 * @brief ECSƒR[ƒfƒBƒl[ƒ^
+	 * @brief ECSã‚³ãƒ¼ãƒ‡ã‚£ãƒãƒ¼ã‚¿
 	 *
-	 * EntityAComponentASystem‚ğŠÇ—‚·‚éB
+	 * Entityã€Componentã€Systemã‚’ç®¡ç†ã™ã‚‹ã€‚
 	 */
 	class Coordinator final : public dx3d::Base {
 	public:
@@ -32,129 +32,129 @@ namespace ecs {
 
 		void Init();
 
-		// ---------- EntityŠÖ˜A ---------- //
+		// ---------- Entityé–¢é€£ ---------- //
 		/**
-		 * @brief Entity‚Ì¶¬
-		 * @return ¶¬‚³‚ê‚½Entity
+		 * @brief Entityã®ç”Ÿæˆ
+		 * @return ç”Ÿæˆã•ã‚ŒãŸEntity
 		 */
 		Entity CreateEntity();
 		/**
-		 * @brief Entity‚Ì”jŠü
-		 * @param _e: ”jŠü‚·‚éEntity
+		 * @brief Entityã®ç ´æ£„
+		 * @param _e: ç ´æ£„ã™ã‚‹Entity
 		 */
 		void DestroyEntity(Entity _e);
 		/**
-		 * @brief “o˜^‚³‚ê‚Ä‚¢‚é‘S‚Ä‚ÌEntity‚ğæ“¾
-		 * @return “o˜^‚³‚ê‚Ä‚¢‚é‘S‚Ä‚ÌEntity‚ÌƒRƒ“ƒeƒi
+		 * @brief ç™»éŒ²ã•ã‚Œã¦ã„ã‚‹å…¨ã¦ã®Entityã‚’å–å¾—
+		 * @return ç™»éŒ²ã•ã‚Œã¦ã„ã‚‹å…¨ã¦ã®Entityã®ã‚³ãƒ³ãƒ†ãƒŠ
 		 */
 		std::vector<Entity> GetAllEntities();
 		/**
-		 * @brief Entity‚ª—LŒø‚©‚Ç‚¤‚©‚ğŠm”F
-		 * @param _e: Šm”F‚·‚éEntity
-		 * @return true: —LŒø, false: –³Œø
+		 * @brief EntityãŒæœ‰åŠ¹ã‹ã©ã†ã‹ã‚’ç¢ºèª
+		 * @param _e: ç¢ºèªã™ã‚‹Entity
+		 * @return true: æœ‰åŠ¹, false: ç„¡åŠ¹
 		 */
 		template<typename Com>
 		const std::vector<Entity>& GetEntitiesWithComponent();
 		/**
-		 * @brief •¡”‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ğ‚Á‚Ä‚¢‚éEntity‚Ìˆê——‚ğæ“¾
-		 * @tparam ...Coms : ƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌŒ^ƒŠƒXƒg
-		 * @return ŠY“–‚·‚éEntity‚Ìˆê——
+		 * @brief è¤‡æ•°ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’æŒã£ã¦ã„ã‚‹Entityã®ä¸€è¦§ã‚’å–å¾—
+		 * @tparam ...Coms : ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®å‹ãƒªã‚¹ãƒˆ
+		 * @return è©²å½“ã™ã‚‹Entityã®ä¸€è¦§
 		 */
 		template<typename... Coms>
 		std::vector<Entity> GetEntitiesWithComponents();
 		/**
-		 * @brief Entity‚Ì”jŠüƒŠƒNƒGƒXƒg
-		 * @param _e: ”jŠü‚·‚éEntity
+		 * @brief Entityã®ç ´æ£„ãƒªã‚¯ã‚¨ã‚¹ãƒˆ
+		 * @param _e: ç ´æ£„ã™ã‚‹Entity
 		 */
 		void RequestDestroyEntity(Entity _e);
 
 		/**
-		 * @brief w’è‚µ‚½Signature‚ğ‚Á‚Ä‚¢‚éEntity‚Ìˆê——‚ğæ“¾
-		 * @param _signature: w’è‚·‚éSignature
-		 * @return ŠY“–‚·‚éEntity‚Ìˆê——
+		 * @brief æŒ‡å®šã—ãŸSignatureã‚’æŒã£ã¦ã„ã‚‹Entityã®ä¸€è¦§ã‚’å–å¾—
+		 * @param _signature: æŒ‡å®šã™ã‚‹Signature
+		 * @return è©²å½“ã™ã‚‹Entityã®ä¸€è¦§
 		 */
 		std::vector<Entity> GetEntitiesWithSignature(Signature _signature);
 
 		/**
-		 * @brief Entity‚ªValid‚©‚Ç‚¤‚©‚ğŠm”F
-		 * @param _e : Šm”F‚·‚éEntity
-		 * @return true: —LŒø, false: –³Œø
+		 * @brief EntityãŒValidã‹ã©ã†ã‹ã‚’ç¢ºèª
+		 * @param _e : ç¢ºèªã™ã‚‹Entity
+		 * @return true: æœ‰åŠ¹, false: ç„¡åŠ¹
 		 */
 		bool IsValidEntity(Entity _e);
 
-		// ---------- ComponentŠÖ˜A ---------- //
+		// ---------- Componenté–¢é€£ ---------- //
 		template<typename Com>
-		void RegisterComponent();	// ComponentƒŠƒXƒg‚Ì“o˜^
+		void RegisterComponent();	// Componentãƒªã‚¹ãƒˆã®ç™»éŒ²
 
 		template<typename Com>
-		Com* AddComponent(Entity _e, const Com& _component);	// Component‚Ì’Ç‰Á
+		Com* AddComponent(Entity _e, const Com& _component);	// Componentã®è¿½åŠ 
 		void AddComponentRaw(Entity _e, ComponentType _type, const void* _data);
 
 		template<typename Com>
-		void RemoveComponent(Entity _e);	// Component‚Ìíœ
+		void RemoveComponent(Entity _e);	// Componentã®å‰Šé™¤
 		void RemoveComponent(Entity _e, ComponentType _type);
 		/**
-		 * @brief ƒRƒ“ƒ|[ƒlƒ“ƒg‚ğ‚Á‚Ä‚¢‚é‚©
-		 * @param _Šm”FæEntity
-		 * @return true: ‚Á‚Ä‚¢‚é, false: ‚Á‚Ä‚¢‚È‚¢
+		 * @brief ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’æŒã£ã¦ã„ã‚‹ã‹
+		 * @param _ç¢ºèªå…ˆEntity
+		 * @return true: æŒã£ã¦ã„ã‚‹, false: æŒã£ã¦ã„ãªã„
 		 */
 		template<typename Com>
 		bool HasComponent(Entity _e);
 
 		template<typename Com>
-		Com* GetComponent(Entity _e);	// Component‚Ìæ“¾
+		Com* GetComponent(Entity _e);	// Componentã®å–å¾—
 
 		template<typename Com>
-		ComponentType GetComponentType();	// Component‚ÌType‚ğæ“¾
+		ComponentType GetComponentType();	// Componentã®Typeã‚’å–å¾—
 
 		/**
-		 * @brief w’è‚µ‚½Œ^‚ÌComponent‚ğ‘S‘–¸‚µ‚ÄƒR[ƒ‹ƒoƒbƒN‚ğŒÄ‚Ño‚·
-		 * @tparam Com ƒRƒ“ƒ|[ƒlƒ“ƒg‚Ìí—Ş
-		 * @param _func ƒR[ƒ‹ƒoƒbƒNŠÖ” (Entity, const Com&) ‚ğó‚¯æ‚é
+		 * @brief æŒ‡å®šã—ãŸå‹ã®Componentã‚’å…¨èµ°æŸ»ã—ã¦ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯ã‚’å‘¼ã³å‡ºã™
+		 * @tparam Com ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ç¨®é¡
+		 * @param _func ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯é–¢æ•° (Entity, const Com&) ã‚’å—ã‘å–ã‚‹
 		 */
 		template<typename Com>
 		void ForEachComponent(const std::function<void(Entity, const Com&)>& _func);
 
 		/**
-		 * @brief ƒRƒ“ƒ|[ƒlƒ“ƒg‚Ì’Ç‰ÁƒŠƒNƒGƒXƒg
-		 * @param _e ‘ÎÛ‚ÌEntity
-		 * @param _type ’Ç‰Á‚·‚éComponent‚ÌType
-		 * @param _apply ’Ç‰Áˆ—
+		 * @brief ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®è¿½åŠ ãƒªã‚¯ã‚¨ã‚¹ãƒˆ
+		 * @param _e å¯¾è±¡ã®Entity
+		 * @param _type è¿½åŠ ã™ã‚‹Componentã®Type
+		 * @param _apply è¿½åŠ å‡¦ç†
 		 */
 		void RequestAddComponentRaw(Entity _e, ComponentType _type, std::function<void()> _apply);
 		template<typename Com>
 		void RequestAddComponent(Entity _e, const Com& _component);
 		template<typename Com>
-		void RequestRemoveComponent(Entity _e);	// Component‚ÌíœƒŠƒNƒGƒXƒg
+		void RequestRemoveComponent(Entity _e);	// Componentã®å‰Šé™¤ãƒªã‚¯ã‚¨ã‚¹ãƒˆ
 
 
-		// ---------- SystemŠÖ˜A ---------- //
+		// ---------- Systemé–¢é€£ ---------- //
 		template<typename Sys>
-		void RegisterSystem(const SystemDesc& _desc);		// System‚Ì“o˜^
+		void RegisterSystem(const SystemDesc& _desc);		// Systemã®ç™»éŒ²
 		template<typename Sys>
-		void SetSystemSignature(Signature& _signature);	// System‚ÌSignature‚ğİ’è
+		void SetSystemSignature(Signature& _signature);	// Systemã®Signatureã‚’è¨­å®š
 		template<typename Sys>
-		std::shared_ptr<Sys> GetSystem();	// System‚Ìæ“¾
-		void ReactivateAllSystems(); // “o˜^‚³‚ê‚½System‚ğ‚·‚×‚ÄÄƒAƒNƒeƒBƒu‰»
+		std::shared_ptr<Sys> GetSystem();	// Systemã®å–å¾—
+		void ReactivateAllSystems(); // ç™»éŒ²ã•ã‚ŒãŸSystemã‚’ã™ã¹ã¦å†ã‚¢ã‚¯ãƒ†ã‚£ãƒ–åŒ–
 
 		const std::vector<std::shared_ptr<ISystem>>& GetAllSystems();
 
 
 
-		void InitAllSystems();	// “o˜^‚³‚ê‚½System‚Ì‰Šú‰»
-		void FixedUpdateAllSystems(float _fixedDt); // “o˜^‚³‚ê‚½System‚ÌŒÅ’èXV
-		void UpdateAllSystems(float _dt);	// “o˜^‚³‚ê‚½System‚ÌXV
-		void FlushPending(); // •Û—¯’†‚Ì•ÏX‚ğ”½‰f
+		void InitAllSystems();	// ç™»éŒ²ã•ã‚ŒãŸSystemã®åˆæœŸåŒ–
+		void FixedUpdateAllSystems(float _fixedDt); // ç™»éŒ²ã•ã‚ŒãŸSystemã®å›ºå®šæ›´æ–°
+		void UpdateAllSystems(float _dt);	// ç™»éŒ²ã•ã‚ŒãŸSystemã®æ›´æ–°
+		void FlushPending(); // ä¿ç•™ä¸­ã®å¤‰æ›´ã‚’åæ˜ 
 
 
 
-		// ---------- ƒR[ƒ‹ƒoƒbƒNİ’è ---------- //
+		// ---------- ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯è¨­å®š ---------- //
 		using OnEntityDestroyed = std::function<void(Entity)>;
 		void SetOnEntityDestroyedCallback(OnEntityDestroyed _callback) {on_entity_destroyed_ = std::move(_callback); }
 
 	private:
 		/**
-		 * @brief •Û—¯’†‚Ì’Ç‰Áˆ—
+		 * @brief ä¿ç•™ä¸­ã®è¿½åŠ å‡¦ç†
 		 */
 		struct PendingAdd {
 			Entity e;
@@ -163,22 +163,22 @@ namespace ecs {
 		};
 
 		/**
-		 * @brief •Û—¯’†‚Ìíœˆ—
+		 * @brief ä¿ç•™ä¸­ã®å‰Šé™¤å‡¦ç†
 		 */
 		struct PendingRemove {
 			Entity e;
 			ComponentType type;
 		};
 
-		std::unique_ptr<EntityManager> entity_manager_{};		// Entityƒ}ƒl[ƒWƒƒ
-		std::unique_ptr<ComponentManager> component_manager_{};	// Componentƒ}ƒl[ƒWƒƒ
-		std::unique_ptr<SystemManager> system_manager_{};		// Systemƒ}ƒl[ƒWƒƒ
+		std::unique_ptr<EntityManager> entity_manager_{};		// Entityãƒãƒãƒ¼ã‚¸ãƒ£
+		std::unique_ptr<ComponentManager> component_manager_{};	// Componentãƒãƒãƒ¼ã‚¸ãƒ£
+		std::unique_ptr<SystemManager> system_manager_{};		// Systemãƒãƒãƒ¼ã‚¸ãƒ£
 
-		std::vector<PendingAdd> pending_adds_{};		// •Û—¯’†‚Ì’Ç‰Áˆ—
-		std::vector<PendingRemove> pending_removes_{};	// •Û—¯’†‚Ìíœˆ—
-		std::vector<Entity> pending_destroys_{};		// •Û—¯’†‚Ì”jŠüˆ—
+		std::vector<PendingAdd> pending_adds_{};		// ä¿ç•™ä¸­ã®è¿½åŠ å‡¦ç†
+		std::vector<PendingRemove> pending_removes_{};	// ä¿ç•™ä¸­ã®å‰Šé™¤å‡¦ç†
+		std::vector<Entity> pending_destroys_{};		// ä¿ç•™ä¸­ã®ç ´æ£„å‡¦ç†
 
-		OnEntityDestroyed on_entity_destroyed_{};	// Entity”jŠü‚ÌƒR[ƒ‹ƒoƒbƒN
+		OnEntityDestroyed on_entity_destroyed_{};	// Entityç ´æ£„æ™‚ã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
 
 	};
 }

@@ -1,19 +1,19 @@
-
+ï»¿
 /**
  * @file Logger.cpp
- * @brief ƒƒO‚ğo—Í
+ * @brief ãƒ­ã‚°ã‚’å‡ºåŠ›
  * @author Arima Keita
  * @date 2025-06-25
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Core/Logger.h>
 #include <iostream>
 
 
 /**
- * @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
- * @param _logLevel ƒƒO‚ÌƒŒƒxƒ‹
+ * @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+ * @param _logLevel ãƒ­ã‚°ã®ãƒ¬ãƒ™ãƒ«
  */
 dx3d::Logger::Logger(LogLevel _logLevel) : log_level_(_logLevel) {
 	std::clog << "LightThrough\n";
@@ -25,9 +25,9 @@ dx3d::Logger::~Logger()
 }
 
 /**
- * @brief ƒƒOo—Í
- * @param _level ƒƒOƒŒƒxƒ‹
- * @param _message o—Í‚·‚é•¶š—ñ
+ * @brief ãƒ­ã‚°å‡ºåŠ›
+ * @param _level ãƒ­ã‚°ãƒ¬ãƒ™ãƒ«
+ * @param _message å‡ºåŠ›ã™ã‚‹æ–‡å­—åˆ—
  */
 void dx3d::Logger::Log(LogLevel _level, const char* _message)
 {

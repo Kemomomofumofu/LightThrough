@@ -1,11 +1,11 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file CollisionResolveSystem.h
- * @brief ‰Ÿ‚µo‚µ‚ğs‚¤ƒVƒXƒeƒ€
+ * @brief æŠ¼ã—å‡ºã—ã‚’è¡Œã†ã‚·ã‚¹ãƒ†ãƒ 
  */
 
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <vector>
 #include <unordered_set>
 #include <DirectXMath.h>
@@ -21,23 +21,23 @@ namespace ecs {
 	class ShadowTestSystem;
 
 	/**
-	 * @brief Õ“Ë‚Ì‰Ÿoˆ—ƒVƒXƒeƒ€
+	 * @brief è¡çªæ™‚ã®æŠ¼å‡ºå‡¦ç†ã‚·ã‚¹ãƒ†ãƒ 
 	 * @details
 	 * - Signature: Transform, Collider
 	 */
 	class CollisionResolveSystem : public ISystem
 	{
 	public:
-		//! @brief Õ“Ëî•ñ‚ğ•Û‘¶‚·‚é\‘¢‘Ì
+		//! @brief è¡çªæƒ…å ±ã‚’ä¿å­˜ã™ã‚‹æ§‹é€ ä½“
 		struct ContactRecord {
 			Entity a;
 			Entity b;
 			collision::ContactResult contact;
 			std::vector<DirectX::XMFLOAT3> samplePoints;
-			bool shadowSkiped = false; // ‰e”»’è‚ÅƒXƒLƒbƒv‚³‚ê‚½‚©
+			bool shadowSkiped = false; // å½±åˆ¤å®šã§ã‚¹ã‚­ãƒƒãƒ—ã•ã‚ŒãŸã‹
 		};
 
-		//! @brief ƒgƒŠƒK[Õ“Ë‹L˜^
+		//! @brief ãƒˆãƒªã‚¬ãƒ¼è¡çªè¨˜éŒ²
 		struct TriggerRecord {
 			Entity a;
 			Entity b;
@@ -48,12 +48,12 @@ namespace ecs {
 		void FixedUpdate(float _fixedDt) override;
 		void OnSceneLoaded() override;
 
-		//! @brief ‰e‚Ì’†‚Å‚ÌÕ“Ë‰ğÁ‚ğ—LŒø‚É‚·‚é‚©
+		//! @brief å½±ã®ä¸­ã§ã®è¡çªè§£æ¶ˆã‚’æœ‰åŠ¹ã«ã™ã‚‹ã‹
 		void SetShadowCollisionEnabled(bool _enabled) { shadow_collision_enabled_ = _enabled; }
 
-		//! @brief Õ“ËƒŠƒXƒg‚ğæ“¾
+		//! @brief è¡çªãƒªã‚¹ãƒˆã‚’å–å¾—
 		const std::vector<ContactRecord>& GetContactRecords() const { return contact_records_; }
-		//! @brief ƒgƒŠƒK[Õ“ËƒŠƒXƒg‚ğæ“¾
+		//! @brief ãƒˆãƒªã‚¬ãƒ¼è¡çªãƒªã‚¹ãƒˆã‚’å–å¾—
 		const std::vector<TriggerRecord>& GetTriggerRecords() const { return trigger_records_; }
 	private:
 		using EntityPair = std::pair<Entity, Entity>;
@@ -75,17 +75,17 @@ namespace ecs {
 
 	private:
 		std::weak_ptr<ShadowTestSystem> shadow_test_system_{};
-		std::vector<ContactRecord> contact_records_{}; // Õ“ËƒŠƒXƒg
-		std::vector<TriggerRecord> trigger_records_{}; // ƒgƒŠƒK[Õ“ËƒŠƒXƒg
+		std::vector<ContactRecord> contact_records_{}; // è¡çªãƒªã‚¹ãƒˆ
+		std::vector<TriggerRecord> trigger_records_{}; // ãƒˆãƒªã‚¬ãƒ¼è¡çªãƒªã‚¹ãƒˆ
 
 
 
-		std::unordered_set<std::pair<Entity, Entity>, EntityPairHash> shadow_skip_pairs_{}; // ‰e‚ÅÕ“Ë‰ğÁ‚ğƒXƒLƒbƒv‚·‚éƒyƒAW‡
+		std::unordered_set<std::pair<Entity, Entity>, EntityPairHash> shadow_skip_pairs_{}; // å½±ã§è¡çªè§£æ¶ˆã‚’ã‚¹ã‚­ãƒƒãƒ—ã™ã‚‹ãƒšã‚¢é›†åˆ
 
-		float solve_percent_ = 2.0f; // ‰ğÁŠ„‡
-		float solve_slop_ = 0.01f;   // ”÷¬ŠÑ’Ê‚ğ–³‹‚·‚éè‡’l
-		bool shadow_collision_enabled_ = true;	// ‰e‚Å‚ÌÕ“Ë‰ğÁ‚ğ—LŒø‚É‚·‚é‚©
+		float solve_percent_ = 2.0f; // è§£æ¶ˆå‰²åˆ
+		float solve_slop_ = 0.01f;   // å¾®å°è²«é€šã‚’ç„¡è¦–ã™ã‚‹é–¾å€¤
+		bool shadow_collision_enabled_ = true;	// å½±ã§ã®è¡çªè§£æ¶ˆã‚’æœ‰åŠ¹ã«ã™ã‚‹ã‹
 
-		float time_ = 0.0f; // ŠÔŒv‘ª—p
+		float time_ = 0.0f; // æ™‚é–“è¨ˆæ¸¬ç”¨
 	};
 }

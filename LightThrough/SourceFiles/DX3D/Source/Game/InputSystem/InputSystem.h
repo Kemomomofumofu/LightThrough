@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file InputSystem.h
- * @brief “ü—Í‚ğŠÇ—‚·‚éƒNƒ‰ƒX(ƒVƒ“ƒOƒ‹ƒgƒ“)
+ * @brief å…¥åŠ›ã‚’ç®¡ç†ã™ã‚‹ã‚¯ãƒ©ã‚¹(ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³)
  * @author Arima Keita
  * @date 2025-07-30
  */
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Windows.h>
 #include <unordered_set>
 #include <DX3D/Math/Point.h>
@@ -26,14 +26,14 @@ namespace input {
 	};
 
 	/**
-	 * @brief ƒCƒ“ƒvƒbƒgƒVƒXƒeƒ€
+	 * @brief ã‚¤ãƒ³ãƒ—ãƒƒãƒˆã‚·ã‚¹ãƒ†ãƒ 
 	 *
-	 * “ü—Í‚ğŠÇ—‚·‚éƒNƒ‰ƒXB
-	 * [ToDo] Œ»ó‚ÍH”íŒ¸‚Ì‚½‚ß‚ÉƒVƒ“ƒOƒ‹ƒgƒ“‚Å‚ÌÀ‘•B
-	 * «—ˆ“I‚É‚Í‚à‚Á‚Æ‚¢‚¢Œ`‚É‚µ‚½‚¢‚ª‚Ğ‚Æ‚Ü‚¸‘Ã‹¦‚·‚éB
-	 * ‚à‚Æ‚à‚ÆƒIƒuƒU[ƒo[ƒpƒ^[ƒ“‚Å“ü—Í‚Ì‚ ‚Á‚½ƒL[‚ğ’Ê’m‚·‚éŒ`‚¾‚Á‚½‚ªA
-	 * ECS‚Æ‚Ìe˜a«‚ğl—¶‚µ‚ÄA‰Ÿ‚³‚ê‚Ä‚¢‚éƒL[‚Ìó‘Ô‚ğ–â‚¢‡‚í‚¹‚éŒ`‚É•ÏX‚µ‚½B
-	 * ˆê‰c‚µ‚Ä‚¨‚­
+	 * å…¥åŠ›ã‚’ç®¡ç†ã™ã‚‹ã‚¯ãƒ©ã‚¹ã€‚
+	 * [ToDo] ç¾çŠ¶ã¯å·¥æ•°å‰Šæ¸›ã®ãŸã‚ã«ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ã§ã®å®Ÿè£…ã€‚
+	 * å°†æ¥çš„ã«ã¯ã‚‚ã£ã¨ã„ã„å½¢ã«ã—ãŸã„ãŒã²ã¨ã¾ãšå¦¥å”ã™ã‚‹ã€‚
+	 * ã‚‚ã¨ã‚‚ã¨ã‚ªãƒ–ã‚¶ãƒ¼ãƒãƒ¼ãƒ‘ã‚¿ãƒ¼ãƒ³ã§å…¥åŠ›ã®ã‚ã£ãŸã‚­ãƒ¼ã‚’é€šçŸ¥ã™ã‚‹å½¢ã ã£ãŸãŒã€
+	 * ECSã¨ã®è¦ªå’Œæ€§ã‚’è€ƒæ…®ã—ã¦ã€æŠ¼ã•ã‚Œã¦ã„ã‚‹ã‚­ãƒ¼ã®çŠ¶æ…‹ã‚’å•ã„åˆã‚ã›ã‚‹å½¢ã«å¤‰æ›´ã—ãŸã€‚
+	 * ä¸€å¿œæ®‹ã—ã¦ãŠã
 	 */
 	class InputSystem
 	{
@@ -43,11 +43,11 @@ namespace input {
 		void Init(HWND _hwnd);
 		void Update();
 
-		bool IsMouseLocked() const;		// ƒ}ƒEƒX‚ªƒƒbƒN‚³‚ê‚Ä‚¢‚é‚©
-		bool IsKeyDown(int _key) const;	// ƒL[‚ª‰Ÿ‚³‚ê‚Ä‚¢‚é‚©
-		bool IsKeyUp(int _key) const;	// ƒL[‚ª—£‚³‚ê‚Ä‚¢‚é‚©
-		bool IsKeyTrigger(int _key) const;	// ƒL[‚ª‰Ÿ‚³‚ê‚½uŠÔ‚©
-		bool IsKeyRelease(int _key) const;	// ƒL[‚ª—£‚³‚ê‚½uŠÔ‚©
+		bool IsMouseLocked() const;		// ãƒã‚¦ã‚¹ãŒãƒ­ãƒƒã‚¯ã•ã‚Œã¦ã„ã‚‹ã‹
+		bool IsKeyDown(int _key) const;	// ã‚­ãƒ¼ãŒæŠ¼ã•ã‚Œã¦ã„ã‚‹ã‹
+		bool IsKeyUp(int _key) const;	// ã‚­ãƒ¼ãŒé›¢ã•ã‚Œã¦ã„ã‚‹ã‹
+		bool IsKeyTrigger(int _key) const;	// ã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸç¬é–“ã‹
+		bool IsKeyRelease(int _key) const;	// ã‚­ãƒ¼ãŒé›¢ã•ã‚ŒãŸç¬é–“ã‹
 
 		bool IsMouseDown(MouseButton _button) const;
 		bool IsMouseTrigger(MouseButton _button) const;
@@ -60,17 +60,17 @@ namespace input {
 		void EnableRawMouse(bool _enable);
 		bool IsRawMouseEnabled() const;
 
-		// ‘Š‘Îƒ‚[ƒhƒtƒ‰ƒO
+		// ç›¸å¯¾ãƒ¢ãƒ¼ãƒ‰ãƒ•ãƒ©ã‚°
 		void SetRelativeMouseMode(bool _enable);
 		bool IsRelativeMouseMode() const;
 
 		void SetMouseMode(MouseMode _mode);
 		MouseMode GetMouseMode() const;
 		
-		// ƒ}ƒEƒXƒtƒH[ƒJƒXŠÖ˜A
+		// ãƒã‚¦ã‚¹ãƒ•ã‚©ãƒ¼ã‚«ã‚¹é–¢é€£
 		void MouseLock(bool _lock);
 		void SetFocus(bool _focused);
-		// “ü—Í‚Ì—LŒø/–³Œø
+		// å…¥åŠ›ã®æœ‰åŠ¹/ç„¡åŠ¹
 		void SetInputEnabled(bool _enable);
 		bool IsInputEnabled() const;
 
@@ -79,48 +79,48 @@ namespace input {
 		void ReleaseToDesktop();
 		bool IsDesktopReleased()const { return !input_enabled_; }
 
-		void UpdateCursorClip(); // ƒJ[ƒ\ƒ‹‚ÌƒNƒŠƒbƒvXV
+		void UpdateCursorClip(); // ã‚«ãƒ¼ã‚½ãƒ«ã®ã‚¯ãƒªãƒƒãƒ—æ›´æ–°
 
 	private:
 		InputSystem() = default;
 		~InputSystem() = default;
-		// ƒRƒs[ƒ€[ƒu‹Ö~
+		// ã‚³ãƒ”ãƒ¼ãƒ ãƒ¼ãƒ–ç¦æ­¢
 		InputSystem(const InputSystem&) = delete;
 		InputSystem& operator=(const InputSystem&) = delete;
 
-		void ReRegisterRawMouse(bool _gameplay);	// RawInput‚Ì“o˜^
-		void ClearFrameMouse();		// ƒtƒŒ[ƒ€ŠJnˆ—
-		void UpdateMouseButtons();		// ƒ}ƒEƒXƒ{ƒ^ƒ“ó‘ÔXV
+		void ReRegisterRawMouse(bool _gameplay);	// RawInputã®ç™»éŒ²
+		void ClearFrameMouse();		// ãƒ•ãƒ¬ãƒ¼ãƒ é–‹å§‹å‡¦ç†
+		void UpdateMouseButtons();		// ãƒã‚¦ã‚¹ãƒœã‚¿ãƒ³çŠ¶æ…‹æ›´æ–°
 
-		void ApplyModeState(); // mode“K—p
+		void ApplyModeState(); // modeé©ç”¨
 
 	private:
-		unsigned char keys_state_[256] = {};			// ƒL[ƒXƒe[ƒg
-		unsigned char old_keys_state_[256] = {};		// ‘O‰ñ‚ÌƒL[ƒXƒe[ƒg
+		unsigned char keys_state_[256] = {};			// ã‚­ãƒ¼ã‚¹ãƒ†ãƒ¼ãƒˆ
+		unsigned char old_keys_state_[256] = {};		// å‰å›ã®ã‚­ãƒ¼ã‚¹ãƒ†ãƒ¼ãƒˆ
 
 		bool mouse_buttons_[static_cast<size_t>(MouseButton::Max)]{};
 		bool old_mouse_buttons_[static_cast<size_t>(MouseButton::Max)]{};
-		dx3d::Point mouse_delta_{};						// ƒ}ƒEƒX‚ÌˆÚ“®—Ê
+		dx3d::Point mouse_delta_{};						// ãƒã‚¦ã‚¹ã®ç§»å‹•é‡
 
-		float wheel_delta_{};							// ƒzƒC[ƒ‹‚ÌˆÚ“®—Ê
+		float wheel_delta_{};							// ãƒ›ã‚¤ãƒ¼ãƒ«ã®ç§»å‹•é‡
 
 		bool first_time_ = true;
-		bool input_enabled_ = false; // “ü—Í‚ª—LŒø‚©
-		bool mouse_locked_ = false; // ƒ}ƒEƒXƒƒbƒN‚³‚ê‚Ä‚¢‚é‚©
-		bool focused_ = true;		// ƒEƒBƒ“ƒhƒE‚ÉƒtƒH[ƒJƒX‚ª“–‚½‚Á‚Ä‚¢‚é‚©
+		bool input_enabled_ = false; // å…¥åŠ›ãŒæœ‰åŠ¹ã‹
+		bool mouse_locked_ = false; // ãƒã‚¦ã‚¹ãƒ­ãƒƒã‚¯ã•ã‚Œã¦ã„ã‚‹ã‹
+		bool focused_ = true;		// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã«ãƒ•ã‚©ãƒ¼ã‚«ã‚¹ãŒå½“ãŸã£ã¦ã„ã‚‹ã‹
 
 		// RawInput
-		std::vector<uint8_t> raw_buffer_{};	// RawInput‚Ìƒoƒbƒtƒ@
-		dx3d::Point raw_mouse_accum_{};	// ƒ}ƒEƒX“ü—Í‚Ì—İÏ’l
+		std::vector<uint8_t> raw_buffer_{};	// RawInputã®ãƒãƒƒãƒ•ã‚¡
+		dx3d::Point raw_mouse_accum_{};	// ãƒã‚¦ã‚¹å…¥åŠ›ã®ç´¯ç©å€¤
 
 		bool raw_mouse_registered_ = false;
-		bool use_raw_mouse_ = true; // RawInput‚ğ‚ğg‚¤‚©
+		bool use_raw_mouse_ = true; // RawInputã‚’ã‚’ä½¿ã†ã‹
 
-		bool relative_mouse_mode_ = false;	// ‘Š‘Îƒ‚[ƒh
+		bool relative_mouse_mode_ = false;	// ç›¸å¯¾ãƒ¢ãƒ¼ãƒ‰
 
-		MouseMode mouse_mode_ = MouseMode::Camera;	// ƒ}ƒEƒXƒ‚[ƒh
+		MouseMode mouse_mode_ = MouseMode::Camera;	// ãƒã‚¦ã‚¹ãƒ¢ãƒ¼ãƒ‰
 
-		HWND hwnd_{};	// ƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹
+		HWND hwnd_{};	// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«
 	};
 }
 

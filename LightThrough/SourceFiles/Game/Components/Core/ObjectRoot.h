@@ -1,18 +1,18 @@
-#pragma once
+ï»¿#pragma once
 
 /**
  * @file ObjectRoot.h
- * @brief ƒGƒfƒBƒ^[ã‚Å•¡”Entity‚ğ‚Ü‚Æ‚ß‚ÄŠÇ—‚·‚é‚½‚ß‚Ìî•ñ
+ * @brief ã‚¨ãƒ‡ã‚£ã‚¿ãƒ¼ä¸Šã§è¤‡æ•°Entityã‚’ã¾ã¨ã‚ã¦ç®¡ç†ã™ã‚‹ãŸã‚ã®æƒ…å ±
  */
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <string>
 #include <Game/Serialization/ComponentReflection.h>
 
 namespace ecs {
 	struct ObjectRoot
 	{
-		std::string name = "None"; // •\¦–¼
+		std::string name = "None"; // è¡¨ç¤ºå
 	};
 }
 

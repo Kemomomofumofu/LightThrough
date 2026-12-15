@@ -1,10 +1,10 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file CollisionUtils.h
- * @brief “–‚½‚è”»’è‚Ìƒwƒ‹ƒp[“IŠÖ”
+ * @brief å½“ãŸã‚Šåˆ¤å®šã®ãƒ˜ãƒ«ãƒ‘ãƒ¼çš„é–¢æ•°
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <cmath>
 #include <algorithm>
 #include <optional>
@@ -18,7 +18,7 @@ namespace dx3d {
 		using namespace DirectX;
 
 		/**
-		 * @brief Œ`óí—Ş
+		 * @brief å½¢çŠ¶ç¨®é¡
 		 */
 		enum class ShapeType : uint8_t {
 			Sphere,
@@ -26,7 +26,7 @@ namespace dx3d {
 			Max,
 		};
 
-		// ---------- ƒ[ƒJƒ‹Œ`ó ---------- // 
+		// ---------- ãƒ­ãƒ¼ã‚«ãƒ«å½¢çŠ¶ ---------- // 
 		struct SphereShape {
 			float radius{ 0.5f };
 		};
@@ -37,7 +37,7 @@ namespace dx3d {
 		using ShapeVariant = std::variant<BoxShape, SphereShape>;
 
 		/**
-		 * @brief ‹…‚Ìƒ[ƒ‹ƒhî•ñ
+		 * @brief çƒã®ãƒ¯ãƒ¼ãƒ«ãƒ‰æƒ…å ±
 		 */
 		struct WorldSphere {
 			XMFLOAT3 center{};
@@ -45,25 +45,25 @@ namespace dx3d {
 		};
 
 		/**
-		 * @brief OBB‚Ìƒ[ƒ‹ƒhî•ñ
+		 * @brief OBBã®ãƒ¯ãƒ¼ãƒ«ãƒ‰æƒ…å ±
 		 */
 		struct WorldOBB {
-			XMFLOAT3 center{};	// ’†S
-			XMFLOAT3 axis[3]{ {1, 0, 0},{0, 1, 0}, {0, 0, 1} };	// Še²iƒ[ƒ‹ƒh‹óŠÔ‚Å³‹K‰»‚³‚ê‚Ä‚¢‚é‘O’ñj
-			XMFLOAT3 half{};	// ”¼’·i”¼•j
+			XMFLOAT3 center{};	// ä¸­å¿ƒ
+			XMFLOAT3 axis[3]{ {1, 0, 0},{0, 1, 0}, {0, 0, 1} };	// å„è»¸ï¼ˆãƒ¯ãƒ¼ãƒ«ãƒ‰ç©ºé–“ã§æ­£è¦åŒ–ã•ã‚Œã¦ã„ã‚‹å‰æï¼‰
+			XMFLOAT3 half{};	// åŠé•·ï¼ˆåŠå¹…ï¼‰
 		};
 
 		/**
-		 * @brief Õ“ËŒ‹‰Ê
+		 * @brief è¡çªçµæœ
 		 */
 		struct ContactResult {
-			XMFLOAT3 normal{};       // A‚©‚çB‚Ö‚Ì–@üiA->Bj
-			float penetration{};     // Õ“Ë[“x
-			XMFLOAT3 contactPoint{}; // ‹ß—ÚG“_iSAT—R—ˆj
+			XMFLOAT3 normal{};       // Aã‹ã‚‰Bã¸ã®æ³•ç·šï¼ˆA->Bï¼‰
+			float penetration{};     // è¡çªæ·±åº¦
+			XMFLOAT3 contactPoint{}; // è¿‘ä¼¼æ¥è§¦ç‚¹ï¼ˆSATç”±æ¥ï¼‰
 		};
 
 		/**
-		 * @brief ƒxƒNƒgƒ‹‚Ì“Š‰e’·‚ğŒvZ
+		 * @brief ãƒ™ã‚¯ãƒˆãƒ«ã®æŠ•å½±é•·ã‚’è¨ˆç®—
 		 */
 		inline float ProjectRadius(const WorldOBB& _b, const XMFLOAT3& _axis)
 		{
@@ -73,7 +73,7 @@ namespace dx3d {
 		}
 
 
-		// ---------- Õ“Ë”»’èŠÖ” ---------- //
+		// ---------- è¡çªåˆ¤å®šé–¢æ•° ---------- //
 		inline std::optional<ContactResult> IntersectSphere(const WorldSphere& _sphereA, const WorldSphere& _sphereB)
 		{
 			XMFLOAT3 d = math::Sub(_sphereB.center, _sphereA.center);
@@ -142,7 +142,7 @@ namespace dx3d {
 			return result;
 		}
 
-		// OBB vs OBBiSAT ƒx[ƒXj
+		// OBB vs OBBï¼ˆSAT ãƒ™ãƒ¼ã‚¹ï¼‰
 		inline std::optional<ContactResult> IntersectOBB(const WorldOBB& _obbA, const WorldOBB& _obbB)
 		{
 			constexpr float EPS = 1e-6f;
@@ -191,7 +191,7 @@ namespace dx3d {
 				}
 			}
 
-			// Å‹ßÚ“_’†“_–@i•Û‚µ‚Ä‚¨‚­j
+			// æœ€è¿‘æ¥ç‚¹ä¸­ç‚¹æ³•ï¼ˆä¿æŒã—ã¦ãŠãï¼‰
 			XMFLOAT3 d = math::Sub(_obbB.center, _obbA.center);
 			float lx = math::Dot(d, _obbA.axis[0]);
 			float ly = math::Dot(d, _obbA.axis[1]);
@@ -231,18 +231,18 @@ namespace dx3d {
 
 
 		/**
-		 * @brief OBBã‚Ì‘ã•\ÚG“_‚ğæ“¾
-		 * @param target: ‘ã•\“_‚ğæ‚é‘ÎÛ‚ÌOBB
-		 * @param normal: ÚG–@üi‚à‚¤ˆê•û‚ÌOBB‚©‚çŒ©‚½•ûŒüj
+		 * @brief OBBä¸Šã®ä»£è¡¨æ¥è§¦ç‚¹ã‚’å–å¾—
+		 * @param target: ä»£è¡¨ç‚¹ã‚’å–ã‚‹å¯¾è±¡ã®OBB
+		 * @param normal: æ¥è§¦æ³•ç·šï¼ˆã‚‚ã†ä¸€æ–¹ã®OBBã‹ã‚‰è¦‹ãŸæ–¹å‘ï¼‰
 		 */
 		inline XMFLOAT3 GetRepresentativeContactPointOnOBB(
 			const WorldOBB& target,
 			const XMFLOAT3& normal)
 		{
-			// normal ‚ğ³‹K‰»
+			// normal ã‚’æ­£è¦åŒ–
 			XMFLOAT3 n = math::Normalize(normal);
 
-			// Še²‚Æ‚Ì“àÏ
+			// å„è»¸ã¨ã®å†…ç©
 			float dx = math::Dot(n, target.axis[0]);
 			float dy = math::Dot(n, target.axis[1]);
 			float dz = math::Dot(n, target.axis[2]);
@@ -265,7 +265,7 @@ namespace dx3d {
 			};
 		}
 
-		// ‰Ÿ‚µo‚µ—Ê
+		// æŠ¼ã—å‡ºã—é‡
 		inline std::pair<XMFLOAT3, XMFLOAT3> ComputePushOut(
 			const ContactResult& _contact,
 			bool _isStaticA, bool _isStaticB,
@@ -352,7 +352,7 @@ namespace dx3d {
 
 
 		/**
-		 * @brief OBB“¯m‚Ìd‚È‚è•”•ª‚ÌƒTƒ“ƒvƒ‹“_‚ğ¶¬
+		 * @brief OBBåŒå£«ã®é‡ãªã‚Šéƒ¨åˆ†ã®ã‚µãƒ³ãƒ—ãƒ«ç‚¹ã‚’ç”Ÿæˆ
 		 */
 		inline void GenerateOverlapSamplePoints(
 			const WorldOBB& _obbA,

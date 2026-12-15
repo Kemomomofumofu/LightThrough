@@ -1,9 +1,9 @@
-/**
+ï»¿/**
  * @file ObjectResolveSystem.cpp
  */
 
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <unordered_map>
 #include <string>
 
@@ -20,7 +20,7 @@
 
 namespace ecs {
 
-	//! @brief ‰Šú‰»
+	//! @brief åˆæœŸåŒ–
 	void ObjectResolveSystem::Init()
 	{
 		Signature signature;
@@ -28,12 +28,12 @@ namespace ecs {
 		ecs_.SetSystemSignature<ObjectResolveSystem>(signature);
 	}
 
-	//! @brief Às
+	//! @brief å®Ÿè¡Œ
 	void ObjectResolveSystem::Update(float _dt)
 	{
 		//if (!active_) { return; }
 
-		// ‘ÎÛ‚ª‚¢‚È‚¯‚ê‚ÎI—¹
+		// å¯¾è±¡ãŒã„ãªã‘ã‚Œã°çµ‚äº†
 		if(entities_.empty()) {
 			active_ = false;
 			return;
@@ -41,44 +41,44 @@ namespace ecs {
 
 		std::unordered_map<std::string, Entity> rootMap;
 
-		// ƒ‹[ƒgƒIƒuƒWƒFƒNƒg‚Ìƒ}ƒbƒv‚ğì¬
+		// ãƒ«ãƒ¼ãƒˆã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ãƒãƒƒãƒ—ã‚’ä½œæˆ
 		for (auto e : ecs_.GetEntitiesWithComponent<ObjectRoot>()) {
 			const auto& r = ecs_.GetComponent<ObjectRoot>(e);
 			rootMap.emplace(r->name, e);
 		}
 
-		// ˆê‰–¼‘O•t‚«ƒIƒuƒWƒFƒNƒg‚à“o˜^
+		// ä¸€å¿œåå‰ä»˜ãã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚‚ç™»éŒ²
 		for (auto e : ecs_.GetEntitiesWithComponent<Name>()) {
 			if (rootMap.find(ecs_.GetComponent<Name>(e)->value) == rootMap.end()) {
 				rootMap.emplace(ecs_.GetComponent<Name>(e)->value, e);
 			}
 		}
 
-		// qƒIƒuƒWƒFƒNƒg‚Ìe‚ğ‰ğŒˆ
+		// å­ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®è¦ªã‚’è§£æ±º
 		bool anyUnresolved = false;
 		for (auto e : entities_) {
 			auto child = ecs_.GetComponent<ObjectChild>(e);
-			if (child->root.IsInitialized()) { continue; } // ‚·‚Å‚Ée‚ªƒZƒbƒgÏ‚İ‚È‚çƒXƒLƒbƒv
+			if (child->root.IsInitialized()) { continue; } // ã™ã§ã«è¦ªãŒã‚»ãƒƒãƒˆæ¸ˆã¿ãªã‚‰ã‚¹ã‚­ãƒƒãƒ—
 
-			// e‚Ì–¼‘O‚ª‹ó‚È‚ç‰ğŒˆ‚Å‚«‚È‚¢‚Ì‚ÅƒXƒLƒbƒv
+			// è¦ªã®åå‰ãŒç©ºãªã‚‰è§£æ±ºã§ããªã„ã®ã§ã‚¹ã‚­ãƒƒãƒ—
 			if (child->rootName.empty()) {
 				anyUnresolved = true;
 				continue;
 			}
 
-			// ƒ}ƒbƒv‚©‚çe‚ğ’T‚·
+			// ãƒãƒƒãƒ—ã‹ã‚‰è¦ªã‚’æ¢ã™
 			auto it = rootMap.find(child->rootName);
 			if (it != rootMap.end()) {
 				child->root = it->second;
 				GameLogFInfo("Root: {}, Child: {}", child->rootName, ecs_.GetComponent<Name>(e)->value);
 			}
 			else {
-				GameLogFWarning("[ObjectResolveSystem] eƒIƒuƒWƒFƒNƒg '{}' ‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñB", child->rootName);
+				GameLogFWarning("[ObjectResolveSystem] è¦ªã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ '{}' ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ã€‚", child->rootName);
 				anyUnresolved = true;
 			}
 
 		}
-			// ‚·‚×‚Ä‰ğŒˆo—ˆ‚½‚ç”ñƒAƒNƒeƒBƒu‰»
+			// ã™ã¹ã¦è§£æ±ºå‡ºæ¥ãŸã‚‰éã‚¢ã‚¯ãƒ†ã‚£ãƒ–åŒ–
 			if (!anyUnresolved) {
 				active_ = false;
 			}

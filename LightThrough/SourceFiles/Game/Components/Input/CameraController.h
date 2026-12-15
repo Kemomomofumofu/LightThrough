@@ -1,45 +1,45 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file CameraController.h
- * @brief ƒJƒƒ‰‘€ìƒRƒ“ƒ|[ƒlƒ“ƒg
+ * @brief ã‚«ãƒ¡ãƒ©æ“ä½œã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
  * @author Arima Keita
  * @date 2025-09-05
  */
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <DirectXMath.h>
 
 namespace ecs {
 	enum class CameraMode {
-		FPS,	// ˆêlÌ‹“_
-		Orbit,	// ƒI[ƒrƒbƒg
+		FPS,	// ä¸€äººç§°è¦–ç‚¹
+		Orbit,	// ã‚ªãƒ¼ãƒ“ãƒƒãƒˆ
 	};;
 
 
 	/**
-	 * @brief ƒJƒƒ‰ƒRƒ“ƒgƒ[ƒ‰[
-	 * @param mode ƒJƒƒ‰ƒ‚[ƒh
-	 * @param moveSpeed ˆÚ“®‘¬“x
-	 * @param mouseSensitivity ƒ}ƒEƒXŠ´“x
+	 * @brief ã‚«ãƒ¡ãƒ©ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼
+	 * @param mode ã‚«ãƒ¡ãƒ©ãƒ¢ãƒ¼ãƒ‰
+	 * @param moveSpeed ç§»å‹•é€Ÿåº¦
+	 * @param mouseSensitivity ãƒã‚¦ã‚¹æ„Ÿåº¦
 	 *
-	 * ƒJƒƒ‰‚ğ‘€ì‚ÉŠÖ‚·‚éî•ñ‚ğ‚ÂComponent
+	 * ã‚«ãƒ¡ãƒ©ã‚’æ“ä½œã«é–¢ã™ã‚‹æƒ…å ±ã‚’æŒã¤Component
 	 */
 	struct CameraController {
-		CameraMode mode = CameraMode::FPS;	// ƒJƒƒ‰ƒ‚[ƒh
+		CameraMode mode = CameraMode::FPS;	// ã‚«ãƒ¡ãƒ©ãƒ¢ãƒ¼ãƒ‰
 
-		float moveSpeed = 5.0f;				// ˆÚ“®‘¬“x
-		float mouseSensitivity = 1.0f;		// ƒ}ƒEƒXŠ´“x
+		float moveSpeed = 5.0f;				// ç§»å‹•é€Ÿåº¦
+		float mouseSensitivity = 1.0f;		// ãƒã‚¦ã‚¹æ„Ÿåº¦
 
-		// FPS—p
-		float yaw = 0.0f;	// Y²‰ñ“]
-		float pitch = 0.0f;	// X²‰ñ“]
+		// FPSç”¨
+		float yaw = 0.0f;	// Yè»¸å›è»¢
+		float pitch = 0.0f;	// Xè»¸å›è»¢
 
-		DirectX::XMFLOAT3 orbitTarget{ 0.0f, 0.0f, 0.0f };	// ’‹“_
-		float orbitDistance = 5.0f;							// ’‹“_‚©‚ç‚Ì‹——£
-		float orbitYaw = 0.0f;								// Y²‰ñ“]
-		float orbitPitch = 0.3f;							// X²‰ñ“]
+		DirectX::XMFLOAT3 orbitTarget{ 0.0f, 0.0f, 0.0f };	// æ³¨è¦–ç‚¹
+		float orbitDistance = 5.0f;							// æ³¨è¦–ç‚¹ã‹ã‚‰ã®è·é›¢
+		float orbitYaw = 0.0f;								// Yè»¸å›è»¢
+		float orbitPitch = 0.3f;							// Xè»¸å›è»¢
 
-		// ƒIƒvƒVƒ‡ƒ“
-		bool invertY = false;	// Y²”½“]
+		// ã‚ªãƒ—ã‚·ãƒ§ãƒ³
+		bool invertY = false;	// Yè»¸åè»¢
 		bool enableMove = false;
 	};
 }

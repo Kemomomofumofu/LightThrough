@@ -1,19 +1,19 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file GroundContact.h
- * @brief ’n–ÊÚGƒRƒ“ƒ|[ƒlƒ“ƒg
+ * @brief åœ°é¢æ¥è§¦ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/Serialization/ComponentReflection.h>
 
 namespace ecs {
 	/**
-	 * @brief ’n–ÊÚGƒRƒ“ƒ|[ƒlƒ“ƒg
+	 * @brief åœ°é¢æ¥è§¦ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	 */
 	struct GroundContact {
-		bool isGrounded = false;	// ’n–Ê‚ÉÚG‚µ‚Ä‚¢‚é‚©
-		float groundNormalY = 0.0f;	// ÚG–Ê–@ü‚ÌY¬•ªÅ‘å’l
+		bool isGrounded = false;	// åœ°é¢ã«æ¥è§¦ã—ã¦ã„ã‚‹ã‹
+		float groundNormalY = 0.0f;	// æ¥è§¦é¢æ³•ç·šã®Yæˆåˆ†æœ€å¤§å€¤
 	};
 }
 

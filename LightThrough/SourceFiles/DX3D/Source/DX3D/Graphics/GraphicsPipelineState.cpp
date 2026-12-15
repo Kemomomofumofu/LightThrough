@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file GraphicsPipelineState.cpp
- * @brief ƒOƒ‰ƒtƒBƒbƒNƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg
+ * @brief ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆ
  * @author Arima Keita
  * @date 2025-06-25
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Graphics/GraphicsPipelineState.h>
 #include <DX3D/Graphics/ShaderBinary.h>
 #include <DX3D/Graphics/VertexShaderSignature.h>
@@ -20,7 +20,7 @@ namespace dx3d {
 		auto vs = _desc.vs.GetShaderBinaryData();
 		DX3DGraphicsLogThrowOnFail(
 			device_.CreateVertexShader(vs.data, vs.dataSize, nullptr, &vs_),
-			"CreateVertexShader ‚ğ ¸”s‚µ‚Ü‚µ‚½"
+			"CreateVertexShader ã‚’ å¤±æ•—ã—ã¾ã—ãŸ"
 		);
 
 		// ---------- PixelShader ---------- //
@@ -28,12 +28,12 @@ namespace dx3d {
 			auto ps = _desc.ps->GetData();
 			DX3DGraphicsLogThrowOnFail(
 				device_.CreatePixelShader(ps.data, ps.dataSize, nullptr, &ps_),
-				"CreatePixelShader ‚ğ ¸”s‚µ‚Ü‚µ‚½"
+				"CreatePixelShader ã‚’ å¤±æ•—ã—ã¾ã—ãŸ"
 			);
 		}
 
 		// ---------- InputLayout ---------- //
-		layout_ = _desc.inputLayout->Get();	// QÆ‚ğ•Û
+		layout_ = _desc.inputLayout->Get();	// å‚ç…§ã‚’ä¿æŒ
 
 		// ---------- Rasterizer State ---------- //
 		D3D11_RASTERIZER_DESC rastDesc{};
@@ -60,7 +60,7 @@ namespace dx3d {
 		rastDesc.AntialiasedLineEnable = _desc.rasterizerState.antiAliasedLineEnable;
 		DX3DGraphicsLogThrowOnFail(
 			device_.CreateRasterizerState(&rastDesc, &rast_state_),
-			"CreateRasterizerState ‚ª¸”s‚µ‚Ü‚µ‚½"
+			"CreateRasterizerState ãŒå¤±æ•—ã—ã¾ã—ãŸ"
 		);
 
 
@@ -94,7 +94,7 @@ namespace dx3d {
 		}
 		DX3DGraphicsLogThrowOnFail(
 			device_.CreateBlendState(&blendDesc, &blend_state_),
-			"CreateBlendState ‚ª¸”s‚µ‚Ü‚µ‚½"
+			"CreateBlendState ãŒå¤±æ•—ã—ã¾ã—ãŸ"
 		);
 		
 
@@ -121,11 +121,11 @@ namespace dx3d {
 		}
 		DX3DGraphicsLogThrowOnFail(
 			device_.CreateDepthStencilState(&dsDesc, &depth_state_),
-			"CreateDepthStencilState ‚É¸”s"
+			"CreateDepthStencilState ã«å¤±æ•—"
 		);
 	}
 
-	//! @brief ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ğ“K—p‚·‚é
+	//! @brief ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã‚’é©ç”¨ã™ã‚‹
 	void GraphicsPipelineState::Apply(ID3D11DeviceContext* _context) const
 	{
 		_context->IASetInputLayout(layout_.Get());

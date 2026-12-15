@@ -1,31 +1,31 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file Camera.h
- * @brief ƒJƒƒ‰ƒRƒ“ƒ|[ƒlƒ“ƒg
+ * @brief ã‚«ãƒ¡ãƒ©ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
  * @author Arima Keita
  * @date 2025-09-04
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <DirectXMath.h>
 #include <Game/Serialization/ComponentReflection.h>
 
 namespace ecs {
 
 	/**
-	 * @brief ƒJƒƒ‰‚Ìî•ñ
+	 * @brief ã‚«ãƒ¡ãƒ©ã®æƒ…å ±
 	 */
 	struct Camera {
-		float fovY = 100.0f; // ‚’¼‰æŠp(degree)
-		float aspectRatio = 16.0f / 9.0f; // ƒAƒXƒyƒNƒg”ä
-		float nearZ = 0.05f; // ƒjƒAƒNƒŠƒbƒv–Ê
-		float farZ = 100.0f; // ƒtƒ@[ƒNƒŠƒbƒv–Ê
+		float fovY = 100.0f; // å‚ç›´ç”»è§’(degree)
+		float aspectRatio = 16.0f / 9.0f; // ã‚¢ã‚¹ãƒšã‚¯ãƒˆæ¯”
+		float nearZ = 0.05f; // ãƒ‹ã‚¢ã‚¯ãƒªãƒƒãƒ—é¢
+		float farZ = 100.0f; // ãƒ•ã‚¡ãƒ¼ã‚¯ãƒªãƒƒãƒ—é¢
 
-		bool isMain = false;	// ƒƒCƒ“ƒJƒƒ‰ƒtƒ‰ƒO
-		bool isActive = true;	// ƒAƒNƒeƒBƒuƒtƒ‰ƒO
+		bool isMain = false;	// ãƒ¡ã‚¤ãƒ³ã‚«ãƒ¡ãƒ©ãƒ•ãƒ©ã‚°
+		bool isActive = true;	// ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãƒ•ãƒ©ã‚°
 
-		DirectX::XMFLOAT4X4 view{};	// ƒrƒ…[s—ñ
-		DirectX::XMFLOAT4X4 proj{};	// ƒvƒƒWƒFƒNƒVƒ‡ƒ“s—ñ
+		DirectX::XMFLOAT4X4 view{};	// ãƒ“ãƒ¥ãƒ¼è¡Œåˆ—
+		DirectX::XMFLOAT4X4 proj{};	// ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ã‚·ãƒ§ãƒ³è¡Œåˆ—
 	};
 }
 

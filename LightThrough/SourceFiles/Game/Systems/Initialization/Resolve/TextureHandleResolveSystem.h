@@ -1,29 +1,29 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file TextureHandleResolveSystem.h.h
  */
 
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/ECS/ISystem.h>
 #include <DX3D/Graphics/Textures/TextureRegistry.h>
 
 
 namespace ecs {
 	/**
-	 * @brief Texture‚ÌŠÖ˜A•t‚¯‚ğ‰ğŒˆ‚·‚éƒVƒXƒeƒ€
+	 * @brief Textureã®é–¢é€£ä»˜ã‘ã‚’è§£æ±ºã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ 
 	 */
 	class TextureHandleResolveSystem : public ISystem {
 	public:
-		//! @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		//! @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		explicit TextureHandleResolveSystem(const SystemDesc& _desc)
 			: ISystem(_desc)
 			, texture_registry_(_desc.textureRegistry)
 		{
 		}
-		//! @brief ‰Šú‰»
+		//! @brief åˆæœŸåŒ–
 		void Init() override;
-		//! @brief XV
+		//! @brief æ›´æ–°
 		void Update(float _dt) override;
 	private:
 		dx3d::TextureRegistry& texture_registry_;

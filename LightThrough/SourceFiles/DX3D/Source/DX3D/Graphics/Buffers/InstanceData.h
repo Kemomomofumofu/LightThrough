@@ -1,33 +1,33 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file InstanceData.h
- * @brief ƒCƒ“ƒXƒ^ƒ“ƒXƒf[ƒ^\‘¢‘Ì
+ * @brief ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒ‡ãƒ¼ã‚¿æ§‹é€ ä½“
  * @author Arima Keita
  * @date 2025-09-27
  */
 
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <DirectXMath.h>
 
 namespace dx3d {
 	/**
-	 * @brief ƒCƒ“ƒXƒ^ƒ“ƒXƒf[ƒ^\‘¢‘Ì
+	 * @brief ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒ‡ãƒ¼ã‚¿æ§‹é€ ä½“
 	 *
-	 * ƒCƒ“ƒXƒ^ƒ“ƒXƒŒƒ“ƒ_ƒŠƒ“ƒO—p‚Ìƒf[ƒ^\‘¢‘Ì
+	 * ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒ¬ãƒ³ãƒ€ãƒªãƒ³ã‚°ç”¨ã®ãƒ‡ãƒ¼ã‚¿æ§‹é€ ä½“
 	 */
 	struct InstanceDataMain {
-		DirectX::XMFLOAT4X4 world;	// ƒ[ƒ‹ƒhs—ñ
-		DirectX::XMFLOAT4 color{1, 1, 1, 1};	// ƒCƒ“ƒXƒ^ƒ“ƒXƒJƒ‰[
+		DirectX::XMFLOAT4X4 world;	// ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—
+		DirectX::XMFLOAT4 color{1, 1, 1, 1};	// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã‚«ãƒ©ãƒ¼
 	};
 
-	//! @brief ƒVƒƒƒhƒEƒ}ƒbƒv—pƒCƒ“ƒXƒ^ƒ“ƒXƒf[ƒ^
+	//! @brief ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ç”¨ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒ‡ãƒ¼ã‚¿
 	struct InstanceDataShadow {
-		DirectX::XMFLOAT4X4 world;	// ƒ[ƒ‹ƒhs—ñ
+		DirectX::XMFLOAT4X4 world;	// ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—
 	};
 
 	struct InstanceDataSprite {
-		DirectX::XMFLOAT4X4 world;	// ƒ[ƒ‹ƒhs—ñ
-		DirectX::XMFLOAT4 color{1, 1, 1, 1};	// ƒCƒ“ƒXƒ^ƒ“ƒXƒJƒ‰[
+		DirectX::XMFLOAT4X4 world;	// ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—
+		DirectX::XMFLOAT4 color{1, 1, 1, 1};	// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã‚«ãƒ©ãƒ¼
 	};
 }

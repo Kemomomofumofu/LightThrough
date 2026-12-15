@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file GameLogUtils.h
- * @brief Game—p‚ÌƒƒOo—Íƒƒ\ƒbƒh
+ * @brief Gameç”¨ã®ãƒ­ã‚°å‡ºåŠ›ãƒ¡ã‚½ãƒƒãƒ‰
  * @author Arima Keita
  * @date 2025-09-11
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 
 
 #include <DX3D/Core/Logger.h>

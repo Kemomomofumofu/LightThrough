@@ -1,10 +1,10 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file IntegrationSystem.h
- * @brief ˆÊ’uXV
+ * @brief ä½ç½®æ›´æ–°
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/ECS/ISystem.h>
 
 namespace ecs {

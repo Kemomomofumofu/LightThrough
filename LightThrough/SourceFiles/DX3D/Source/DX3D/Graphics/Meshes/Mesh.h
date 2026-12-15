@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file Mesh.h
- * @brief VertexBuffer‚âIndexBuffer‚ğ•Û‚·‚éƒNƒ‰ƒX
+ * @brief VertexBufferã‚„IndexBufferã‚’ä¿æŒã™ã‚‹ã‚¯ãƒ©ã‚¹
  * @author Arima Keita
  * @date 2025-09-03
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <DX3D/Graphics/Buffers/IndexBuffer.h>
 #include <DX3D/Graphics/Buffers/VertexBuffer.h>
 

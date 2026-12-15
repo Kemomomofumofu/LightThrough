@@ -1,28 +1,28 @@
-#pragma once
+ï»¿#pragma once
 
 /**
  * @file ObjectResolveSystem.h
- * @brief ƒIƒuƒWƒFƒNƒg“¯m‚ÌŠÖ˜A•t‚¯‚ğ‰ğŒˆ‚·‚éƒVƒXƒeƒ€
+ * @brief ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆåŒå£«ã®é–¢é€£ä»˜ã‘ã‚’è§£æ±ºã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ 
  */
 
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/ECS/ISystem.h>
 
 namespace ecs {
 	/**
-	 * @brief ƒIƒuƒWƒFƒNƒg“¯m‚ÌŠÖ˜A•t‚¯‚ğ‰ğŒˆ‚·‚éƒVƒXƒeƒ€
+	 * @brief ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆåŒå£«ã®é–¢é€£ä»˜ã‘ã‚’è§£æ±ºã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ 
 	 */
 	class ObjectResolveSystem : public ISystem {
 	public:
-		//! @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		//! @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		explicit ObjectResolveSystem(const SystemDesc& _desc)
 			: ISystem(_desc) {}
 
-		//! @brief ‰Šú‰»
+		//! @brief åˆæœŸåŒ–
 		void Init() override;
 
-		//! @brief XV
+		//! @brief æ›´æ–°
 		void Update(float _dt) override;
 	private:
 	};

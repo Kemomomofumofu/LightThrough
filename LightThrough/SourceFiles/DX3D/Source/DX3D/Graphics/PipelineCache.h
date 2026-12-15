@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file PipelineCache.h
- * @brief ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ğƒLƒƒƒbƒVƒ…‚·‚éƒNƒ‰ƒX
+ * @brief ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã‚’ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã™ã‚‹ã‚¯ãƒ©ã‚¹
  * @author Arima Keita
  * @date 2025-09-27
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <unordered_map>
 #include <DX3D/Graphics/GraphicsResource.h>
 #include <DX3D/Graphics/GraphicsPipelineState.h>
@@ -16,7 +16,7 @@ namespace dx3d {
 	class ShaderCache;
 
 	/**
-	 * @brief ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ğƒLƒƒƒbƒVƒ…‚·‚éƒNƒ‰ƒX
+	 * @brief ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã‚’ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã™ã‚‹ã‚¯ãƒ©ã‚¹
 	 */
 	class PipelineCache : public GraphicsResource {
 	public:

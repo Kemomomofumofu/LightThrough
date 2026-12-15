@@ -1,19 +1,19 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file Lifetime.h
- * @brief ƒGƒ“ƒeƒBƒeƒB‚Ìõ–½‚ğŠÇ—‚·‚éƒRƒ“ƒ|[ƒlƒ“ƒg
+ * @brief ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ã®å¯¿å‘½ã‚’ç®¡ç†ã™ã‚‹ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
  */
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/Serialization/ComponentReflection.h>
 
 namespace ecs {
 	/**
-	 * @brief ƒGƒ“ƒeƒBƒeƒB‚Ìõ–½‚ğŠÇ—‚·‚éƒRƒ“ƒ|[ƒlƒ“ƒg
+	 * @brief ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ã®å¯¿å‘½ã‚’ç®¡ç†ã™ã‚‹ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	 */
 	struct Lifetime {
-		float lifetime = 0.0f;			// c‚èõ–½(•b)
-		bool infiniteLifetime = false;	// –³ŒÀõ–½ƒtƒ‰ƒO
+		float lifetime = 0.0f;			// æ®‹ã‚Šå¯¿å‘½(ç§’)
+		bool infiniteLifetime = false;	// ç„¡é™å¯¿å‘½ãƒ•ãƒ©ã‚°
 	};
 }
 

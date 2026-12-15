@@ -1,13 +1,13 @@
-#pragma once
+ï»¿#pragma once
 
 /**
  * @file Material.h
- * @brief ƒ}ƒeƒŠƒAƒ‹ƒRƒ“ƒ|[ƒlƒ“ƒg
+ * @brief ãƒãƒ†ãƒªã‚¢ãƒ«ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
  * @author Arima Keita
  * @date 2025-09-27
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <DX3D/Graphics/Material.h>
 
 namespace ecs {

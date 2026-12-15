@@ -1,16 +1,16 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file Texture.h
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <wrl.h>
 #include <d3d11.h>
 
 
 namespace dx3d {
 	/**
-	 * @brief ƒeƒNƒXƒ`ƒƒ[ƒNƒ‰ƒX
+	 * @brief ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ã‚¯ãƒ©ã‚¹
 	 */
 	class Texture {
 	public:

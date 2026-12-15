@@ -1,14 +1,14 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file ColliderSyncSystem.h
- * @brief ƒRƒ‰ƒCƒ_[‚Ì“¯ŠúƒVƒXƒeƒ€
+ * @brief ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ã®åŒæœŸã‚·ã‚¹ãƒ†ãƒ 
  * @author Arima Keita
  * @date 2025-10-03
  */
 
 
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/ECS/ISystem.h>
 
 namespace ecs {
@@ -16,8 +16,8 @@ namespace ecs {
 	struct Collider;
 
 	/**
-	 * @brief ƒRƒ‰ƒCƒ_[‚Ì“¯ŠúƒVƒXƒeƒ€
-	 * @details TransformƒRƒ“ƒ|[ƒlƒ“ƒg‚Ì•ÏX‚ğŒŸ’m‚µ‚ÄAColliderƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌŒ`ó‚ğXV‚·‚é
+	 * @brief ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ã®åŒæœŸã‚·ã‚¹ãƒ†ãƒ 
+	 * @details Transformã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®å¤‰æ›´ã‚’æ¤œçŸ¥ã—ã¦ã€Colliderã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®å½¢çŠ¶ã‚’æ›´æ–°ã™ã‚‹
 	 */
 	class ColliderSyncSystem : public ISystem {
 	public:

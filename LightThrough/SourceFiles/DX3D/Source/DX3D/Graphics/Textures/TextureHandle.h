@@ -1,7 +1,7 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file TextureHandle.h
- * @brief ƒeƒNƒXƒ`ƒƒ‚Ìƒnƒ“ƒhƒ‹
+ * @brief ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ãƒãƒ³ãƒ‰ãƒ«
  */
 
 #include <cstdint>

@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file IndexBuffer.h
- * @brief ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@ƒNƒ‰ƒX
+ * @brief ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã‚¯ãƒ©ã‚¹
  * @author Arima Keita
  * @date 2025-09-03
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Graphics/GraphicsResource.h>
 
 namespace dx3d {

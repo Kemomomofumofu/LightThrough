@@ -1,10 +1,10 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file ObjectChild.h
- * @brief ƒGƒfƒBƒ^[ã‚Å•¡”Entity‚ğ‚Ü‚Æ‚ß‚ÄŠÇ—‚·‚é‚½‚ß‚Ìî•ñ
+ * @brief ã‚¨ãƒ‡ã‚£ã‚¿ãƒ¼ä¸Šã§è¤‡æ•°Entityã‚’ã¾ã¨ã‚ã¦ç®¡ç†ã™ã‚‹ãŸã‚ã®æƒ…å ±
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <string>
 #include <Game/Serialization/ComponentReflection.h>
 
@@ -13,11 +13,11 @@
 namespace ecs {
 	struct ObjectChild
 	{
-		// ƒVƒŠƒAƒ‰ƒCƒY—p
-		std::string rootName; // e‚Ì–¼‘O
+		// ã‚·ãƒªã‚¢ãƒ©ã‚¤ã‚ºç”¨
+		std::string rootName; // è¦ªã®åå‰
 
-		// ƒ‰ƒ“ƒ^ƒCƒ€—p
-		Entity root; // e
+		// ãƒ©ãƒ³ã‚¿ã‚¤ãƒ ç”¨
+		Entity root; // è¦ª
 	};
 }
 

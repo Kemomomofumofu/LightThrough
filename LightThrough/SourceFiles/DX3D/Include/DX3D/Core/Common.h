@@ -1,11 +1,11 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file Common.h
- * @brief ƒRƒ‚ƒ“‚Å‚·
+ * @brief ã‚³ãƒ¢ãƒ³ã§ã™
  * @author Arima Keita
  * @date 2025-06-25
  */
-/*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+/*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <vector>
 #include <string>
 #include <DirectXMath.h>
@@ -48,10 +48,10 @@ namespace dx3d {
 	};
 
 	/**
-	 * @brief ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@\‘¢‘Ì
+	 * @brief ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡æ§‹é€ ä½“
 	 * 
-	 * indexList	: ƒCƒ“ƒfƒbƒNƒXƒf[ƒ^‚Ìƒ|ƒCƒ“ƒ^
-	 * indexCount	: ƒCƒ“ƒfƒbƒNƒX”
+	 * indexList	: ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒ‡ãƒ¼ã‚¿ã®ãƒã‚¤ãƒ³ã‚¿
+	 * indexCount	: ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
 	 */
 	struct IndexBufferDesc {
 		const uint32_t* indexList{};
@@ -59,12 +59,12 @@ namespace dx3d {
 	};
 
 	/**
-	 * @brief ’¸“_ƒoƒbƒtƒ@\‘¢‘Ì
+	 * @brief é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡æ§‹é€ ä½“
 	 * @details
-	 * - \c vertexList		: ’¸“_ƒf[ƒ^‚Ìƒ|ƒCƒ“ƒ^
-	 * - \c vertexListSize	: ’¸“_ƒf[ƒ^‚ÌƒoƒCƒgƒTƒCƒY
-	 * - \c vertexSize		: 1’¸“_‚ ‚½‚è‚ÌƒoƒCƒgƒTƒCƒY
-	 * @todo ’¸“_ƒoƒbƒtƒ@‚ÌXV•û–@‚ğw’è‚Å‚«‚é‚æ‚¤‚É‚·‚é
+	 * - \c vertexList		: é ‚ç‚¹ãƒ‡ãƒ¼ã‚¿ã®ãƒã‚¤ãƒ³ã‚¿
+	 * - \c vertexListSize	: é ‚ç‚¹ãƒ‡ãƒ¼ã‚¿ã®ãƒã‚¤ãƒˆã‚µã‚¤ã‚º
+	 * - \c vertexSize		: 1é ‚ç‚¹ã‚ãŸã‚Šã®ãƒã‚¤ãƒˆã‚µã‚¤ã‚º
+	 * @todo é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®æ›´æ–°æ–¹æ³•ã‚’æŒ‡å®šã§ãã‚‹ã‚ˆã†ã«ã™ã‚‹
 	 */
 	struct VertexBufferDesc {
 		const void* vertexList{};
@@ -113,11 +113,11 @@ namespace ecs {
 
 	struct SystemDesc {
 		dx3d::BaseDesc base;
-		Coordinator& ecs; // Coordinator‚Ö‚ÌQÆ
-		scene::SceneManager& sceneManager; // SceneManager‚Ö‚ÌQÆ
+		Coordinator& ecs; // Coordinatorã¸ã®å‚ç…§
+		scene::SceneManager& sceneManager; // SceneManagerã¸ã®å‚ç…§
 		dx3d::GraphicsEngine& graphicsEngine;
-		dx3d::MeshRegistry& meshRegistry; // ƒƒbƒVƒ…ƒŒƒWƒXƒgƒŠ‚Ö‚ÌQÆ
-		dx3d::TextureRegistry& textureRegistry; // ƒeƒNƒXƒ`ƒƒƒŒƒWƒXƒgƒŠ‚Ö‚ÌQÆ
-		bool oneShot = false; // ˆê“x‚¾‚¯Às‚·‚éƒVƒXƒeƒ€‚©
+		dx3d::MeshRegistry& meshRegistry; // ãƒ¡ãƒƒã‚·ãƒ¥ãƒ¬ã‚¸ã‚¹ãƒˆãƒªã¸ã®å‚ç…§
+		dx3d::TextureRegistry& textureRegistry; // ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¬ã‚¸ã‚¹ãƒˆãƒªã¸ã®å‚ç…§
+		bool oneShot = false; // ä¸€åº¦ã ã‘å®Ÿè¡Œã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ ã‹
 	};
 }

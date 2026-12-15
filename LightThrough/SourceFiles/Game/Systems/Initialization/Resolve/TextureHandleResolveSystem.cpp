@@ -1,9 +1,9 @@
-/**
+ï»¿/**
  * @file TextureHandleResolveSystem.cpp
  */
 
 
- // // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/Systems/Initialization/Resolve/TextureHandleResolveSystem.h>
 #include <Game/ECS/Coordinator.h>
 
@@ -12,7 +12,7 @@
 
 
 namespace ecs {
-	// ! @brief ‰Šú‰»
+	// ! @brief åˆæœŸåŒ–
 	void TextureHandleResolveSystem::Init()
 	{
 		Signature signature;
@@ -20,25 +20,25 @@ namespace ecs {
 		ecs_.SetSystemSignature<TextureHandleResolveSystem>(signature);
 	}
 
-	// ! @brief XV
+	// ! @brief æ›´æ–°
 	void TextureHandleResolveSystem::Update(float _dt)
 	{
 		//if (!active_) { return; }
 
 		for (auto const& e : entities_) {
 			auto sr = ecs_.GetComponent<SpriteRenderer>(e);
-			// textureName‚©‚çtextureHandle‚ğ‰ğŒˆ
-			if (sr->handle.IsValid()) { continue; } // ‚·‚Å‚É‰ğŒˆÏ‚İ
+			// textureNameã‹ã‚‰textureHandleã‚’è§£æ±º
+			if (sr->handle.IsValid()) { continue; } // ã™ã§ã«è§£æ±ºæ¸ˆã¿
 			auto handle = texture_registry_.Load(sr->spriteName);
 			if (handle.IsValid()) {
 				sr->handle = handle;
 			}
 			else {
-				DebugLogWarning("[TextureHandleResolveSystem] ‘¶İ‚µ‚È‚¢Texture: {}", sr->spriteName);
+				DebugLogWarning("[TextureHandleResolveSystem] å­˜åœ¨ã—ãªã„Texture: {}", sr->spriteName);
 			}
 		}
 
-		// memo: ˆê“x‚¾‚¯Às‚È‚Ì‚Å”ñƒAƒNƒeƒBƒu‰»A¡Œã©“®‰»‚·‚é
+		// memo: ä¸€åº¦ã ã‘å®Ÿè¡Œãªã®ã§éã‚¢ã‚¯ãƒ†ã‚£ãƒ–åŒ–ã€ä»Šå¾Œè‡ªå‹•åŒ–ã™ã‚‹
 		active_ = false;
 	}
 }

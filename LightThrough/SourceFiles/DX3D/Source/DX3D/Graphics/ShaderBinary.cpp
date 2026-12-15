@@ -1,19 +1,19 @@
-/**
+ï»¿/**
  * @file ShaderBinary.cpp
- * @brief ƒVƒF[ƒ_‚ÌƒoƒCƒiƒŠƒIƒuƒWƒFƒNƒg‚Æƒ^ƒCƒv‚ğ•Û‚·‚é
+ * @brief ã‚·ã‚§ãƒ¼ãƒ€ã®ãƒã‚¤ãƒŠãƒªã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¨ã‚¿ã‚¤ãƒ—ã‚’ä¿æŒã™ã‚‹
  * @author Arima Keita
  * @date 2025-06-25
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Graphics/ShaderBinary.h>
 #include <DX3D/Graphics/GraphicsUtils.h>
 #include <d3dcompiler.h>
 
 /**
- * @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
- * @param _desc ƒVƒF[ƒ_ƒoƒCƒiƒŠ‚Ìİ’è
- * @param _gDesc ƒOƒ‰ƒtƒBƒbƒNƒŠƒ\[ƒX‚Ìİ’è
+ * @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+ * @param _desc ã‚·ã‚§ãƒ¼ãƒ€ãƒã‚¤ãƒŠãƒªã®è¨­å®š
+ * @param _gDesc ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ãƒªã‚½ãƒ¼ã‚¹ã®è¨­å®š
  */
 dx3d::ShaderBinary::ShaderBinary(const ShaderCompileDesc& _desc, const GraphicsResourceDesc& _gDesc)
 	: GraphicsResource(_gDesc),
