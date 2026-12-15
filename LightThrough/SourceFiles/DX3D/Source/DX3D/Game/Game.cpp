@@ -1,9 +1,9 @@
-/**
+ï»¿/**
  * @file Game.cpp
- * @brief ƒQ[ƒ€
+ * @brief ã‚²ãƒ¼ãƒ 
  */
 
- /*---------- ƒCƒ“ƒNƒ‹[ƒh ----------*/
+ /*---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ----------*/
 #include <DX3D/Game/Game.h>
 #include <DX3D/Graphics/GraphicsEngine.h>
 #include <DX3D/Graphics/GraphicsDevice.h>
@@ -62,16 +62,16 @@
 #include <Debug/DebugUI.h>
 #include <Debug/Debug.h>
 
-#pragma region ƒ[ƒJƒ‹ƒƒ\ƒbƒh
+#pragma region ãƒ­ãƒ¼ã‚«ãƒ«ãƒ¡ã‚½ãƒƒãƒ‰
 namespace {
 
 	/**
-	 * @brief ƒRƒ“ƒ|[ƒlƒ“ƒg‚Ì“o˜^
-	 * @param _ecs ECS‚ÌƒR[ƒfƒBƒl[ƒ^[
+	 * @brief ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ç™»éŒ²
+	 * @param _ecs ECSã®ã‚³ãƒ¼ãƒ‡ã‚£ãƒãƒ¼ã‚¿ãƒ¼
 	 */
 	void RegisterAllComponents(ecs::Coordinator& _ecs)
 	{
-		// todo: ©“®‚ÅComponent‚ğ“o˜^‚·‚é‹@”\‚ª—~‚µ‚¢‚©‚àBƒVƒXƒeƒ€“o˜^’iŠK‚ÅAƒRƒ“ƒ|[ƒlƒ“ƒgƒ}ƒl[ƒWƒƒ‚Ì’†‚É‚·‚Å‚É“o˜^‚µ‚Ä‚ ‚Á‚½‚ç‚»‚ÌƒVƒOƒlƒ`ƒƒ‚ğg‚¢A‚È‚¯‚ê‚ÎV‚½‚É‚Æ‚©...
+		// todo: è‡ªå‹•ã§Componentã‚’ç™»éŒ²ã™ã‚‹æ©Ÿèƒ½ãŒæ¬²ã—ã„ã‹ã‚‚ã€‚ã‚·ã‚¹ãƒ†ãƒ ç™»éŒ²æ®µéšã§ã€ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãƒãƒãƒ¼ã‚¸ãƒ£ã®ä¸­ã«ã™ã§ã«ç™»éŒ²ã—ã¦ã‚ã£ãŸã‚‰ãã®ã‚·ã‚°ãƒãƒãƒ£ã‚’ä½¿ã„ã€ãªã‘ã‚Œã°æ–°ãŸã«ã¨ã‹...
 		_ecs.RegisterComponent<ecs::Transform>();
 		_ecs.RegisterComponent<ecs::MeshRenderer>();
 		_ecs.RegisterComponent<ecs::SpriteRenderer>();
@@ -96,14 +96,14 @@ namespace {
 	}
 
 	/**
-	 * @brief ƒVƒXƒeƒ€‚Ì“o˜^
-	 * @param _ecs ECS‚ÌƒR[ƒfƒBƒl[ƒ^[
+	 * @brief ã‚·ã‚¹ãƒ†ãƒ ã®ç™»éŒ²
+	 * @param _ecs ECSã®ã‚³ãƒ¼ãƒ‡ã‚£ãƒãƒ¼ã‚¿ãƒ¼
 	 */
 	void RegisterAllSystems(ecs::SystemDesc& _systemDesc)
 	{
 		auto& ecs = _systemDesc.ecs;
 
-		// ---------- ‰Šú‰»ŠÖŒW ----------
+		// ---------- åˆæœŸåŒ–é–¢ä¿‚ ----------
 		_systemDesc.oneShot = true;
 		ecs.RegisterSystem<ecs::ObjectResolveSystem>(_systemDesc);
 		ecs.RegisterSystem<ecs::MoveDirectionSourceResolveSystem>(_systemDesc);
@@ -111,53 +111,53 @@ namespace {
 		ecs.RegisterSystem<ecs::MeshHandleResolveSystem>(_systemDesc);
 		ecs.RegisterSystem<ecs::TextureHandleResolveSystem>(_systemDesc);
 
-		// ---------- ƒQ[ƒ€ŠÖŒW ----------
+		// ---------- ã‚²ãƒ¼ãƒ é–¢ä¿‚ ----------
 		_systemDesc.oneShot = false;
 
-		// “ü—ÍŠÖŒW
+		// å…¥åŠ›é–¢ä¿‚
 		ecs.RegisterSystem<ecs::PlayerControllerSystem>(_systemDesc);
 		ecs.RegisterSystem<ecs::LightSpawnSystem>(_systemDesc);
 
-		// —Í‚ÌWŒv
+		// åŠ›ã®é›†è¨ˆ
 		ecs.RegisterSystem<ecs::ForceAccumulationSystem>(_systemDesc);
 
-		// •¨——\‘ª ‘¬“x¨ˆÊ’u‚Ì‰¼“K—p
+		// ç‰©ç†äºˆæ¸¬ é€Ÿåº¦â†’ä½ç½®ã®ä»®é©ç”¨
 		ecs.RegisterSystem<ecs::IntegrationSystem>(_systemDesc);
 
-		// Transform ¨ Collider(worldOBB “™) ‚ğ“¯Šú
+		// å›ºå®šæ›´æ–°ã§ã¯ç©åˆ†ç›´å¾Œã€æç”»æ™‚ã¯è¡çªã®ä½ç½®è£œæ­£å¾Œã«ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ã‚’æ›´æ–°ã™ã‚‹ã€‚
+		ecs.RegisterSystem<ecs::TransformSystem>(_systemDesc);
+
+		// Transform â†’ Collider(worldOBB ç­‰) ã‚’åŒæœŸ
 		ecs.RegisterSystem<ecs::ColliderSyncSystem>(_systemDesc);
 
-		// ShadowMap(ƒ‰ƒCƒg[“x) ‚ÌXV
+		// ShadowMap(ãƒ©ã‚¤ãƒˆæ·±åº¦) ã®æ›´æ–°
 		ecs.RegisterSystem<ecs::LightDepthRenderSystem>(_systemDesc);
 
-		// ‰e‚Ì’†‚É‚¢‚é‚©”»’è
+		// å½±ã®ä¸­ã«ã„ã‚‹ã‹åˆ¤å®š
 		ecs.RegisterSystem<ecs::ShadowTestSystem>(_systemDesc);
-		// ‰Ÿ‚µo‚µE”½”­E–€C‚È‚Ç
+		// æŠ¼ã—å‡ºã—ãƒ»åç™ºãƒ»æ‘©æ“¦ãªã©
 		ecs.RegisterSystem<ecs::CollisionResolveSystem>(_systemDesc);
-		// ƒgƒŠƒK[ƒCƒxƒ“ƒgÁ‰»
+		// ãƒˆãƒªã‚¬ãƒ¼ã‚¤ãƒ™ãƒ³ãƒˆæ¶ˆåŒ–
 		ecs.RegisterSystem<ecs::TriggerEventDispatchSystem>(_systemDesc);
-		// ’n–ÊÚ’n”»’è
+		// åœ°é¢æ¥åœ°åˆ¤å®š
 		ecs.RegisterSystem<ecs::GroundDetectionSystem>(_systemDesc);
 
-		// —Í‚ÌƒNƒŠƒA“™
+		// åŠ›ã®ã‚¯ãƒªã‚¢ç­‰
 		ecs.RegisterSystem<ecs::ClearForcesSystem>(_systemDesc);
 
-		// ƒ^ƒCƒgƒ‹“Æ©‚ÌXV
+		// ã‚¿ã‚¤ãƒˆãƒ«ç‹¬è‡ªã®æ›´æ–°
 		ecs.RegisterSystem<ecs::TitleSceneInputSystem>(_systemDesc);
 		ecs.RegisterSystem<ecs::TitleSceneVisualSystem>(_systemDesc);
 
-		// eq‰ğŒˆ‚È‚Ç
-		ecs.RegisterSystem<ecs::TransformSystem>(_systemDesc);
-
-		// ƒJƒƒ‰E•`‰æŒn
+		// ã‚«ãƒ¡ãƒ©ãƒ»æç”»ç³»
 		ecs.RegisterSystem<ecs::CameraSystem>(_systemDesc);
 		ecs.RegisterSystem<ecs::RenderSystem>(_systemDesc);
 		ecs.RegisterSystem<ecs::SpriteRenderSystem>(_systemDesc);
 
-		// ƒfƒoƒbƒOî•ñ‚Ì•`‰æ
+		// ãƒ‡ãƒãƒƒã‚°æƒ…å ±ã®æç”»
 		ecs.RegisterSystem<ecs::DebugRenderSystem>(_systemDesc);
 
-		// ‘SƒVƒXƒeƒ€‰Šú‰»
+		// å…¨ã‚·ã‚¹ãƒ†ãƒ åˆæœŸåŒ–
 		ecs.InitAllSystems();
 	}
 } // namespace anonymous
@@ -167,71 +167,71 @@ namespace {
 namespace dx3d {
 
 	/**
-	 * @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	 * @param _desc ƒQ[ƒ€‚Ì’è‹`
+	 * @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	 * @param _desc ã‚²ãƒ¼ãƒ ã®å®šç¾©
 	 */
 	Game::Game(const GameDesc& _desc)
 		: Base({ *std::make_unique<Logger>(_desc.logLevel).release() }),
 		logger_ptr_(&logger_)
 	{
-		// ƒfƒoƒbƒOƒƒO‰Šú‰»
+		// ãƒ‡ãƒãƒƒã‚°ãƒ­ã‚°åˆæœŸåŒ–
 		debug::Debug::Init(true);
-		// COM‚Ì‰Šú‰»(WIC/DirectXTex—p
+		// COMã®åˆæœŸåŒ–(WIC/DirectXTexç”¨
 		HRESULT hrCo = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
 		if (FAILED(hrCo) && hrCo != RPC_E_CHANGED_MODE) {
-			DebugLogError("[Game] CoInitializeEx‚É¸”s\n");
+			DebugLogError("[Game] CoInitializeExã«å¤±æ•—\n");
 			__debugbreak();
 		}
 
 
-		// •`‰æƒGƒ“ƒWƒ“‚Ì¶¬
+		// æç”»ã‚¨ãƒ³ã‚¸ãƒ³ã®ç”Ÿæˆ
 		graphics_engine_ = std::make_unique<GraphicsEngine>(GraphicsEngineDesc{ logger_ });
-		// ƒEƒBƒ“ƒhƒE‚Ì¶¬
+		// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ç”Ÿæˆ
 		display_ = std::make_unique<Display>(DisplayDesc{ {logger_, _desc.windowSize}, graphics_engine_->GetGraphicsDevice() });
 		try {
-			// ImGui‚Ì‰Šú‰»
+			// ImGuiã®åˆæœŸåŒ–
 			ID3D11Device* device = graphics_engine_->GetGraphicsDevice().GetD3DDevice().Get();
 			ID3D11DeviceContext* context = graphics_engine_->GetImmediateContext();
 			void* hwnd = display_->GetHandle();
 			debug::DebugUI::Init(device, context, hwnd);
 
 
-			// InputSystem‰Šú‰»
+			// InputSystemåˆæœŸåŒ–
 			input::InputSystem::Get().Init(static_cast<HWND>(display_->GetHandle()));
-			// ECS‚ÌƒR[ƒfƒBƒl[ƒ^[‚Ì¶¬
+			// ECSã®ã‚³ãƒ¼ãƒ‡ã‚£ãƒãƒ¼ã‚¿ãƒ¼ã®ç”Ÿæˆ
 			ecs_coordinator_ = std::make_unique<ecs::Coordinator>(dx3d::BaseDesc{ logger_ });
 			ecs_coordinator_->Init();
 
-			// SceneManager‚Ì‰Šú‰»
+			// SceneManagerã®åˆæœŸåŒ–
 			scene_manager_ = std::make_unique<scene::SceneManager>(scene::SceneManagerDesc{ {logger_}, *ecs_coordinator_ });
 
-			// Component‚Ì“o˜^
+			// Componentã®ç™»éŒ²
 			RegisterAllComponents(*ecs_coordinator_);
 
-			// Scene‚Ì¶¬E“Ç‚İ‚İEƒAƒNƒeƒBƒx[ƒg
+			// Sceneã®ç”Ÿæˆãƒ»èª­ã¿è¾¼ã¿ãƒ»ã‚¢ã‚¯ãƒ†ã‚£ãƒ™ãƒ¼ãƒˆ
 #if defined(_DEBUG) || defined(DEBUG)
-			scene_manager_->AddScene("DebugScene");	// ƒfƒoƒbƒOƒJƒƒ‰—p‚ÌScene
+			scene_manager_->AddScene("DebugScene");	// ãƒ‡ãƒãƒƒã‚°ã‚«ãƒ¡ãƒ©ç”¨ã®Scene
 #else
-			scene_manager_->AddScene("GameRootScene");	// ‘€ìƒLƒƒƒ‰ƒNƒ^[—p‚ÌScene
+			scene_manager_->AddScene("GameRootScene");	// æ“ä½œã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ç”¨ã®Scene
 #endif 
 			ChangeScene("Stage_1");
 
 			//scene_manager_->ChangeScene("TitleScene");
 
 
-			// System‚Ì“o˜^
+			// Systemã®ç™»éŒ²
 			ecs::SystemDesc systemDesc{ {logger_ }, *ecs_coordinator_, *scene_manager_, *graphics_engine_, graphics_engine_->GetMeshRegistry(), graphics_engine_->GetTextureRegistry() };
 			RegisterAllSystems(systemDesc);
 
-			// Entity”jŠüƒR[ƒ‹ƒoƒbƒNİ’è
-			// scene‚©‚çEntity‚ğ”jŠü‚·‚é‚½‚ß
+			// Entityç ´æ£„æ™‚ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯è¨­å®š
+			// sceneã‹ã‚‰Entityã‚’ç ´æ£„ã™ã‚‹ãŸã‚
 			ecs_coordinator_->SetOnEntityDestroyedCallback(
 				[this](ecs::Entity _e) {
 					scene_manager_->OnEntityDestroyed(_e);
 				}
 			);
 
-			// ŠÔ‰Šú‰»
+			// æ™‚é–“åˆæœŸåŒ–
 			last_time_ = std::chrono::high_resolution_clock::now();
 
 		}
@@ -244,52 +244,51 @@ namespace dx3d {
 			__debugbreak();
 		}
 
-		DX3DLogInfo("ƒQ[ƒ€ŠJn");
+		DX3DLogInfo("ã‚²ãƒ¼ãƒ é–‹å§‹");
 	}
 
 	Game::~Game()
 	{
-		// ImGui‚Ì”jŠü
+		// ImGuiã®ç ´æ£„
 		debug::DebugUI::DisposeUI();
-		DX3DLogInfo("ƒQ[ƒ€I—¹");
+		DX3DLogInfo("ã‚²ãƒ¼ãƒ çµ‚äº†");
 
-		debug::Debug::Log(debug::Debug::LogLevel::LOG_INFO, "ƒQ[ƒ€I—¹ˆ—’†...");
+		debug::Debug::Log(debug::Debug::LogLevel::LOG_INFO, "ã‚²ãƒ¼ãƒ çµ‚äº†å‡¦ç†ä¸­...");
 		debug::Debug::Shutdown();
 	}
 
 
 	/**
-	 * @brief XV
+	 * @brief å…¥åŠ›ã€å›ºå®šå‘¨æœŸã®ç‰©ç†å‡¦ç†ã€æç”»ã‚’é †ã«æ›´æ–°ã™ã‚‹ã€‚
 	 */
 	void Game::OnInternalUpdate()
 	{
 		const auto& debugRenderSystem = ecs_coordinator_->GetSystem<ecs::DebugRenderSystem>();
-		// “ü—Í‚ÌXV
+		// å…¥åŠ›ã®æ›´æ–°
 		input::InputSystem::Get().Update();
-		dx3d::Point mouseDelta = input::InputSystem::Get().GetMouseDelta();
 
-		// ŠÔ‚ÌXV
+		// æ™‚é–“ã®æ›´æ–°
 		using clock = std::chrono::high_resolution_clock;
 		auto now = clock::now();
 		std::chrono::duration<float> delta = now - last_time_;
-		float dt = delta.count();	// •b
+		float dt = delta.count();	// ç§’
 		last_time_ = now;
 
-		// •`‰æ‘Oˆ—
-		// ƒXƒƒbƒvƒ`ƒFƒCƒ“‚ÌƒZƒbƒg
+		// æç”»å‰å‡¦ç†
+		// ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ã®ã‚»ãƒƒãƒˆ
 		graphics_engine_->SetSwapChain(display_->GetSwapChain());
 		graphics_engine_->BeginFrame();
 
-		// ƒfƒoƒbƒO‚È‚çƒV[ƒ“•Û‘¶ƒL[‚ğ—pˆÓ
+		// ãƒ‡ãƒãƒƒã‚°ãªã‚‰ã‚·ãƒ¼ãƒ³ä¿å­˜ã‚­ãƒ¼ã‚’ç”¨æ„
 #if defined(_DEBUG) || defined(DEBUG)
 		if (input::InputSystem::Get().IsKeyTrigger('T'))
 		{
-			// ƒV[ƒ“‚Ì•Û‘¶
+			// ã‚·ãƒ¼ãƒ³ã®ä¿å­˜
 			SaveScene();
 		}
 #endif 
 		if (input::InputSystem::Get().IsKeyTrigger('R')) {
-			// ƒV[ƒ“ƒŠƒ[ƒh
+			// ã‚·ãƒ¼ãƒ³ãƒªãƒ­ãƒ¼ãƒ‰
 			ReloadScene();
 		}
 		//if (input::InputSystem::Get().IsKeyTrigger('2'))
@@ -298,7 +297,11 @@ namespace dx3d {
 		//}
 
 
-		// System‚ÌXV
+		// æç”»ãƒ•ãƒ¬ãƒ¼ãƒ ã”ã¨ã«è¦–ç‚¹ã¨å…¥åŠ›ã‚’æ›´æ–°ã—ã€åŒã˜ãƒ•ãƒ¬ãƒ¼ãƒ å†…ã®å…¨ç‰©ç†ã‚¹ãƒ†ãƒƒãƒ—ã«æ¸¡ã™ã€‚
+		ecs_coordinator_->GetSystem<ecs::CameraSystem>()->UpdateControllers(dt);
+		ecs_coordinator_->GetSystem<ecs::PlayerControllerSystem>()->CaptureInput();
+
+		// Systemã®æ›´æ–°
 		accumulated_time_ += dt;
 		while (accumulated_time_ >= fixed_time_step_) {
 			ecs_coordinator_->FixedUpdateAllSystems(fixed_time_step_);
@@ -307,24 +310,24 @@ namespace dx3d {
 		ecs_coordinator_->UpdateAllSystems(dt);
 		ecs_coordinator_->FlushPending();
 
-		// ƒV[ƒ“Ø‚è‘Ö‚¦ƒŠƒNƒGƒXƒg‚Ìƒtƒ‰ƒbƒVƒ…
+		// ã‚·ãƒ¼ãƒ³åˆ‡ã‚Šæ›¿ãˆãƒªã‚¯ã‚¨ã‚¹ãƒˆã®ãƒ•ãƒ©ãƒƒã‚·ãƒ¥
 		if (scene_manager_->FlushSceneChangeRequest()) {
 			ecs_coordinator_->ReactivateAllSystems();
 			ecs_coordinator_->FlushPending();
 
-			// ƒV[ƒ“‘JˆÚƒIƒtƒZƒbƒg‚Ì“K—p
+			// ã‚·ãƒ¼ãƒ³é·ç§»ã‚ªãƒ•ã‚»ãƒƒãƒˆã®é©ç”¨
 			ApplySceneTransitionOffset();
 		}
 
 
-		// •`‰æ
+		// æç”»
 		graphics_engine_->EndFrame();
 
-		// ƒfƒoƒbƒOUI‚Ì•`‰æ‚Ì‚½‚ß‚ÉRenderTarget‚ğƒZƒbƒg‚·‚é
+		// ãƒ‡ãƒãƒƒã‚°UIã®æç”»ã®ãŸã‚ã«RenderTargetã‚’ã‚»ãƒƒãƒˆã™ã‚‹
 		ID3D11RenderTargetView* rtv = display_->GetSwapChain().GetBackBufferRTV();
 		graphics_engine_->GetImmediateContext()->OMSetRenderTargets(1, &rtv, nullptr);
 
-		// ƒfƒoƒbƒOUI‚Ì•`‰æ
+		// ãƒ‡ãƒãƒƒã‚°UIã®æç”»
 		debug::DebugUI::Render();
 
 		graphics_engine_->PresentFrame();
@@ -343,45 +346,45 @@ namespace dx3d {
 
 	}
 
-	//! @brief ƒV[ƒ“‚Ì•Û‘¶
+	//! @brief ã‚·ãƒ¼ãƒ³ã®ä¿å­˜
 	void Game::SaveScene()
 	{
 		if (!scene_manager_) {
-			DX3DLogError("SceneManager‚ª‘¶İ‚µ‚È‚¢B");
+			DX3DLogError("SceneManagerãŒå­˜åœ¨ã—ãªã„ã€‚");
 			return;
 		}
 
 		scene_manager_->SaveActiveScene();
 	}
 
-	//! @brief ƒV[ƒ“‚ÌƒŠƒ[ƒh
+	//! @brief ã‚·ãƒ¼ãƒ³ã®ãƒªãƒ­ãƒ¼ãƒ‰
 	void Game::ReloadScene()
 	{
 		if (!ecs_coordinator_) {
-			DX3DLogError("ECS::Coordinator‚ª‘¶İ‚µ‚È‚¢B");
+			DX3DLogError("ECS::CoordinatorãŒå­˜åœ¨ã—ãªã„ã€‚");
 			return;
 		}
 		if (!scene_manager_) {
-			DX3DLogError("SceneManager‚ª‘¶İ‚µ‚È‚¢B");
+			DX3DLogError("SceneManagerãŒå­˜åœ¨ã—ãªã„ã€‚");
 			return;
 		}
-		scene_manager_->ReloadAllScene();		// ƒV[ƒ“ƒŠƒ[ƒh
-		ecs_coordinator_->ReactivateAllSystems();	// ƒVƒXƒeƒ€‚ÌÄƒAƒNƒeƒBƒu‰»
-		ecs_coordinator_->FlushPending();			// •Û—¯’†‚Ì•ÏX‚ğ”½‰f
+		scene_manager_->ReloadAllScene();		// ã‚·ãƒ¼ãƒ³ãƒªãƒ­ãƒ¼ãƒ‰
+		ecs_coordinator_->ReactivateAllSystems();	// ã‚·ã‚¹ãƒ†ãƒ ã®å†ã‚¢ã‚¯ãƒ†ã‚£ãƒ–åŒ–
+		ecs_coordinator_->FlushPending();			// ä¿ç•™ä¸­ã®å¤‰æ›´ã‚’åæ˜ 
 
-		ResetPlayerToStart();	// ƒvƒŒƒCƒ„[‚ğƒXƒ^[ƒgˆÊ’u‚ÉƒŠƒZƒbƒg
+		ResetPlayerToStart();	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ã‚¹ã‚¿ãƒ¼ãƒˆä½ç½®ã«ãƒªã‚»ãƒƒãƒˆ
 
 	}
 
-	//! @brief ƒV[ƒ“‚ÌØ‚è‘Ö‚¦
+	//! @brief ã‚·ãƒ¼ãƒ³ã®åˆ‡ã‚Šæ›¿ãˆ
 	void Game::ChangeScene(const scene::SceneData::Id& _newScene)
 	{
 		scene_manager_->ChangeScene(_newScene);
-		ecs_coordinator_->ReactivateAllSystems();	// ƒVƒXƒeƒ€‚ÌÄƒAƒNƒeƒBƒu‰»
-		ecs_coordinator_->FlushPending();			// •Û—¯’†‚Ì•ÏX‚ğ”½‰f
+		ecs_coordinator_->ReactivateAllSystems();	// ã‚·ã‚¹ãƒ†ãƒ ã®å†ã‚¢ã‚¯ãƒ†ã‚£ãƒ–åŒ–
+		ecs_coordinator_->FlushPending();			// ä¿ç•™ä¸­ã®å¤‰æ›´ã‚’åæ˜ 
 	}
 
-	//! @brief ƒV[ƒ“‘JˆÚ‚ÌƒIƒtƒZƒbƒg‚ğ“K—p
+	//! @brief ã‚·ãƒ¼ãƒ³é·ç§»ã®ã‚ªãƒ•ã‚»ãƒƒãƒˆã‚’é©ç”¨
 	void Game::ApplySceneTransitionOffset()
 	{
 		auto& transitionInfo = scene_manager_->GetPendingTransitionInfo();
@@ -397,15 +400,15 @@ namespace dx3d {
 
 		DirectX::XMFLOAT3 startPos{ 0, 0, 0 };
 		bool foundStart = false;
-		// ƒXƒ^[ƒgƒ|ƒCƒ“ƒg‚Æ‚È‚éEntity‚ğ’Tõ
+		// ã‚¹ã‚¿ãƒ¼ãƒˆãƒã‚¤ãƒ³ãƒˆã¨ãªã‚‹Entityã‚’æ¢ç´¢
 		for (const auto& e : entities) {
 			auto* nameComp = ecs_coordinator_->GetComponent<ecs::Name>(e);
 			if (nameComp && nameComp->value == transitionInfo->startPointName) {
 				auto* tf = ecs_coordinator_->GetComponent<ecs::Transform>(e);
 				if (tf) {
-					// qƒIƒuƒWƒFƒNƒg‚Ìê‡‚ÍŒxiƒ[ƒJƒ‹À•W‚Å‚Í³‚µ‚­ŒvZ‚Å‚«‚È‚¢j
+					// å­ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®å ´åˆã¯è­¦å‘Šï¼ˆãƒ­ãƒ¼ã‚«ãƒ«åº§æ¨™ã§ã¯æ­£ã—ãè¨ˆç®—ã§ããªã„ï¼‰
 					if (ecs_coordinator_->HasComponent<ecs::ObjectChild>(e)) {
-						DebugLogWarning("[Game] StartPoint '{}' ‚ÍqƒIƒuƒWƒFƒNƒg‚Å‚·Bƒ‹[ƒg‚É”z’u‚µ‚Ä‚­‚¾‚³‚¢B",
+						DebugLogWarning("[Game] StartPoint '{}' ã¯å­ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã§ã™ã€‚ãƒ«ãƒ¼ãƒˆã«é…ç½®ã—ã¦ãã ã•ã„ã€‚",
 							transitionInfo->startPointName);
 					}
 					startPos = tf->position;
@@ -414,14 +417,14 @@ namespace dx3d {
 				break;
 			}
 		}
-		// Œ©‚Â‚©‚ç‚È‚¢‚È‚çƒIƒtƒZƒbƒg‚È‚µ
+		// è¦‹ã¤ã‹ã‚‰ãªã„ãªã‚‰ã‚ªãƒ•ã‚»ãƒƒãƒˆãªã—
 		if (!foundStart) {
-			DebugLogWarning("[Game] StartPoint '{}' ‚ªŒ©‚Â‚©‚ç‚È‚¢", transitionInfo->startPointName);
+			DebugLogWarning("[Game] StartPoint '{}' ãŒè¦‹ã¤ã‹ã‚‰ãªã„", transitionInfo->startPointName);
 			scene_manager_->ClearPendingTransitionInfo();
 			return;
 		}
 
-		// ƒIƒtƒZƒbƒg‚ğŒvZ
+		// ã‚ªãƒ•ã‚»ãƒƒãƒˆã‚’è¨ˆç®—
 		DirectX::XMFLOAT3 offset = math::Sub(transitionInfo->goalPosition, startPos);
 
 		DebugLogInfo("[Game] goalPos=({}, {}, {}), startPos=({}, {}, {}), offset=({}, {}, {})",
@@ -429,20 +432,20 @@ namespace dx3d {
 			startPos.x, startPos.y, startPos.z,
 			offset.x, offset.y, offset.z);
 
-		// ƒIƒtƒZƒbƒg‚ğ“K—p
+		// ã‚ªãƒ•ã‚»ãƒƒãƒˆã‚’é©ç”¨
 		for (const auto& e : entities) {
-			// qƒIƒuƒWƒFƒNƒg‚Ìê‡‚ÍƒIƒtƒZƒbƒg‚Í“K—p‚µ‚È‚¢ie‚ÌTransform‚É’Ç]‚·‚é‚½‚ßj
+			// å­ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®å ´åˆã¯ã‚ªãƒ•ã‚»ãƒƒãƒˆã¯é©ç”¨ã—ãªã„ï¼ˆè¦ªã®Transformã«è¿½å¾“ã™ã‚‹ãŸã‚ï¼‰
 			auto* childComp = ecs_coordinator_->GetComponent<ecs::ObjectChild>(e);
 			if (childComp) { continue; }
 			auto* tf = ecs_coordinator_->GetComponent<ecs::Transform>(e);
 			if (tf) { tf->SetPosition(math::Add(tf->position, offset)); }
 		}
 
-		DebugLogInfo("[Game] ƒV[ƒ“‘JˆÚƒIƒtƒZƒbƒg‚ğ“K—p: offset=({}, {}, {})", offset.x, offset.y, offset.z);
+		DebugLogInfo("[Game] ã‚·ãƒ¼ãƒ³é·ç§»ã‚ªãƒ•ã‚»ãƒƒãƒˆã‚’é©ç”¨: offset=({}, {}, {})", offset.x, offset.y, offset.z);
 		scene_manager_->ClearPendingTransitionInfo();
 	}
 
-	//! @brief ƒvƒŒƒCƒ„[‚ğƒXƒ^[ƒgˆÊ’u‚ÉƒŠƒZƒbƒg
+	//! @brief ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ã‚¹ã‚¿ãƒ¼ãƒˆä½ç½®ã«ãƒªã‚»ãƒƒãƒˆ
 	void Game::ResetPlayerToStart()
 	{
 		if (!ecs_coordinator_ || !scene_manager_) { return; }
@@ -450,18 +453,18 @@ namespace dx3d {
 		const auto& activeScene = scene_manager_->GetActiveScene();
 		if (!activeScene) { return; }
 
-		// ‘Sƒ[ƒhÏ‚İƒV[ƒ“‚©‚ç "StartLight" ‚ğ’T‚·
-		DirectX::XMFLOAT3 startPos{ 0.0f, 2.0f, 0.0f }; // ƒtƒH[ƒ‹ƒoƒbƒN
+		// å…¨ãƒ­ãƒ¼ãƒ‰æ¸ˆã¿ã‚·ãƒ¼ãƒ³ã‹ã‚‰ "StartLight" ã‚’æ¢ã™
+		DirectX::XMFLOAT3 startPos{ 0.0f, 2.0f, 0.0f }; // ãƒ•ã‚©ãƒ¼ãƒ«ãƒãƒƒã‚¯
 		bool foundStart = false;
 
-		// ƒAƒNƒeƒBƒuƒV[ƒ“‚ÌEntity‚©‚ç’Tõ
+		// ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã‚·ãƒ¼ãƒ³ã®Entityã‹ã‚‰æ¢ç´¢
 		const auto& entities = scene_manager_->GetEntitiesInScene(*activeScene);
 		for (const auto& e : entities) {
 			auto* nameComp = ecs_coordinator_->GetComponent<ecs::Name>(e);
 			if (nameComp && nameComp->value == "StartLight") {
 				auto* tf = ecs_coordinator_->GetComponent<ecs::Transform>(e);
 				if (tf) {
-					// StartLight‚Ì’¼‰ºˆÊ’uiƒ‰ƒCƒg‚Íã‚©‚çÆ‚ç‚·‚Ì‚Åy=1’ö“x‚É•â³j
+					// StartLightã®ç›´ä¸‹ä½ç½®ï¼ˆãƒ©ã‚¤ãƒˆã¯ä¸Šã‹ã‚‰ç…§ã‚‰ã™ã®ã§y=1ç¨‹åº¦ã«è£œæ­£ï¼‰
 					startPos = { tf->position.x, 1.0f, tf->position.z };
 					foundStart = true;
 				}
@@ -470,11 +473,11 @@ namespace dx3d {
 		}
 
 		if (!foundStart) {
-			DebugLogWarning("[Game] StartLight ‚ªŒ©‚Â‚©‚ç‚È‚¢‚½‚ßAƒfƒtƒHƒ‹ƒgˆÊ’u‚ğg—p");
+			DebugLogWarning("[Game] StartLight ãŒè¦‹ã¤ã‹ã‚‰ãªã„ãŸã‚ã€ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆä½ç½®ã‚’ä½¿ç”¨");
 		}
 
-		// "Player" ‚ğ’T‚µ‚ÄƒXƒ^[ƒgˆÊ’u‚ÉˆÚ“®
-		// GameRootScene ‚ÌEntity‚ğ’Tõ
+		// "Player" ã‚’æ¢ã—ã¦ã‚¹ã‚¿ãƒ¼ãƒˆä½ç½®ã«ç§»å‹•
+		// GameRootScene ã®Entityã‚’æ¢ç´¢
 		const auto& rootEntities = scene_manager_->GetEntitiesInScene("GameRootScene");
 		for (const auto& e : rootEntities) {
 			auto* nameComp = ecs_coordinator_->GetComponent<ecs::Name>(e);
@@ -483,7 +486,7 @@ namespace dx3d {
 				if (tf) {
 					tf->SetPosition(startPos);
 				}
-				// Rigidbody‚Ì‘¬“x‚àƒŠƒZƒbƒg
+				// Rigidbodyã®é€Ÿåº¦ã‚‚ãƒªã‚»ãƒƒãƒˆ
 				auto* rb = ecs_coordinator_->GetComponent<ecs::Rigidbody>(e);
 				if (rb) {
 					rb->linearVelocity = { 0.0f, 0.0f, 0.0f };
@@ -491,7 +494,7 @@ namespace dx3d {
 					rb->force = { 0.0f, 0.0f, 0.0f };
 					rb->torque = { 0.0f, 0.0f, 0.0f };
 				}
-				DebugLogInfo("[Game] Player ‚ğƒXƒ^[ƒgˆÊ’u‚ÉƒŠƒZƒbƒg: ({}, {}, {})",
+				DebugLogInfo("[Game] Player ã‚’ã‚¹ã‚¿ãƒ¼ãƒˆä½ç½®ã«ãƒªã‚»ãƒƒãƒˆ: ({}, {}, {})",
 					startPos.x, startPos.y, startPos.z);
 				break;
 			}

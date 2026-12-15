@@ -1,28 +1,30 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file TransformSystem.h
- * @brief TransformƒVƒXƒeƒ€
+ * @brief Transformã‚·ã‚¹ãƒ†ãƒ 
  * @author Arima Keita
  * @date 2025-09-04
  */
 
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/ECS/ISystem.h>
 
 namespace ecs {
 	/**
-	 * @brief TransformƒVƒXƒeƒ€
+	 * @brief Transformã‚·ã‚¹ãƒ†ãƒ 
 	 * 
-	 * TransformƒRƒ“ƒ|[ƒlƒ“ƒg‚Ìƒ[ƒ‹ƒhs—ñ‚ğŒvZ‚·‚é
+	 * Transformã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ã‚’è¨ˆç®—ã™ã‚‹
 	 */
 	class TransformSystem : public ISystem {
 	public:
 		TransformSystem(const SystemDesc& _desc);
-		void Init();
+		void Init() override;
+		void FixedUpdate(float _fixedDt) override;
 		void Update(float _dt) override;
 
 	private:
+		void UpdateWorldMatrices();
 		void RenderTransformHierarchy();
 	};
 }

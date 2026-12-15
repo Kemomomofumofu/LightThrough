@@ -1,7 +1,7 @@
-#pragma once
+ï»¿#pragma once
 
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <DirectXMath.h>
 #include <Game/Serialization/ComponentReflection.h>
 
@@ -13,12 +13,13 @@ namespace ecs {
 		DirectX::XMFLOAT3 force{};
 		DirectX::XMFLOAT3 torque{};
 
-		float mass = 1.0;			// ¿—Ê
-		float drag = 0.0f;			// ’ïR
-		float angularDrag = 0.0f;	// ’ïR
-		float restitution = 0.0f;	// ”½”­ŒW”
-		float friction = 0.0f;		// –€C
+		float mass = 1.0;			// è³ªé‡
+		float drag = 0.0f;			// æŠµæŠ—
+		float angularDrag = 0.0f;	// æŠµæŠ—
+		float restitution = 0.0f;	// åç™ºä¿‚æ•°
+		float friction = 0.0f;		// æ‘©æ“¦
 
+		bool applyHorizontalDrag = true; // XZæ–¹å‘ã«ã‚‚æŠµæŠ—ã‚’é©ç”¨ã™ã‚‹
 		bool useGravity = true;
 		bool isStatic = false;
 		bool isKinematic = false;
@@ -33,6 +34,7 @@ ECS_REFLECT_FIELD_INSPECT_ONLY(force),
 ECS_REFLECT_FIELD_INSPECT_ONLY(torque),
 ECS_REFLECT_FIELD(mass),
 ECS_REFLECT_FIELD(drag),
+ECS_REFLECT_FIELD(applyHorizontalDrag),
 ECS_REFLECT_FIELD(angularDrag),
 ECS_REFLECT_FIELD(restitution),
 ECS_REFLECT_FIELD(friction),

@@ -1,33 +1,27 @@
-#pragma once
+ï»¿#pragma once
 
 
-// ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+// ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/ECS/ISystem.h>
 
 namespace ecs {
 	class PlayerControllerSystem : public ISystem
 	{
 	public:
+		//! @brief æ“ä½œå¯¾è±¡ã®ç®¡ç†ã«ä½¿ã†ECSã‚’å—ã‘å–ã‚‹ã€‚
 		explicit PlayerControllerSystem(const ecs::SystemDesc& _desc)
 			: ISystem(_desc) {}
 
-		void Init();
-		void Update(float _dt) override;
+		void Init() override;
+		void CaptureInput();
 		void FixedUpdate(float _fixedDt) override;
 
 	private:
-		// ˆÚ“®ƒtƒ‰ƒO
-		bool move_forward_	= false;
-		bool move_back_		= false;
-		bool move_left_		= false;
-		bool move_right_	= false;
-		bool request_jump_ = false;
-
-		// ƒ‰ƒCƒgƒŠƒNƒGƒXƒg
+		// ãƒ©ã‚¤ãƒˆãƒªã‚¯ã‚¨ã‚¹ãƒˆ
 		bool request_spawn_light_ = false;
 		bool request_despawn_light_ = false;
 
-		// è‚¿ƒ‰ƒCƒgON/OFF
+		// æ‰‹æŒã¡ãƒ©ã‚¤ãƒˆON/OFF
 		bool toggle_hand_light_ = false;
 	};
 } // namespace ecs

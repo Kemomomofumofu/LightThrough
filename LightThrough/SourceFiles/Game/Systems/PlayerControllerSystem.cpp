@@ -1,9 +1,9 @@
-/**
+ï»¿/**
  * @file PlayerControllerSystem.cpp
- * @brief ƒvƒŒƒCƒ„[‚ğ‘€ì‚·‚éƒVƒXƒeƒ€
+ * @brief ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’æ“ä½œã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ 
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <Game/Systems/PlayerControllerSystem.h>
 #include <Game/ECS/Coordinator.h>
 #include <Game/InputSystem/InputSystem.h>
@@ -17,10 +17,10 @@
 #include <Game/Components/GamePlay/LightPlaceRequest.h>
 #include <Game/Components/Render/Light.h>
 
-#include <DX3D/Math/MathUtils.h>
+#include <Game/Systems/PlayerMovement.h>
 #include <Debug/Debug.h>
 namespace ecs {
-	//! @brief ‰Šú‰»
+	//! @brief ç§»å‹•ãƒ»æ¥åœ°åˆ¤å®šã«å¿…è¦ãªã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’æŒã¤ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ç™»éŒ²ã™ã‚‹ã€‚
 	void PlayerControllerSystem::Init()
 	{
 		Signature signature;
@@ -32,34 +32,34 @@ namespace ecs {
 		ecs_.SetSystemSignature<PlayerControllerSystem>(signature);
 	}
 
-	//! @brief XV
-	void PlayerControllerSystem::Update(float _dt)
+	//! @brief ç‰©ç†æ›´æ–°ã®å‰ã«ã€ç§»å‹•æ–¹å‘ã¨ã‚¸ãƒ£ãƒ³ãƒ—ãƒ»ãƒ©ã‚¤ãƒˆã®æŠ¼ä¸‹ã‚’1ãƒ•ãƒ¬ãƒ¼ãƒ ã«ã¤ãä¸€åº¦å–å¾—ã™ã‚‹ã€‚
+	void PlayerControllerSystem::CaptureInput()
 	{
-		auto& input = input::InputSystem::Get();
+		const auto& input = input::InputSystem::Get();
+		const float right = float(input.IsKeyDown('D')) - float(input.IsKeyDown('A'));
+		const float forward = float(input.IsKeyDown('W')) - float(input.IsKeyDown('S'));
+		const bool jump = input.IsKeyTrigger(VK_SPACE);
+		for (auto e : entities_) {
+			auto pc = ecs_.GetComponent<PlayerController>(e);
+			if (!input.IsInputEnabled()) {
+				pc->moveInput = {};
+				pc->jumpBufferRemaining = 0.0f;
+				continue;
+			}
+			pc->moveInput.Sample(right, forward, jump);
+		}
 
-		// ˆÚ“®“ü—Íæ“¾
-		if (input.IsKeyDown('W')) { move_forward_ = true; }
-		if (input.IsKeyDown('S')) { move_back_ = true; }
-		if (input.IsKeyDown('A')) { move_left_ = true; }
-		if (input.IsKeyDown('D')) { move_right_ = true; }
-
-		// ƒWƒƒƒ“ƒv“ü—Íæ“¾
-		if (input.IsKeyTrigger(VK_SPACE)) { request_jump_ = true; }
-
-		// ƒ‰ƒCƒg¶¬ƒŠƒNƒGƒXƒgæ“¾
+		// ãƒ©ã‚¤ãƒˆç”Ÿæˆãƒªã‚¯ã‚¨ã‚¹ãƒˆå–å¾—
 		if (input.IsMouseTrigger(input::MouseButton::Left)) { request_spawn_light_ = true; }
 		if (input.IsMouseTrigger(input::MouseButton::Right)) { request_despawn_light_ = true; }
 
-		//// è‚¿ƒ‰ƒCƒgØ‚è‘Ö‚¦
+		//// æ‰‹æŒã¡ãƒ©ã‚¤ãƒˆåˆ‡ã‚Šæ›¿ãˆ
 		//if (input.IsMouseTrigger(input::MouseButton::Middle)) { toggle_hand_light_ = true; }
 	}
 
-	//! @brief ŒÅ’èXV
+	//! @brief ã‚«ãƒ¡ãƒ©ã®å‘ãã¨æ¥åœ°çŠ¶æ…‹ã«å¿œã˜ã¦é€Ÿåº¦ã‚’æ›´æ–°ã—ã€ãƒ©ã‚¤ãƒˆã®æ“ä½œã‚’åæ˜ ã™ã‚‹ã€‚
 	void PlayerControllerSystem::FixedUpdate(float _fixedDt)
 	{
-		using namespace DirectX;
-
-
 		for (auto e : entities_) {
 			auto tf = ecs_.GetComponent<Transform>(e);
 			auto pc = ecs_.GetComponent<PlayerController>(e);
@@ -75,35 +75,10 @@ namespace ecs {
 				yaw = tf->GetYaw();
 			}
 
-			const XMFLOAT3& forward = { std::sinf(yaw), 0.0f, std::cosf(yaw) };
-			const XMFLOAT3& right = { std::cosf(yaw), 0.0f, -std::sinf(yaw) };
+			player_movement::UpdateHorizontalVelocity(*pc, rb->linearVelocity, yaw, gc->isGrounded, _fixedDt);
+			player_movement::UpdateJump(*pc, rb->linearVelocity, gc->isGrounded, _fixedDt);
 
-
-			// ---------- ˆÚ“® ---------- //
-			XMFLOAT3 moveDir{ 0.0f, 0.0f, 0.0f };
-			if (move_forward_) { moveDir = math::Add(moveDir, forward); }
-			if (move_back_) { moveDir = math::Sub(moveDir, forward); }
-			if (move_right_) { moveDir = math::Add(moveDir, right); }
-			if (move_left_) { moveDir = math::Sub(moveDir, right); }
-
-			XMVECTOR dir = XMLoadFloat3(&moveDir);
-			if (XMVectorGetX(XMVector3LengthSq(dir)) > 1e-4f) {
-				dir = XMVector3Normalize(dir);
-				float speed = pc->moveSpeed * _fixedDt;
-
-				XMFLOAT3 delta{};
-				XMStoreFloat3(&delta, dir * speed);
-				rb->linearVelocity = math::Add(rb->linearVelocity, delta);
-			}
-
-			// ---------- ƒWƒƒƒ“ƒv ---------- // 
-			if (request_jump_) {
-				if (gc->isGrounded) {
-					rb->linearVelocity.y = pc->jumpForce;
-				}
-			}
-
-			// ---------- ƒ‰ƒCƒg¶¬ ---------- // 
+			// ---------- ãƒ©ã‚¤ãƒˆç”Ÿæˆ ---------- // 
 			if (request_spawn_light_) {
 				Entity camEntity{};
 				if (mds->target.IsInitialized()) {
@@ -120,7 +95,7 @@ namespace ecs {
 
 				ecs_.RequestAddComponent<LightPlaceRequest>(e, req);
 			}
-			// ---------- ƒ‰ƒCƒg”jŠü ---------- //
+			// ---------- ãƒ©ã‚¤ãƒˆç ´æ£„ ---------- //
 			if (request_despawn_light_) {
 				if (pc->ownedLights.size() != 0) {
 					Entity lightEntity = pc->ownedLights.front();
@@ -130,24 +105,19 @@ namespace ecs {
 			}
 
 
-			// ---------- è‚¿ƒ‰ƒCƒgON/OFF ---------- //
+			// ---------- æ‰‹æŒã¡ãƒ©ã‚¤ãƒˆON/OFF ---------- //
 			if(toggle_hand_light_) {
 				if (pc->handLight.IsInitialized() && ecs_.IsValidEntity(pc->handLight)) {
 					auto lightCommon = ecs_.GetComponent<LightCommon>(pc->handLight);
 					lightCommon->enabled = !lightCommon->enabled;
 				}
 				else {
-					DebugLogError("[PlayerControllerSystem] è‚¿ƒ‰ƒCƒg‚ª‘¶İ‚µ‚È‚¢B\n");
+					DebugLogError("[PlayerControllerSystem] æ‰‹æŒã¡ãƒ©ã‚¤ãƒˆãŒå­˜åœ¨ã—ãªã„ã€‚\n");
 				}
 			}
 		}
 
-		// ƒtƒ‰ƒOƒŠƒZƒbƒg
-		move_forward_ = false;
-		move_back_ = false;
-		move_left_ = false;
-		move_right_ = false;
-		request_jump_ = false;
+		// æŠ¼ä¸‹ã‚¤ãƒ™ãƒ³ãƒˆã ã‘æ¶ˆè²»ã—ã€ç§»å‹•æ–¹å‘ã¯æ¬¡ã®å…¥åŠ›å–å¾—ã¾ã§ç¶­æŒã™ã‚‹ã€‚
 		request_spawn_light_ = false;
 		request_despawn_light_ = false;
 		toggle_hand_light_ = false;

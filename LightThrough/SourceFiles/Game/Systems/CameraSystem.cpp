@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file CameraSystem.cpp
- * @brief ƒJƒƒ‰ƒVƒXƒeƒ€
+ * @brief ã‚«ãƒ¡ãƒ©ã‚·ã‚¹ãƒ†ãƒ 
  * @author Arima Keita
  * @date 2025-09-05
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <algorithm>
 #include <DirectXMath.h>
 #include <Game/Systems/CameraSystem.h>
@@ -26,33 +26,35 @@ namespace ecs {
 
 	void CameraSystem::Init()
 	{
-		// •K{ƒRƒ“ƒ|[ƒlƒ“ƒg
+		// å¿…é ˆã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 		Signature signature;
 		signature.set(ecs_.GetComponentType<Transform>());
 		signature.set(ecs_.GetComponentType<Camera>());
 		ecs_.SetSystemSignature<CameraSystem>(signature);
 	}
 
-	/**
-	 * @brief XVˆ—
-	 * @param _dt ƒfƒ‹ƒ^ƒ^ƒCƒ€
-	 */
+	//! @brief ãƒã‚¦ã‚¹ã®ç§»å‹•é‡ã‚’æç”»ãƒ•ãƒ¬ãƒ¼ãƒ ã”ã¨ã«ä¸€åº¦ã ã‘åæ˜ ã—ã€ç‰©ç†æ›´æ–°ã«æœ€æ–°ã®è¦–ç‚¹ã‚’æ¸¡ã™ã€‚
+	void CameraSystem::UpdateControllers(float _dt)
+	{
+		for (auto camera : entities_) {
+			if (!ecs_.HasComponent<CameraController>(camera)) { continue; }
+			auto tf = ecs_.GetComponent<Transform>(camera);
+			auto ctrl = ecs_.GetComponent<CameraController>(camera);
+			UpdateController(_dt, camera, tf, ctrl);
+		}
+	}
+
+	//! @brief è¦ªå­ã®ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ãŒç¢ºå®šã—ãŸå¾Œã€ãã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ãƒ“ãƒ¥ãƒ¼è¡Œåˆ—ã¨å°„å½±è¡Œåˆ—ã‚’ä½œã‚‹ã€‚
 	void CameraSystem::Update(float _dt)
 	{
 		using namespace DirectX;
-		for (auto& camera : entities_) {
+		for (auto camera : entities_) {
 			auto tf = ecs_.GetComponent<Transform>(camera);
 			auto cam = ecs_.GetComponent<Camera>(camera);
 
-			// CameraControllerƒRƒ“ƒ|[ƒlƒ“ƒg‚ª‚ ‚ê‚ÎXV
-			if (ecs_.HasComponent<CameraController>(camera)) {
-				auto ctrl = ecs_.GetComponent<CameraController>(camera);
-				UpdateController(_dt, camera, tf, ctrl);
-			}
-
 			const XMMATRIX worldM = XMLoadFloat4x4(&tf->world);
 
-			// view / proj ì¬
+			// view / proj ä½œæˆ
 			XMMATRIX viewM = XMMatrixInverse(nullptr, worldM);
 			XMMATRIX projM = XMMatrixPerspectiveFovLH(
 				XMConvertToRadians(cam->fovY),
@@ -67,65 +69,65 @@ namespace ecs {
 	}
 
 	/**
-	 * @brief ƒJƒƒ‰ƒRƒ“ƒgƒ[ƒ‰[‚ÌXV
-	 * @param _dt ƒfƒ‹ƒ^ƒ^ƒCƒ€
-	 * @param _cameraEntity ƒJƒƒ‰ƒCƒ“ƒXƒ^ƒ“ƒX‚ÌEntity
-	 * @param _tf TransformƒRƒ“ƒ|[ƒlƒ“ƒg
-	 * @param _ctrl CameraControllerƒRƒ“ƒ|[ƒlƒ“ƒg
+	 * @brief ã‚«ãƒ¡ãƒ©ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã®æ›´æ–°
+	 * @param _dt ãƒ‡ãƒ«ã‚¿ã‚¿ã‚¤ãƒ 
+	 * @param _cameraEntity ã‚«ãƒ¡ãƒ©ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®Entity
+	 * @param _tf Transformã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
+	 * @param _ctrl CameraControllerã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	 */
 	void CameraSystem::UpdateController(float _dt, Entity _cameraEntity, Transform* _transform, CameraController* _controller)
 	{
 		using namespace DirectX;
 		auto& input = input::InputSystem::Get();
 
-		// e‚Ìî•ñæ“¾
+		// è¦ªã®æƒ…å ±å–å¾—
 		XMMATRIX parentWorld = XMMatrixIdentity();
 		XMVECTOR parentRotQ = XMVectorSet(0, 0, 0, 1);
 		bool hasParent = false;
-		// e‚ª‚¢‚é‚È‚ç
+		// è¦ªãŒã„ã‚‹ãªã‚‰
 		if (ecs_.HasComponent<ObjectChild>(_cameraEntity)) {
 			auto child = ecs_.GetComponent<ObjectChild>(_cameraEntity);
 			if(child->root.IsInitialized()) {
 				hasParent = true;
-				// e‚Ìƒ[ƒ‹ƒhs—ñæ“¾
+				// è¦ªã®ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—å–å¾—
 				const auto parentTf = ecs_.GetComponent<Transform>(child->root);
 				parentWorld = XMLoadFloat4x4(&parentTf->world);
 
-				// ‰ñ“]‚Ìæ“¾
+				// å›è»¢ã®å–å¾—
 				XMVECTOR scale, rot, trans;
 				XMMatrixDecompose(&scale, &rot, &trans, parentWorld);
 				parentRotQ = rot;
 			}
 		}
 
-		dx3d::Point delta = input.GetMouseDelta();	// ƒ}ƒEƒX·•ª
-		const float sensitivity = _controller->mouseSensitivity;		// Š´“xŒW”	
+		dx3d::Point delta = input.GetMouseDelta();	// ãƒã‚¦ã‚¹å·®åˆ†
+		const float sensitivity = _controller->mouseSensitivity;		// æ„Ÿåº¦ä¿‚æ•°	
 		float dx = delta.x * sensitivity;
-		float dy = (_controller->invertY ? -delta.y : delta.y) * sensitivity;	// Y²‚ª”½“]‚µ‚Ä‚¢‚é‚©‚Å•Ï‚í‚é
+		float dy = (_controller->invertY ? -delta.y : delta.y) * sensitivity;	// Yè»¸ãŒåè»¢ã—ã¦ã„ã‚‹ã‹ã§å¤‰ã‚ã‚‹
 
-		// FPSƒ‚[ƒh
+		// FPSãƒ¢ãƒ¼ãƒ‰
 		if (_controller->mode == CameraMode::FPS) {
-			// ---------- ‹“_‘€ì ---------- // 
+			// ---------- è¦–ç‚¹æ“ä½œ ---------- // 
 			_controller->yaw += dx;
 			_controller->pitch += dy;
-			// ƒsƒbƒ`§ŒÀ
+			// ãƒ”ãƒƒãƒåˆ¶é™
 			_controller->pitch = std::clamp(_controller->pitch, -XM_PIDIV2 + 0.01f, XM_PIDIV2 - 0.01f);
 
-			// ‰ñ“]
+			// å›è»¢
 			XMVECTOR localQ = XMQuaternionRotationRollPitchYaw(_controller->pitch, _controller->yaw, 0.0f);
 			localQ = XMQuaternionNormalize(localQ);
 			XMFLOAT4 qf; XMStoreFloat4(&qf, localQ);
 			_transform->SetRotation(qf);
 
-			// ---------- ˆÚ“®‘€ì ---------- // 
+			// ---------- ç§»å‹•æ“ä½œ ---------- // 
 			if (_controller->enableMove) {
 				XMVECTOR forward = XMVector3Rotate(XMVectorSet(0, 0, 1, 0), localQ);
 				XMVECTOR right = XMVector3Rotate(XMVectorSet(1, 0, 0, 0), localQ);
 				XMVECTOR up = XMVectorSet(0, 1, 0, 0);
 
 				XMVECTOR pos = XMLoadFloat3(&_transform->position);
-				float moveSpeed = _controller->moveSpeed * _dt;	// ‘¬“xŒW”
-				if (input.IsKeyDown(VK_SHIFT)) { moveSpeed *= 2.0f; }	// Shift‚Å‰Á‘¬
+				float moveSpeed = _controller->moveSpeed * _dt;	// é€Ÿåº¦ä¿‚æ•°
+				if (input.IsKeyDown(VK_SHIFT)) { moveSpeed *= 2.0f; }	// Shiftã§åŠ é€Ÿ
 				if (input.IsKeyDown('W')) { pos += forward * moveSpeed; }
 				if (input.IsKeyDown('S')) { pos -= forward * moveSpeed; }
 				if (input.IsKeyDown('A')) { pos -= right * moveSpeed; }
@@ -133,28 +135,28 @@ namespace ecs {
 				if (input.IsKeyDown('E')) { pos += up * moveSpeed; }
 				if (input.IsKeyDown('Q')) { pos -= up * moveSpeed; }
 
-				// ˆÚ“®
+				// ç§»å‹•
 				XMFLOAT3 pf; XMStoreFloat3(&pf, pos);
 				_transform->SetPosition(pf);
 			}
 		}
-		// Orbitƒ‚[ƒh
-		// memo: Œ»óg‚¤—\’è‚Í‚È‚µ
+		// Orbitãƒ¢ãƒ¼ãƒ‰
+		// memo: ç¾çŠ¶ä½¿ã†äºˆå®šã¯ãªã—
 		else {
-			// orbitTarget ‚Íƒ[ƒ‹ƒhÀ•WiŠù‘¶‚Ì‚Ü‚Üj‚Æ‚·‚é‘z’è
+			// orbitTarget ã¯ãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ï¼ˆæ—¢å­˜ã®ã¾ã¾ï¼‰ã¨ã™ã‚‹æƒ³å®š
 			XMMATRIX rot = XMMatrixRotationRollPitchYaw(_controller->orbitPitch, _controller->orbitYaw, 0.0f);
 			XMVECTOR offsetWorld = XMVector3TransformNormal(XMVectorSet(0.0f, 0.0f, -_controller->orbitDistance, 0.0f), rot);
 			XMVECTOR targetWorld = XMLoadFloat3(&_controller->orbitTarget);
 			XMVECTOR worldPos = targetWorld + offsetWorld;
 
 			if (hasParent) {
-				// eƒ[ƒ‹ƒh‚Ì‹ts—ñ‚Åƒ[ƒ‹ƒhˆÊ’u¨eƒ[ƒJƒ‹ˆÊ’u‚É•ÏŠ·
+				// è¦ªãƒ¯ãƒ¼ãƒ«ãƒ‰ã®é€†è¡Œåˆ—ã§ãƒ¯ãƒ¼ãƒ«ãƒ‰ä½ç½®â†’è¦ªãƒ­ãƒ¼ã‚«ãƒ«ä½ç½®ã«å¤‰æ›
 				XMMATRIX invParent = XMMatrixInverse(nullptr, parentWorld);
 				XMVECTOR localPosV = XMVector3TransformCoord(worldPos, invParent);
 				XMFLOAT3 pf; XMStoreFloat3(&pf, localPosV);
 				_transform->SetPosition(pf);
 
-				// ƒ[ƒ‹ƒh‰ñ“] -> ƒ[ƒJƒ‹‰ñ“]ilocalQ = inverse(parentRot) * worldQj
+				// ãƒ¯ãƒ¼ãƒ«ãƒ‰å›è»¢ -> ãƒ­ãƒ¼ã‚«ãƒ«å›è»¢ï¼ˆlocalQ = inverse(parentRot) * worldQï¼‰
 				XMVECTOR worldForward = XMVector3Normalize(targetWorld - worldPos);
 				float yaw = atan2f(XMVectorGetX(worldForward), XMVectorGetZ(worldForward));
 				float pitch = asinf(-XMVectorGetY(worldForward));
@@ -165,7 +167,7 @@ namespace ecs {
 				_transform->SetRotation(qf);
 			}
 			else {
-				// e‚ª‚¢‚È‚¢‚È‚ç‚¢‚Ü‚Ü‚Å’Ê‚è¢ŠEˆÊ’u‚ğ‚»‚Ì‚Ü‚Üİ’è
+				// è¦ªãŒã„ãªã„ãªã‚‰ã„ã¾ã¾ã§é€šã‚Šä¸–ç•Œä½ç½®ã‚’ãã®ã¾ã¾è¨­å®š
 				XMFLOAT3 pf; XMStoreFloat3(&pf, worldPos);
 				_transform->SetPosition(pf);
 				XMVECTOR worldForward = XMVector3Normalize(targetWorld - worldPos);

@@ -206,6 +206,7 @@
     <ClInclude Include="SourceFiles\DX3D\Source\DX3D\Graphics\ShaderCache.h" />
     <ClInclude Include="SourceFiles\Game\Components\Input\PlayerController.h" />
     <ClInclude Include="SourceFiles\Game\Systems\PlayerControllerSystem.h" />
+    <ClInclude Include="SourceFiles\Game\Systems\PlayerMovement.h" />
     <ClInclude Include="SourceFiles\Game\Components\Input\MoveDirectionSource.h" />
     <ClInclude Include="SourceFiles\ThirdParty\DirectXTex\include\DirectXTex.h" />
     <ClInclude Include="SourceFiles\DX3D\Source\DX3D\Graphics\Textures\TextureRegistry.h" />

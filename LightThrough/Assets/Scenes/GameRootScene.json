@@ -30,15 +30,21 @@
                     "value": "Player"
                 },
                 "ecs::PlayerController": {
+                    "airAcceleration": 18.0,
+                    "coyoteTime": 0.10,
+                    "groundAcceleration": 60.0,
+                    "groundDeceleration": 90.0,
                     "handLightName": "PlayerSpotLight",
+                    "jumpBufferTime": 0.12,
                     "jumpForce": 6.5,
                     "maxOwnedLights": 1,
-                    "moveSpeed": 25.0
+                    "moveSpeed": 7.2
                 },
                 "ecs::Rigidbody": {
                     "angularDrag": 1.0,
+                    "applyHorizontalDrag": false,
                     "drag": 2.0,
-                    "friction": 1.0,
+                    "friction": 0.0,
                     "isKinematic": false,
                     "isStatic": false,
                     "mass": 1.0,

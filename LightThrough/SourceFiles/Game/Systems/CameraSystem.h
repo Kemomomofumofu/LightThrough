@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 /**
  * @file CameraSystem.h
- * @brief ƒJƒƒ‰ƒVƒXƒeƒ€
+ * @brief ã‚«ãƒ¡ãƒ©ã‚·ã‚¹ãƒ†ãƒ 
  * @author Arima Keita
  * @date 2025-09-05
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- //
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- //
 #include <Game/ECS/ISystem.h>
 
 
@@ -15,16 +15,17 @@ namespace ecs {
 	struct CameraController;
 	struct Transform;
 	/**
-	 * @brief ƒJƒƒ‰
+	 * @brief ã‚«ãƒ¡ãƒ©
 	 *
-	 * ƒJƒƒ‰‚Ì‹““®
-	 * •K{F<Transform>, <Camera>
-	 * ”CˆÓF<CameraController>
+	 * ã‚«ãƒ¡ãƒ©ã®æŒ™å‹•
+	 * å¿…é ˆï¼š<Transform>, <Camera>
+	 * ä»»æ„ï¼š<CameraController>
 	 */
 	class CameraSystem : public ISystem {
 	public:
 		CameraSystem(const SystemDesc& _desc);
 		void Init() override;
+		void UpdateControllers(float _dt);
 		void Update(float _dt) override;
 
 	private:

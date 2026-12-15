@@ -1,11 +1,11 @@
-/**
+ï»¿/**
  * @file ForceAccumulationSystem.cpp
- * @brief AddForce‚âAddTorque‚ğ”½‰f‚·‚éƒVƒXƒeƒ€
+ * @brief AddForceã‚„AddTorqueã‚’åæ˜ ã™ã‚‹ã‚·ã‚¹ãƒ†ãƒ 
  */
 
 
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <DirectXMath.h>
 #include <Game/Systems/Physics/ForceAccumulationSystem.h>
 #include <Game/ECS/Coordinator.h>
@@ -15,17 +15,17 @@
 
 
 namespace ecs {
-	// ‰Šú‰»
+	// åˆæœŸåŒ–
 	void ForceAccumulationSystem::Init()
 	{
-		// •K{ƒRƒ“ƒ|[ƒlƒ“ƒg
+		// å¿…é ˆã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 		Signature signature;
 		signature.set(ecs_.GetComponentType<Transform>());
 		signature.set(ecs_.GetComponentType<Rigidbody>());
 		ecs_.SetSystemSignature<ForceAccumulationSystem>(signature);
 	}
 
-	// XV
+	//! @brief å„å‰›ä½“ã®é‡åŠ›ã¨ä¸¦é€²ãƒ»å›è»¢ã®æŠµæŠ—ã‚’é›†è¨ˆã™ã‚‹ã€‚
 	void ForceAccumulationSystem::FixedUpdate(float _fixedDt)
 	{
 
@@ -36,17 +36,19 @@ namespace ecs {
 			if (rb->isStatic || rb->isKinematic) { continue; }
 
 
-			// d—Í
+			// é‡åŠ›
 			if (rb->useGravity) {
 				rb->force.y += rb->mass * gravity_;
 			}
 
-			// Œ¸Š
-			// memo: ŠÈˆÕƒ‚ƒfƒ‹: (Fd = -drag * v)
-			rb->force.x += -rb->drag * rb->linearVelocity.x;
+			// æ¸›è¡°
+			// memo: ç°¡æ˜“ãƒ¢ãƒ‡ãƒ«: (Fd = -drag * v)
+			if (rb->applyHorizontalDrag) {
+				rb->force.x += -rb->drag * rb->linearVelocity.x;
+				rb->force.z += -rb->drag * rb->linearVelocity.z;
+			}
 			rb->force.y += -rb->drag * rb->linearVelocity.y;
-			rb->force.z += -rb->drag * rb->linearVelocity.z;
-			// memo: ŠÈˆÕƒ‚ƒfƒ‹: (Td = -angularDrag * ƒÖ)
+			// memo: ç°¡æ˜“ãƒ¢ãƒ‡ãƒ«: (Td = -angularDrag * Ï‰)
 			rb->torque.x += -rb->angularDrag * rb->angularVelocity.x;
 			rb->torque.y += -rb->angularDrag * rb->angularVelocity.y;
 			rb->torque.z += -rb->angularDrag * rb->angularVelocity.z;

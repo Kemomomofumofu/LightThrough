@@ -1,4 +1,4 @@
-
+ï»¿
 /**
  * @file TransformSystem.cpp
  * @brief TransformSystem
@@ -6,7 +6,7 @@
  * @date 2025-10-03
  */
 
- // ---------- ƒCƒ“ƒNƒ‹[ƒh ---------- // 
+ // ---------- ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰ ---------- // 
 #include <unordered_map>
 #include <unordered_set>
 
@@ -24,7 +24,7 @@ namespace ecs
 
 	namespace
 	{
-		// s—ñ‚©‚ç‰ñ“]Šî’êƒxƒNƒgƒ‹‚ÆƒXƒP[ƒ‹‚ğ’Šo
+		// è¡Œåˆ—ã‹ã‚‰å›è»¢åŸºåº•ãƒ™ã‚¯ãƒˆãƒ«ã¨ã‚¹ã‚±ãƒ¼ãƒ«ã‚’æŠ½å‡º
 		inline void ExtractCacheFromMatrix(
 			const DirectX::XMFLOAT4X4& _m,
 			DirectX::XMFLOAT3& _outRight,
@@ -39,16 +39,16 @@ namespace ecs
 			XMFLOAT3 u{ _m._21, _m._22, _m._23 };
 			XMFLOAT3 f{ _m._31, _m._32, _m._33 };
 
-			// ƒXƒP[ƒ‹
+			// ã‚¹ã‚±ãƒ¼ãƒ«
 			float sx = Length(r);
 			float sy = Length(u);
 			float sz = Length(f);
 			_outScale = XMFLOAT3{ sx, sy, sz };
-			// ƒ[ƒœZ–h~
+			// ã‚¼ãƒ­é™¤ç®—é˜²æ­¢
 			if (!IsZeroDisp(sx)) { r = Scale(r, 1.0f / sx); }
 			if (!IsZeroDisp(sy)) { u = Scale(u, 1.0f / sy); }
 			if (!IsZeroDisp(sz)) { f = Scale(f, 1.0f / sz); }
-			// ’¼s‰»
+			// ç›´è¡ŒåŒ–
 			r = Normalize(r);
 			u = Normalize(Sub(u, Scale(r, Dot(u, r))));
 			f = Normalize(Cross(r, u));
@@ -59,7 +59,7 @@ namespace ecs
 			_outForward = f;
 		}
 
-		// ‰ñ“]s—ñ‚©‚çƒNƒH[ƒ^ƒjƒIƒ“‚ğ¶¬
+		// å›è»¢è¡Œåˆ—ã‹ã‚‰ã‚¯ã‚©ãƒ¼ã‚¿ãƒ‹ã‚ªãƒ³ã‚’ç”Ÿæˆ
 		inline DirectX::XMFLOAT4 BasisToQuat(
 			const DirectX::XMFLOAT3& _r,
 			const DirectX::XMFLOAT3& _u,
@@ -86,48 +86,57 @@ namespace ecs
 
 
 	/**
-	 * @brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	 * @brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	 * @param _desc
 	 */
 	TransformSystem::TransformSystem(const SystemDesc& _desc)
 		: ISystem(_desc)
 	{
-		// ƒfƒoƒbƒO—pƒEƒBƒ“ƒhƒE‚ğ“o˜^iƒGƒfƒBƒ^ƒrƒ‹ƒh‚Ì‚İÀsj
+		// ãƒ‡ãƒãƒƒã‚°ç”¨ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’ç™»éŒ²ï¼ˆã‚¨ãƒ‡ã‚£ã‚¿ãƒ“ãƒ«ãƒ‰æ™‚ã®ã¿å®Ÿè¡Œï¼‰
 		debug::DebugUI::ResistDebugFunction([this]() { RenderTransformHierarchy(); });
 
 	}
 
 	/**
-	 * @brief ‰Šú‰»
+	 * @brief åˆæœŸåŒ–
 	 */
 	void TransformSystem::Init()
 	{
-		// •K{ƒRƒ“ƒ|[ƒlƒ“ƒg
+		// å¿…é ˆã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 		Signature signature;
 		signature.set(ecs_.GetComponentType<Transform>());
 		ecs_.SetSystemSignature<TransformSystem>(signature);
 	}
 
-	/**
-	 * @brief XVˆ—
-	 * @param _dt ƒfƒ‹ƒ^ƒ^ƒCƒ€
-	 */
+	//! @brief ç‰©ç†ç©åˆ†ç›´å¾Œã®ä½ç½®ã‚’ã€ã“ã®ã‚¹ãƒ†ãƒƒãƒ—ã®è¡çªåˆ¤å®šã«åæ˜ ã™ã‚‹ã€‚
+	void TransformSystem::FixedUpdate(float _fixedDt)
+	{
+		UpdateWorldMatrices();
+	}
+
+	//! @brief è¡çªå¾Œã®ä½ç½®è£œæ­£ã‚„ç‰©ç†æ›´æ–°ã®ãªã„ãƒ•ãƒ¬ãƒ¼ãƒ ã®è¦–ç‚¹å¤‰æ›´ã‚’æç”»ã«åæ˜ ã™ã‚‹ã€‚
 	void TransformSystem::Update(float _dt)
+	{
+		UpdateWorldMatrices();
+	}
+
+	//! @brief è¦ªã‹ã‚‰é †ã«ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ã¨æ–¹å‘ãƒ»ã‚¹ã‚±ãƒ¼ãƒ«ã®ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã‚’æ›´æ–°ã™ã‚‹ã€‚
+	void TransformSystem::UpdateWorldMatrices()
 	{
 		using namespace DirectX;
 
-		// –K–âî•ñ
+		// è¨ªå•æƒ…å ±
 		std::unordered_set<Entity> visited;
 		std::unordered_set<Entity> visiting;
 
-		// ƒ[ƒ‹ƒhs—ñXVÄ‹AŠÖ”
+		// ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—æ›´æ–°å†å¸°é–¢æ•°
 		std::function<void(Entity)> updateWorld = [&](Entity e)
 			{
 				if (visited.count(e)) return;
 
 				if (visiting.count(e)) {
 					GameLogFError(
-						"[TransformSystem] eqŠÖŒW‚ÉƒTƒCƒNƒ‹‚ğŒŸoBEntity ID: {}",
+						"[TransformSystem] è¦ªå­é–¢ä¿‚ã«ã‚µã‚¤ã‚¯ãƒ«ã‚’æ¤œå‡ºã€‚Entity ID: {}",
 						e.id_
 					);
 					visited.insert(e);
@@ -141,7 +150,7 @@ namespace ecs
 				bool hasParent = false;
 				XMMATRIX parentWorld = XMMatrixIdentity();
 
-				// e‚ª‚¢‚é‚È‚çæ‚Ée‚ğXV
+				// è¦ªãŒã„ã‚‹ãªã‚‰å…ˆã«è¦ªã‚’æ›´æ–°
 				if (ecs_.HasComponent<ObjectChild>(e)) {
 					const auto& child = ecs_.GetComponent<ObjectChild>(e);
 					if (child->root.IsInitialized() &&
@@ -168,7 +177,7 @@ namespace ecs
 
 					XMStoreFloat4x4(&tf->world, world);
 
-					// •¨——pƒLƒƒƒbƒVƒ…’Šo
+					// ç‰©ç†ç”¨ã‚­ãƒ£ãƒƒã‚·ãƒ¥æŠ½å‡º
 					ExtractCacheFromMatrix(
 						tf->world,
 						tf->worldRight,
@@ -191,20 +200,20 @@ namespace ecs
 			};
 
 
-		// ‘SƒGƒ“ƒeƒBƒeƒBXV
+		// å…¨ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£æ›´æ–°
 		for (auto e : entities_) {
 			updateWorld(e);
 		}
 	}
 
 
-	// ---------- ƒfƒoƒbƒO: eqŠK‘wo—Í ---------- //
+	// ---------- ãƒ‡ãƒãƒƒã‚°: è¦ªå­éšå±¤å‡ºåŠ› ---------- //
 	void TransformSystem::RenderTransformHierarchy()
 	{
-		// ImGuiƒEƒBƒ“ƒhƒE‚ğì¬
+		// ImGuiã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’ä½œæˆ
 		ImGui::Begin("Transform Hierarchy");
 
-		// e->qƒ}ƒbƒv\’z‚Æe‚ğ‚Âƒtƒ‰ƒO
+		// è¦ª->å­ãƒãƒƒãƒ—æ§‹ç¯‰ã¨è¦ªã‚’æŒã¤ãƒ•ãƒ©ã‚°
 		std::unordered_map<Entity, std::vector<Entity>> childrenMap;
 		std::unordered_set<Entity> hasParent;
 
@@ -214,8 +223,8 @@ namespace ecs
 			if (ecs_.HasComponent<ObjectChild>(e)) {
 				const auto& child = ecs_.GetComponent<ObjectChild>(e);
 				if (child->root.IsInitialized()) {
-					// e‚ª‘¶İ‚µA‚©‚Â‚»‚Ìe‚ª‚±‚ÌƒVƒXƒeƒ€‚Åˆµ‚í‚ê‚Ä‚¢‚ê‚Î“o˜^
-					// e‚ª Transform ‚ğ‚Â‚±‚Æ‚ª‘O’ñ
+					// è¦ªãŒå­˜åœ¨ã—ã€ã‹ã¤ãã®è¦ªãŒã“ã®ã‚·ã‚¹ãƒ†ãƒ ã§æ‰±ã‚ã‚Œã¦ã„ã‚Œã°ç™»éŒ²
+					// è¦ªãŒ Transform ã‚’æŒã¤ã“ã¨ãŒå‰æ
 					if (ecs_.HasComponent<Transform>(child->root)) {
 						childrenMap[child->root].push_back(e);
 						hasParent.insert(e);
@@ -228,7 +237,7 @@ namespace ecs
 			}
 		}
 
-		// ƒ‹[ƒgƒm[ƒh‚ğûWie‚ğ‚½‚È‚¢ƒGƒ“ƒeƒBƒeƒBj
+		// ãƒ«ãƒ¼ãƒˆãƒãƒ¼ãƒ‰ã‚’åé›†ï¼ˆè¦ªã‚’æŒãŸãªã„ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ï¼‰
 		std::vector<Entity> roots;
 		for (auto& kv : childrenMap) {
 			if (hasParent.count(kv.first) == 0) {
@@ -236,12 +245,12 @@ namespace ecs
 			}
 		}
 
-		// ƒcƒŠ[•`‰æ—p‚ÌÄ‹AŠÖ”iƒTƒCƒNƒ‹ŒŸo•t‚«j
+		// ãƒ„ãƒªãƒ¼æç”»ç”¨ã®å†å¸°é–¢æ•°ï¼ˆã‚µã‚¤ã‚¯ãƒ«æ¤œå‡ºä»˜ãï¼‰
 		std::unordered_set<Entity> visiting;
 		std::function<void(Entity)> drawNode;
 		drawNode = [&](Entity e)
 			{
-				// •\¦ƒ‰ƒxƒ‹‚ğŒˆ’èiNameƒRƒ“ƒ|[ƒlƒ“ƒg‚ª‚ ‚ê‚Î‚»‚ê‚ğg‚¤j
+				// è¡¨ç¤ºãƒ©ãƒ™ãƒ«ã‚’æ±ºå®šï¼ˆNameã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãŒã‚ã‚Œã°ãã‚Œã‚’ä½¿ã†ï¼‰
 				std::string label;
 				if (ecs_.HasComponent<Name>(e)) {
 					label = ecs_.GetComponent<Name>(e)->value;
@@ -250,7 +259,7 @@ namespace ecs
 					label = "Idx:" + std::to_string(e.Index()) + " Ver:" + std::to_string(e.Version());
 				}
 
-				// ƒTƒCƒNƒ‹ŒŸo
+				// ã‚µã‚¤ã‚¯ãƒ«æ¤œå‡º
 				if (visiting.count(e)) {
 					ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "%s (Cycle detected)", label.c_str());
 					return;
@@ -263,7 +272,7 @@ namespace ecs
 
 				ImGui::PushID(static_cast<int>(e.Index()));
 				if (hasChildren) {
-					// ƒcƒŠ[‚Æ‚µ‚Ä•\¦
+					// ãƒ„ãƒªãƒ¼ã¨ã—ã¦è¡¨ç¤º
 					if (ImGui::TreeNode(label.c_str())) {
 						for (auto& c : it->second) {
 							drawNode(c);
@@ -272,7 +281,7 @@ namespace ecs
 					}
 				}
 				else {
-					// —tƒm[ƒh‚Í‰Óğ‘‚«‚Å•\¦
+					// è‘‰ãƒãƒ¼ãƒ‰ã¯ç®‡æ¡æ›¸ãã§è¡¨ç¤º
 					ImGui::BulletText("%s", label.c_str());
 				}
 				ImGui::PopID();
@@ -280,7 +289,7 @@ namespace ecs
 				visiting.erase(e);
 			};
 
-		// ƒ‹[ƒg‚ğ•\¦iƒ‹[ƒg‚ª–³‚¢ê‡‚Í‘SƒGƒ“ƒeƒBƒeƒB‚ğˆê——j
+		// ãƒ«ãƒ¼ãƒˆã‚’è¡¨ç¤ºï¼ˆãƒ«ãƒ¼ãƒˆãŒç„¡ã„å ´åˆã¯å…¨ã‚¨ãƒ³ãƒ†ã‚£ãƒ†ã‚£ã‚’ä¸€è¦§ï¼‰
 		if (roots.empty()) {
 			ImGui::TextDisabled("No root nodes found. Listing all entities:");
 			for (auto& kv : childrenMap) {
